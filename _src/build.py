@@ -20,11 +20,6 @@ def assets(s):
     s = re.sub(r"(['\"])(?:/)?models/([\w-]+)\.glb(?:\.wasm)?\1", lambda m: "%s/models/%s.glb?v=%s%s" % (m.group(1), m.group(2), ver('/models/%s.glb' % m.group(2)), m.group(1)), s)
     s = re.sub(r"(['\"])(?:/)?img/([\w.-]+)\1", lambda m: "%s/img/%s?v=%s%s" % (m.group(1), m.group(2), ver('/img/' + m.group(2)), m.group(1)), s)
     return s
-# peso de cada modelo, para que el botón diga cuánto se descarga
-for _l in DATAS.values():
-    for _p in _l['projects']:
-        _m = _p.get('model')
-        if _m and (OUT / _m['src']).exists(): _m['mb'] = ('%.1f' % ((OUT / _m['src']).stat().st_size / 1e6)).replace('.', ',' if _l is DATAS['es'] else '.')
 data_js = assets(json.dumps(DATAS, ensure_ascii=False))
 body = assets(tpl.replace('/*__DATA__*/', data_js))
 # HTML de cada página renderizado con Node, con las mismas funciones que el navegador: el contenido existe sin JavaScript
