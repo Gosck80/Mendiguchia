@@ -246,8 +246,8 @@ td:not(:first-child),th:not(:first-child){text-align:right}
 
 /* Franja BeluG: hélices en marcha */
 .band{position:relative;height:min(70svh,720px);background:var(--night);overflow:hidden;margin-top:120px}
-.band model-viewer{position:absolute;inset:0;width:100%;height:100%;background:transparent;--poster-color:transparent;pointer-events:none}
-.band p{position:absolute;left:var(--gut);bottom:24px;color:var(--on-night-2);font-size:15px;z-index:2}
+.band video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band p{position:absolute;left:var(--gut);bottom:24px;color:#fff;font-size:15px;z-index:2;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 @media(max-width:899px){.band{height:56svh;margin-top:88px}}
 
 /* Visor */
@@ -305,7 +305,7 @@ const UI = {
     see: 'Ver proyecto', workP: 'Siete proyectos. Los tres primeros, contados como casos: problema, restricciones, decisiones y lo que se validó.',
     lede: 'Estudiante de 4.º de Ingeniería en Diseño Industrial y Desarrollo de Producto (UVa). Diseño paramétrico, GD&T, DFM/DFA y prototipado propio en FDM y SLA.',
     seeWork: 'Ver proyectos', colP: 'Proyecto', colR: 'Reto', colD: 'Resultado', caseTag: 'Caso', cases: 'Casos', more: 'Más proyectos', readCase: 'Leer el caso completo',
-    load3d: 'Ver en 3D', bandL: 'Hélices en marcha', bandP: 'Cuatro hélices helicoidales, arranque en diagonal', anim: 'Ver animación', caseH: 'El caso',
+    load3d: 'Ver en 3D', bandL: 'BeluG-04 en vuelo', bandP: 'Render: vuelo bajo y rápido sobre un campo', anim: 'Ver animación', caseH: 'El caso',
     f_problema: 'Problema', f_restriccion: 'Restricciones', f_decision: 'Decisión clave', f_descartado: 'Alternativa descartada', f_iteracion: 'Iteración', f_validacion: 'Validación', f_aprendizaje: 'Aprendizaje',
     say: 'Ingeniero en formación constante con perfil técnico híbrido. Combino diseño paramétrico, optimización topológica y fabricación propia, con enfoque estricto en GD&T y DFM/DFA. Curso 4.º de Ingeniería en Diseño Industrial y Desarrollo de Producto en la Universidad de Valladolid.',
     fdm: 'FDM y SLA', silicone: 'Moldeo en silicona', yt: 'Fuera del estudio, diagnostico y reparo coches en mi canal', li: 'Escribir por LinkedIn', made: 'Valladolid · Diseñado y construido por Mendi',
@@ -316,7 +316,7 @@ const UI = {
     see: 'View project', workP: 'Seven projects. The first three are told as case studies: problem, constraints, decisions and what was validated.',
     lede: 'Fourth-year student of Industrial Design and Product Development Engineering (University of Valladolid). Parametric design, GD&T, DFM/DFA and in-house prototyping in FDM and SLA.',
     seeWork: 'See projects', colP: 'Project', colR: 'Challenge', colD: 'Outcome', caseTag: 'Case', cases: 'Case studies', more: 'More projects', readCase: 'Read the full case',
-    load3d: 'View in 3D', bandL: 'Propellers running', bandP: 'Four helical propellers, diagonal start-up', anim: 'Play animation', caseH: 'The case',
+    load3d: 'View in 3D', bandL: 'BeluG-04 in flight', bandP: 'Render: low, fast flight over a field', anim: 'Play animation', caseH: 'The case',
     f_problema: 'Problem', f_restriccion: 'Constraints', f_decision: 'Key decision', f_descartado: 'Rejected alternative', f_iteracion: 'Iteration', f_validacion: 'Validation', f_aprendizaje: 'Learning',
     say: 'Engineer in constant training with a hybrid technical profile. I combine parametric design, topology optimisation and in-house fabrication, with a strict focus on GD&T and DFM/DFA. Fourth-year student of Industrial Design and Product Development Engineering at the University of Valladolid.',
     fdm: 'FDM & SLA', silicone: 'Silicone moulding', yt: 'Outside the studio, I diagnose and repair cars on my channel', li: 'Message me on LinkedIn', made: 'Valladolid · Designed and built by Mendi',
@@ -502,7 +502,7 @@ function project(p) {
   const hero = `<div class="pvis"><img class="pimg" src="${esc(p.hero.src)}" alt="${esc(nm)}" data-zoom="${esc(p.hero.src)}"></div>`;
   const cs = p.caso ? `<section class="wrap pcase" aria-labelledby="cs-h"><div class="tx2"><h2 id="cs-h" class="wide rvh">${t('caseH')}</h2><div class="body">${caseDl(p)}</div></div></section>` : '';
   const anim = p.model && p.model.cycle && p.model.anim;
-  const band = p.model && p.model.band ? `<section class="band" id="band" aria-label="${esc(t('bandL'))}"><p>${esc(t('bandP'))}</p></section>` : '';
+  const band = p.band ? `<section class="band" id="band" aria-label="${esc(t('bandL'))}"><video muted loop playsinline preload="none" poster="${esc(p.band.poster)}" data-src="${esc(p.band.video)}" aria-hidden="true"></video><p>${esc(t('bandP'))}</p></section>` : '';
   const vis = p.model ? `
      <section class="viewer" id="visor" aria-labelledby="vw-h">
        <div class="wrap vtop"><h2 id="vw-h" class="wide rvh">${t('explore')}</h2><p>${t('exploreP')}</p></div>
@@ -631,28 +631,17 @@ function autoMount() {
   const box = document.getElementById('m3v'), band = document.getElementById('band');
   if (!('IntersectionObserver' in window) || (!box && !band)) return;
   near = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) { if (e.target === band) { const v = band.querySelector('model-viewer'); if (v) v.pause(); } return; }
+    if (!e.isIntersecting) { if (e.target === band) { const v = band.querySelector('video'); if (v) v.pause(); } return; }
     if (e.target === box) { mountModel(box); near.unobserve(box); }
     if (e.target === band) mountBand(band);
   }), { rootMargin: '400px 0px' });
   if (box) near.observe(box); if (band) near.observe(band);
 }
-/* Franja de BeluG: arranque de las hélices una tras otra y giro continuo, con la cámara rodeando el dron */
+/* Franja de BeluG: vídeo en bucle, cargado al acercarse y en pausa fuera de pantalla */
 function mountBand(band) {
-  const p = P.find(q => q.model && q.model.band); let v = band.querySelector('model-viewer');
-  if (v) { if (v.loaded) v.play(); return; }
-  v = document.createElement('model-viewer');
-  v.setAttribute('src', p.model.band); v.setAttribute('alt', ''); v.setAttribute('aria-hidden', 'true');
-  v.setAttribute('camera-orbit', p.model.bandOrbit || p.model.orbit); v.setAttribute('environment-image', 'neutral'); v.setAttribute('exposure', '1.1');
-  v.setAttribute('shadow-intensity', '0'); v.setAttribute('interaction-prompt', 'none'); v.setAttribute('disable-zoom', '');
-  if (!reduce) { v.setAttribute('auto-rotate', ''); v.setAttribute('rotation-per-second', '12deg'); v.setAttribute('auto-rotate-delay', '0'); }
-  v.addEventListener('load', () => {
-    if (reduce) return;
-    v.animationName = 'arranque'; v.currentTime = 0;
-    v.addEventListener('finished', () => { v.animationName = 'giro'; v.play(); }, { once: true });
-    v.play({ repetitions: 1 });
-  }, { once: true });
-  band.appendChild(v);
+  const v = band.querySelector('video'); if (!v) return;
+  if (!v.src) { v.src = v.dataset.src; }
+  if (!reduce) v.play().catch(() => {});
 }
 /* Visor libre: la rueda sigue bajando la página; zoom con pellizco o con los botones */
 function viewer(m) {
