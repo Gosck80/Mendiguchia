@@ -105,7 +105,6 @@ p,h1,h2,h3,figure{margin:0}
 .ix .n{font-stretch:118%;font-weight:750;letter-spacing:-.03em;text-transform:uppercase;font-size:clamp(24px,2.4vw,40px);line-height:1;transition:color .3s ease}
 .ix .r{font-size:15px;font-weight:650;color:var(--signal)}
 .ix .d{font-size:16px;color:var(--ink-2)}
-.ix .ixh{display:grid;grid-template-columns:56px minmax(0,4fr) minmax(0,3fr) minmax(0,5fr);gap:24px;padding:0 0 12px;font-size:14px;color:var(--ink-2)}
 
 /* Casos: el caso de ingeniería es el argumento; el modelo 3D, una prueba que se carga al pedirla */
 .cases{padding-block:40px 0}
@@ -193,13 +192,14 @@ p,h1,h2,h3,figure{margin:0}
 .viewer h2{font-size:clamp(40px,4.6vw,84px)}
 .viewer .vtop p{font-size:16px;color:var(--ink-2)}
 .vbox{position:relative;background:var(--paper-2)}
-.vcomp{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
-.vcomp button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(11,12,13,.25);background:transparent;color:var(--ink);font:600 15px var(--f);cursor:pointer;transition:background-color .3s ease,color .3s ease,border-color .3s ease}
+.vtools{position:absolute;left:max(20px,env(safe-area-inset-left,0px));top:20px;right:20px;z-index:4;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
+.vcomp{display:flex;flex-wrap:wrap;gap:8px;pointer-events:auto}
+.vcomp button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(11,12,13,.25);background:rgba(236,237,238,.85);color:var(--ink);font:600 15px var(--f);cursor:pointer;transition:background-color .3s ease,color .3s ease,border-color .3s ease}
 .vcomp button:hover{border-color:var(--ink)}
-.vcomp.vctl{margin-bottom:16px}
 .vcomp button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.vbox model-viewer{display:block;width:100%;height:min(86svh,920px);background:transparent;--poster-color:transparent;cursor:grab}
-.vbox .m3d{aspect-ratio:auto;height:min(86svh,920px)}
+.vbox model-viewer{display:block;width:100%;height:min(70svh,740px);background:transparent;--poster-color:transparent;cursor:grab}
+.vbox .m3d{aspect-ratio:auto;height:min(70svh,740px)}
+@media(max-width:899px){.vbox model-viewer,.vbox .m3d{height:62svh}.vcomp button{min-height:40px;padding:0 14px;font-size:14px}}
 .vbox .vbtn{display:none}.vbox.on .vbtn{display:flex}
 .vcomp,.vctl,.vanim{display:none}.viewer.on .vcomp,.viewer.on .vanim{display:flex}
 .vbox model-viewer:active{cursor:grabbing}
@@ -286,7 +286,7 @@ td:not(:first-child),th:not(:first-child){text-align:right}
 
 @media(max-width:899px){
   .about .in,.ph-hero .sub,.tx2,.steps,.nextp .row,.case{grid-template-columns:minmax(0,1fr)}
-  .ix a{grid-template-columns:36px minmax(0,1fr);padding:16px 0}.ix .r,.ix .d{grid-column:2}.ix .ixh{display:none}
+  .ix a{grid-template-columns:36px minmax(0,1fr);padding:16px 0}.ix .r,.ix .d{grid-column:2}
   .case{padding-block:64px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.more{padding-block:88px 120px}.work{padding-top:96px}
   .pcase{padding-top:88px}
   .ph-hero .ficha{justify-self:start}
@@ -325,10 +325,12 @@ td:not(:first-child),th:not(:first-child){text-align:right}
 
      <section class="viewer" id="visor" aria-labelledby="vw-h">
        <div class="wrap vtop"><h2 id="vw-h" class="wide rvh">Explóralo</h2><p>Arrastra para girar · pellizca o usa + y − para acercar</p></div>
-       <div class="wrap vcomp vanim"><button type="button" data-anim="1" aria-pressed="false">Ver animación</button></div>
-       
-       
        <div class="vbox"><div class="m3d " id="m3v" data-slug="mecanismo-dosificador"><img src="/img/qiub-01.jpg?v=3e6fc449" alt="Mecanismo dosificador" loading="lazy" decoding="async"></div>
+       <div class="vtools">
+       <div class="vcomp vanim"><button type="button" data-anim="1" aria-pressed="false">Ver animación</button></div>
+       
+       
+       </div>
          <div class="vbtn"><button type="button" data-z="1" aria-label="Acercar">+</button><button type="button" data-z="-1" aria-label="Alejar">−</button><button type="button" data-z="0" class="txt">Centrar</button></div></div>
        <p class="wrap mdesc" id="m3v-d">Modelo 3D de Mecanismo dosificador: Un tapón que dosifica especias por giros de 120°, sin agitar el bote. Tornillo sin fin en el tapón: dosis fija por cada giro de 120° con trinquete, y el paso se cierra al soltarlo.</p>
      </section>
@@ -485,8 +487,7 @@ function home() {
 </section>
 
 <section class="wrap work" id="proyectos" aria-labelledby="work-h">
-  <div class="top"><h2 id="work-h" class="wide rvh">${t('projects')}</h2><p>${t('workP')}</p></div>
-  <div class="ixh" aria-hidden="true"><span></span><span>${t('colP')}</span><span>${t('colR')}</span><span>${t('colD')}</span></div>
+  <div class="top"><h2 id="work-h" class="wide rvh">${t('projects')}</h2></div>
   <ol class="ix" id="plist">${ix}</ol>
 </section>
 
@@ -565,10 +566,12 @@ function project(p) {
   const vis = p.model ? `
      <section class="viewer" id="visor" aria-labelledby="vw-h">
        <div class="wrap vtop"><h2 id="vw-h" class="wide rvh">${t('explore')}</h2><p>${t('exploreP')}</p></div>
-       ${anim ? `<div class="wrap vcomp vanim"><button type="button" data-anim="1" aria-pressed="false">${t('anim')}</button></div>` : ''}
-       ${p.model.comps ? `<div class="wrap vcomp" role="group" aria-label="${t('comps')}">${p.model.comps.map(([t, f, r], k) => `<button type="button" data-src="${esc(f)}" data-r="${r}" aria-pressed="${k ? 'false' : 'true'}">${esc(t)}</button>`).join('')}</div>` : ''}
-       ${p.model.ctl ? `<div class="wrap vcomp vctl" role="group" aria-label="${t('ctl')}">${p.model.ctl.map(([k, l]) => `<button type="button" data-act="${esc(k)}" aria-pressed="false">${esc(l)}</button>`).join('')}</div>` : ''}
        <div class="vbox">${m3d(p, 'm3v')}
+       <div class="vtools">
+       ${anim ? `<div class="vcomp vanim"><button type="button" data-anim="1" aria-pressed="false">${t('anim')}</button></div>` : ''}
+       ${p.model.comps ? `<div class="vcomp" role="group" aria-label="${t('comps')}">${p.model.comps.map(([t, f, r], k) => `<button type="button" data-src="${esc(f)}" data-r="${r}" aria-pressed="${k ? 'false' : 'true'}">${esc(t)}</button>`).join('')}</div>` : ''}
+       ${p.model.ctl ? `<div class="vcomp vctl" role="group" aria-label="${t('ctl')}">${p.model.ctl.map(([k, l]) => `<button type="button" data-act="${esc(k)}" aria-pressed="false">${esc(l)}</button>`).join('')}</div>` : ''}
+       </div>
          <div class="vbtn"><button type="button" data-z="1" aria-label="${t('zin')}">+</button><button type="button" data-z="-1" aria-label="${t('zout')}">−</button><button type="button" data-z="0" class="txt">${t('center')}</button></div></div>
        <p class="wrap mdesc" id="m3v-d">${esc(t('modelOf'))} ${esc(nm)}: ${esc(modelDesc(p))}</p>
      </section>` : '';
