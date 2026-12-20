@@ -127,10 +127,16 @@ p,h1,h2,h3,figure{margin:0}
 
 /* Sobre mí */
 .about{background:var(--paper-2);padding-block:200px}
-.about .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:end}
-.about h2{font-size:clamp(56px,8.6vw,150px);margin-bottom:56px}
-.about .say{font-size:clamp(19px,1.65vw,24px);line-height:1.4;font-weight:550;letter-spacing:-.015em;max-width:24em}
-.about .side{display:flex;flex-direction:column;gap:28px;padding-top:12px}
+.about .in{display:flex;flex-direction:column;gap:72px}
+.about .abc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 48px;border-top:1px solid rgba(11,12,13,.18);padding-top:32px}
+.about h3{font-size:15px;font-weight:700;color:var(--signal);margin:0 0 12px;letter-spacing:.01em}
+.about .abc p,.about .abc li{font-size:17px}
+.about .abc ul{margin:10px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.about .abc a{font-weight:650}
+.about h2{font-size:clamp(56px,8.6vw,150px);margin-bottom:48px}
+.about .say{font-size:clamp(22px,2.2vw,34px);line-height:1.3;font-weight:550;letter-spacing:-.02em;max-width:30em}
+.about .side{display:flex;flex-direction:column;gap:16px}
+.about .side h3{margin:0}
 .tools{display:flex;flex-wrap:wrap;gap:8px}
 .tools span{background:var(--paper);padding:8px 14px;font-size:16px;border-radius:999px}
 
@@ -247,7 +253,7 @@ td:not(:first-child),th:not(:first-child){text-align:right}
 /* Franja BeluG: hélices en marcha */
 .band{position:relative;height:min(70svh,720px);background:var(--night);overflow:hidden;margin-top:120px}
 .band video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.band p{position:absolute;left:var(--gut);bottom:24px;color:#fff;font-size:15px;z-index:2;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.band p{position:absolute;left:var(--gut);right:var(--gut);bottom:24px;color:var(--on-night-2);font-size:15px;z-index:2;max-width:46em}
 @media(max-width:899px){.band{height:56svh;margin-top:88px}}
 
 /* Visor */
@@ -257,7 +263,8 @@ td:not(:first-child),th:not(:first-child){text-align:right}
 .lb button{position:absolute;top:max(18px,env(safe-area-inset-top,0px));right:max(18px,env(safe-area-inset-right,0px))}
 
 @media(max-width:899px){
-  .about .in,.ph-hero .sub,.tx2,.steps,.nextp .row,.case{grid-template-columns:minmax(0,1fr)}
+  .about .abc{grid-template-columns:minmax(0,1fr)}
+  .ph-hero .sub,.tx2,.steps,.nextp .row,.case{grid-template-columns:minmax(0,1fr)}
   .ix a{grid-template-columns:36px minmax(0,1fr);padding:16px 0}.ix .r,.ix .d{grid-column:2}
   .case{padding-block:64px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.more{padding-block:88px 120px}.work{padding-top:96px}
   .pcase{padding-top:88px}
@@ -305,9 +312,12 @@ const UI = {
     see: 'Ver proyecto', workP: 'Siete proyectos. Los tres primeros, contados como casos: problema, restricciones, decisiones y lo que se validó.',
     lede: 'Estudiante de 4.º de Ingeniería en Diseño Industrial y Desarrollo de Producto (UVa). Diseño paramétrico, GD&T, DFM/DFA y prototipado propio en FDM y SLA.',
     seeWork: 'Ver proyectos', colP: 'Proyecto', colR: 'Reto', colD: 'Resultado', caseTag: 'Caso', cases: 'Casos', more: 'Más proyectos', readCase: 'Leer el caso completo',
-    load3d: 'Ver en 3D', bandL: 'BeluG-04 en vuelo', bandP: 'Render: vuelo bajo y rápido sobre un campo', anim: 'Ver animación', caseH: 'El caso',
+    load3d: 'Ver en 3D', bandL: 'CFD del perfil de BeluG-04', bandP: 'CFD 2D (Lattice Boltzmann) del perfil lateral, morro 12° abajo: vorticidad y estela. Reynolds reducido, resultado cualitativo.', anim: 'Ver animación', caseH: 'El caso',
     f_problema: 'Problema', f_restriccion: 'Restricciones', f_decision: 'Decisión clave', f_descartado: 'Alternativa descartada', f_iteracion: 'Iteración', f_validacion: 'Validación', f_aprendizaje: 'Aprendizaje',
-    say: 'Ingeniero en formación constante con perfil técnico híbrido. Combino diseño paramétrico, optimización topológica y fabricación propia, con enfoque estricto en GD&T y DFM/DFA. Curso 4.º de Ingeniería en Diseño Industrial y Desarrollo de Producto en la Universidad de Valladolid.',
+    say: 'Entiendo la ingeniería como el oficio de hacer que las cosas funcionen fuera de la pantalla. Diseño con la fabricación delante: tolerancias, montaje, material y coste se deciden a la vez que la forma, y cada proyecto termina en una pieza que se puede montar, probar y medir.',
+    ab1h: 'Proyectos con proyección física', ab1: 'Pensados para usarse, no solo para enseñarse:', ab1l: [['zaiclop', 'un cuadrúpedo que reutiliza la electrónica de un robot educativo'], ['mecanismo-dosificador', 'una dosis fija por giro, validada con pesaje'], ['ingenieria-inversa', 'una pieza descatalogada rehecha desde el calibre']],
+    ab2h: 'Lo que traigo de fuera de la carrera', ab2: 'Sintetizo lo que aprendo en campos distintos y lo llevo a los proyectos: el diagnóstico y la mecánica de mi propio taller, la planificación por objetivos de entrenar atletismo y orientación a nivel nacional, y la fabricación rápida con impresora 3D propia.',
+    ab3h: 'Prácticas internacionales', ab3: 'En 2027, prácticas en Ciudad de México en una empresa de construcción civil y energía: otro sector y otro país, con proyectos a una escala mayor.', abT: 'Herramientas',
     fdm: 'FDM y SLA', silicone: 'Moldeo en silicona', yt: 'Fuera del estudio, diagnostico y reparo coches en mi canal', li: 'Escribir por LinkedIn', made: 'Valladolid · Diseñado y construido por Mendi',
     enlarge: 'Ampliar', image: 'imagen', explore: 'Explóralo', exploreP: 'Arrastra para girar · pellizca o usa + y − para acercar',
     comps: 'Composiciones', zin: 'Acercar', zout: 'Alejar', center: 'Centrar', ctl: 'Controles del robot', modelOf: 'Modelo 3D de', interactive: 'interactivo', back: 'Todos los proyectos',
@@ -316,9 +326,12 @@ const UI = {
     see: 'View project', workP: 'Seven projects. The first three are told as case studies: problem, constraints, decisions and what was validated.',
     lede: 'Fourth-year student of Industrial Design and Product Development Engineering (University of Valladolid). Parametric design, GD&T, DFM/DFA and in-house prototyping in FDM and SLA.',
     seeWork: 'See projects', colP: 'Project', colR: 'Challenge', colD: 'Outcome', caseTag: 'Case', cases: 'Case studies', more: 'More projects', readCase: 'Read the full case',
-    load3d: 'View in 3D', bandL: 'BeluG-04 in flight', bandP: 'Render: low, fast flight over a field', anim: 'Play animation', caseH: 'The case',
+    load3d: 'View in 3D', bandL: 'BeluG-04 side-profile CFD', bandP: '2D CFD (Lattice Boltzmann) of the side profile, nose 12° down: vorticity and wake. Reduced Reynolds number, qualitative result.', anim: 'Play animation', caseH: 'The case',
     f_problema: 'Problem', f_restriccion: 'Constraints', f_decision: 'Key decision', f_descartado: 'Rejected alternative', f_iteracion: 'Iteration', f_validacion: 'Validation', f_aprendizaje: 'Learning',
-    say: 'Engineer in constant training with a hybrid technical profile. I combine parametric design, topology optimisation and in-house fabrication, with a strict focus on GD&T and DFM/DFA. Fourth-year student of Industrial Design and Product Development Engineering at the University of Valladolid.',
+    say: 'I see engineering as the craft of making things work off the screen. I design with manufacturing in front of me: tolerances, assembly, material and cost are decided together with the form, and every project ends in a part that can be assembled, tested and measured.',
+    ab1h: 'Projects with a physical outcome', ab1: 'Made to be used, not just shown:', ab1l: [['zaiclop', 'a quadruped that reuses the electronics of an educational robot'], ['mecanismo-dosificador', 'a fixed dose per turn, validated by weighing'], ['ingenieria-inversa', 'a discontinued part remade from calliper measurements']],
+    ab2h: 'What I bring from outside the degree', ab2: 'I pull together what I learn in different fields and bring it into my projects: diagnosis and mechanics from my own workshop, goal-based planning from coaching athletics and orienteering at national level, and fast fabrication with my own 3D printer.',
+    ab3h: 'International internship', ab3: 'In 2027, an internship in Mexico City with a civil construction and energy company: a different sector and country, with projects at a larger scale.', abT: 'Tools',
     fdm: 'FDM & SLA', silicone: 'Silicone moulding', yt: 'Outside the studio, I diagnose and repair cars on my channel', li: 'Message me on LinkedIn', made: 'Valladolid · Designed and built by Mendi',
     enlarge: 'Enlarge', image: 'image', explore: 'Explore it', exploreP: 'Drag to rotate · pinch or use + and − to zoom',
     comps: 'Compositions', zin: 'Zoom in', zout: 'Zoom out', center: 'Reset', ctl: 'Robot controls', modelOf: '3D model of', interactive: 'interactive', back: 'All projects',
@@ -446,7 +459,13 @@ function home() {
       <h2 id="ab-h" class="wide rvh">${t('about')}</h2>
       <p class="say" id="say">${esc(t('say'))}</p>
     </div>
+    <div class="abc">
+      <div><h3>${t('ab1h')}</h3><p>${t('ab1')}</p><ul>${t('ab1l').filter(([s]) => P.some(p => p.slug === s)).map(([s, d]) => `<li><a href="${PH(s)}">${esc(pname(s))}</a>: ${esc(d)}</li>`).join('')}</ul></div>
+      <div><h3>${t('ab2h')}</h3><p>${esc(t('ab2'))}</p></div>
+      <div><h3>${t('ab3h')}</h3><p>${esc(t('ab3'))}</p></div>
+    </div>
     <div class="side">
+      <h3>${t('abT')}</h3>
       <div class="tools"><span>CATIA V5</span><span>Fusion 360</span><span>Blender</span><span>3ds Max</span><span>${t('fdm')}</span><span>${t('silicone')}</span><span>CNC</span><span>GD&amp;T</span></div>
       <p>${t('yt')} <a href="${YT}">MendiMekanik</a>.</p>
     </div>
