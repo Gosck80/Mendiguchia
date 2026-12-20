@@ -254,7 +254,17 @@ td:not(:first-child),th:not(:first-child){text-align:right}
 .band{position:relative;height:min(70svh,720px);background:var(--night);overflow:hidden;margin-top:120px}
 .band video,.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .band p{position:absolute;left:var(--gut);right:var(--gut);bottom:24px;color:var(--on-night-2);font-size:15px;z-index:2;max-width:46em}
-@media(max-width:899px){.band{height:56svh;margin-top:88px}}
+.band.sk{height:auto;overflow:visible}
+.band.sk .bimg{position:relative;aspect-ratio:1600/640}
+.band.sk img{object-fit:contain}
+.band .bn{list-style:none;margin:0;padding:0}
+.band .bn li{position:absolute;color:var(--on-night);font-size:14px;line-height:1.4;width:min(16vw,250px);transform:translateY(-50%)}
+.band .bn li b{display:none}
+.band .bn li.r{margin-left:26px}.band .bn li.l{margin-left:-26px;transform:translate(-100%,-50%);text-align:right}
+@media(max-width:899px){.band{height:56svh;margin-top:88px}
+  .band.sk{height:auto}.band.sk .bimg{aspect-ratio:1000/640}.band.sk img{object-fit:cover;object-position:47% 50%}.band.sk p{position:static;padding:16px var(--gut) 28px}.band .bn{padding:16px var(--gut) 0;display:grid;gap:10px}
+  .band .bn li,.band .bn li.l,.band .bn li.r{position:static;transform:none;width:auto;margin:0;text-align:left;display:grid;grid-template-columns:28px 1fr;font-size:15px;color:var(--on-night-2)}
+  .band .bn li b{display:block;color:var(--on-night);font-weight:600}}
 
 /* Visor */
 .lb{position:fixed;inset:0;z-index:70;background:rgba(11,12,13,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));cursor:zoom-out}
@@ -317,7 +327,7 @@ const UI = {
     say: 'Diseño cruzando disciplinas: mecánica, fabricación, materiales, electrónica y uso. Mi trabajo es que encajen entre sí para llegar al mejor resultado: tolerancias, montaje, material y coste se deciden junto con la forma, y cada proyecto termina en una pieza que se puede montar, probar y medir.',
     ab1h: 'Proyectos con proyección física', ab1: 'Pensados para usarse, no solo para enseñarse:', ab1l: [['zaiclop', 'un cuadrúpedo que reutiliza la electrónica de un robot educativo'], ['mecanismo-dosificador', 'una dosis fija por giro, validada con pesaje'], ['ingenieria-inversa', 'una pieza descatalogada rehecha desde el calibre']],
     ab2h: 'Lo que traigo de fuera de la carrera', ab2: 'Sintetizo lo que aprendo en campos distintos y lo llevo a los proyectos: el diagnóstico y la mecánica de mi propio taller, la constancia como atleta nacional y el prototipado propio, de la impresora 3D a la pieza probada.',
-    ab3h: 'Prácticas internacionales', ab3: 'En 2027 hago prácticas en Ciudad de México, en una empresa de construcción civil y energía. Es un campo distinto al diseño de producto y por eso lo elegí: el mismo método aplicado a otra escala, otro sector y otro país.', abT: 'Herramientas', abS: 'Competencias', skills: ['FEA', 'DFM', 'DFA', 'GD&T', 'Optimización topológica', 'Ingeniería inversa', 'Prototipado'],
+    ab3h: 'Prácticas internacionales', ab3: 'Entre el Q1 y el Q2 de 2027 hago prácticas en Ciudad de México, en el sector de la construcción civil y la energía. Es un campo distinto al diseño de producto y por eso lo elegí: el mismo método aplicado a otra escala, en otra industria y en otro país.', abT: 'Herramientas', abS: 'Métodos', skills: ['FEA', 'DFM', 'DFA', 'GD&T', 'Optimización topológica', 'Ingeniería inversa', 'Prototipado'],
     fdm: 'FDM y SLA', silicone: 'Moldeo en silicona', yt: 'Fuera del estudio, diagnostico y reparo coches en mi canal', li: 'Escribir por LinkedIn', made: 'Valladolid · Diseñado y construido por Mendi',
     enlarge: 'Ampliar', image: 'imagen', explore: 'Explóralo', exploreP: 'Arrastra para girar · pellizca o usa + y − para acercar',
     comps: 'Composiciones', zin: 'Acercar', zout: 'Alejar', center: 'Centrar', ctl: 'Controles del robot', modelOf: 'Modelo 3D de', interactive: 'interactivo', back: 'Todos los proyectos',
@@ -331,7 +341,7 @@ const UI = {
     say: 'I design across disciplines: mechanics, manufacturing, materials, electronics and use. My job is to make them fit together for the best result: tolerances, assembly, material and cost are decided together with the form, and every project ends in a part that can be assembled, tested and measured.',
     ab1h: 'Projects with a physical outcome', ab1: 'Made to be used, not just shown:', ab1l: [['zaiclop', 'a quadruped that reuses the electronics of an educational robot'], ['mecanismo-dosificador', 'a fixed dose per turn, validated by weighing'], ['ingenieria-inversa', 'a discontinued part remade from calliper measurements']],
     ab2h: 'What I bring from outside the degree', ab2: 'I pull together what I learn in different fields and bring it into my projects: diagnosis and mechanics from my own workshop, consistency as a national-level athlete, and in-house prototyping, from the 3D printer to the tested part.',
-    ab3h: 'International internship', ab3: 'In 2027 I am interning in Mexico City with a civil construction and energy company. It is a different field from product design, and that is why I chose it: the same method applied at another scale, in another sector and another country.', abT: 'Tools', abS: 'Skills', skills: ['FEA', 'DFM', 'DFA', 'GD&T', 'Topology optimisation', 'Reverse engineering', 'Prototyping'],
+    ab3h: 'International internship', ab3: 'From Q1 to Q2 2027 I am interning in Mexico City, in the civil construction and energy sector. It is a different field from product design, and that is why I chose it: the same method applied at another scale, in another industry and another country.', abT: 'Tools', abS: 'Methods', skills: ['FEA', 'DFM', 'DFA', 'GD&T', 'Topology optimisation', 'Reverse engineering', 'Prototyping'],
     fdm: 'FDM & SLA', silicone: 'Silicone moulding', yt: 'Outside the studio, I diagnose and repair cars on my channel', li: 'Message me on LinkedIn', made: 'Valladolid · Designed and built by Mendi',
     enlarge: 'Enlarge', image: 'image', explore: 'Explore it', exploreP: 'Drag to rotate · pinch or use + and − to zoom',
     comps: 'Compositions', zin: 'Zoom in', zout: 'Zoom out', center: 'Reset', ctl: 'Robot controls', modelOf: '3D model of', interactive: 'interactive', back: 'All projects',
@@ -523,7 +533,8 @@ function project(p) {
   const hero = `<div class="pvis"><img class="pimg" src="${esc(p.hero.src)}" alt="${esc(nm)}" data-zoom="${esc(p.hero.src)}"></div>`;
   const cs = p.caso ? `<section class="wrap pcase" aria-labelledby="cs-h"><div class="tx2"><h2 id="cs-h" class="wide rvh">${t('caseH')}</h2><div class="body">${caseDl(p)}</div></div></section>` : '';
   const anim = p.model && p.model.cycle && p.model.anim;
-  const band = p.band ? `<section class="band" id="band" aria-label="${esc(t('bandL'))}">${p.band.svg ? `<img src="${esc(p.band.svg)}" alt="" loading="lazy">` : `<video muted loop playsinline preload="none" poster="${esc(p.band.poster)}" data-src="${esc(p.band.video)}" aria-hidden="true"></video>`}<p>${esc(t('bandP'))}</p></section>` : '';
+  const notes = p.band && p.band.notes ? `<ol class="bn">${p.band.notes.map((n, i) => `<li class="${n[2]}" style="left:${n[0]}%;top:${n[1]}%"><b>${i + 1}</b><span>${esc(n[3])}</span></li>`).join('')}</ol>` : '';
+  const band = p.band ? `<section class="band${p.band.svg ? ' sk' : ''}" id="band" aria-label="${esc(t('bandL'))}">${p.band.svg ? `<div class="bimg"><img src="${esc(p.band.svg)}" alt="" loading="lazy"></div>${notes}` : `<video muted loop playsinline preload="none" poster="${esc(p.band.poster)}" data-src="${esc(p.band.video)}" aria-hidden="true"></video>`}<p>${esc(t('bandP'))}</p></section>` : '';
   const vis = p.model ? `
      <section class="viewer" id="visor" aria-labelledby="vw-h">
        <div class="wrap vtop"><h2 id="vw-h" class="wide rvh">${t('explore')}</h2><p>${t('exploreP')}</p></div>
