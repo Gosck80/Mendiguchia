@@ -2,7 +2,7 @@
 Uso: python3 build.py <carpeta_del_repo>
 Cada proyecto tiene su propia URL (/proyectos/<slug> y /en/projects/<slug>) con su título, descripción y texto indexable;
 la plantilla es la misma aplicación que la vista previa, en modo de rutas por URL."""
-import json, sys, re, hashlib, html, datetime, pathlib
+import json, sys, re, hashlib, html, datetime, pathlib, subprocess, tempfile
 HERE = pathlib.Path(__file__).parent
 OUT = pathlib.Path(sys.argv[1])
 BASE = 'https://ormendiguchia.vercel.app'
@@ -20,8 +20,20 @@ def assets(s):
     s = re.sub(r"(['\"])(?:/)?models/([\w-]+)\.glb(?:\.wasm)?\1", lambda m: "%s/models/%s.glb?v=%s%s" % (m.group(1), m.group(2), ver('/models/%s.glb' % m.group(2)), m.group(1)), s)
     s = re.sub(r"(['\"])(?:/)?img/([\w.-]+)\1", lambda m: "%s/img/%s?v=%s%s" % (m.group(1), m.group(2), ver('/img/' + m.group(2)), m.group(1)), s)
     return s
+# peso de cada modelo, para que el botón diga cuánto se descarga
+for _l in DATAS.values():
+    for _p in _l['projects']:
+        _m = _p.get('model')
+        if _m and (OUT / _m['src']).exists(): _m['mb'] = ('%.1f' % ((OUT / _m['src']).stat().st_size / 1e6)).replace('.', ',' if _l is DATAS['es'] else '.')
 data_js = assets(json.dumps(DATAS, ensure_ascii=False))
 body = assets(tpl.replace('/*__DATA__*/', data_js))
+# HTML de cada página renderizado con Node, con las mismas funciones que el navegador: el contenido existe sin JavaScript
+with tempfile.NamedTemporaryFile('w', suffix='.html', delete=False, encoding='utf-8') as _t:
+    _t.write(body.replace('const PATHS = false;', 'const PATHS = true;'))
+_r = subprocess.run(['node', str(HERE / 'ssr.js'), _t.name], capture_output=True, encoding="utf-8")
+if _r.returncode: sys.exit(_r.stderr)
+SSR = json.loads(_r.stdout)
+pathlib.Path(_t.name).unlink()
 # la plantilla trae su propia cabecera mínima: se separa del cuerpo
 body = re.sub(r'^\s*<meta charset="utf-8">\s*<title>.*?</title>\s*<meta name="claude:viewport-fit-sides"[^>]*>\s*', '', body, flags=re.S)
 person = {"@context": "https://schema.org", "@type": "Person", "@id": BASE + "/#persona", "name": NAME, "givenName": "Óscar", "familyName": "Ramón Mendiguchía",
@@ -83,7 +95,8 @@ def seo_text(lang, p=None):
         inner = f'<h1>{E(p["name"])}</h1><p>{E(p["tagline"])}</p>{txt}'
     return f'<div class="seo">{inner}</div>'
 def page(lang, path, alt, title, desc, image, ld, p=None):
-    b = body.replace('<main id="app"></main>', f'<main id="app">{seo_text(lang, p)}</main>')
+    key = p['slug'] if p else 'home'
+    b = body.replace('<main id="app"></main>', f'<main id="app" data-ssr="{key}:{lang}">{SSR[lang][key]}</main>')
     if lang == 'es':   # cabecera ya en español antes de que arranque la aplicación
         for x, y in (('>Projects</a>', '>Proyectos</a>'), ('>About</a>', '>Sobre mí</a>'), ('>Contact</a>', '>Contacto</a>'),
                      ('hreflang="es" lang="es" aria-label="Versión en español">ES</a>', 'hreflang="en" lang="en" aria-label="English version">EN</a>'),
