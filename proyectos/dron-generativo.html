@@ -1,0 +1,935 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dron generativo · Óscar Ramón Mendiguchía</title>
+<meta name="description" content="Chasis de dron FPV de 3″ sub-250 g: diseño generativo en Fusion 360, validación por elementos finitos e impresión en ASA.">
+<meta name="theme-color" content="#ECEDEE">
+<link rel="canonical" href="https://ormendiguchia.vercel.app/proyectos/dron-generativo">
+<link rel="alternate" hreflang="es" href="https://ormendiguchia.vercel.app/proyectos/dron-generativo">
+<link rel="alternate" hreflang="en" href="https://ormendiguchia.vercel.app/projects/dron-generativo">
+<link rel="alternate" hreflang="x-default" href="https://ormendiguchia.vercel.app/projects/dron-generativo">
+<meta property="og:title" content="Dron generativo · Óscar Ramón Mendiguchía">
+<meta property="og:description" content="Chasis de dron FPV de 3″ sub-250 g: diseño generativo en Fusion 360, validación por elementos finitos e impresión en ASA.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ormendiguchia.vercel.app/proyectos/dron-generativo">
+<meta property="og:site_name" content="Óscar Ramón Mendiguchía">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://ormendiguchia.vercel.app/img/dron-01.jpg">
+<meta property="og:image:secure_url" content="https://ormendiguchia.vercel.app/img/dron-01.jpg">
+<meta property="og:image:alt" content="Dron generativo · Óscar Ramón Mendiguchía">
+<meta name="twitter:image" content="https://ormendiguchia.vercel.app/img/dron-01.jpg">
+<meta name="twitter:title" content="Dron generativo · Óscar Ramón Mendiguchía">
+<meta name="twitter:description" content="Chasis de dron FPV de 3″ sub-250 g: diseño generativo en Fusion 360, validación por elementos finitos e impresión en ASA.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="4uTWSXBqHokK83WS0hxgulw6_TuUM_2P6R0Kl9rAQEQ">
+<link rel="icon" href="/assets/favicon.svg">
+<link rel="modulepreload" href="/assets/vendor/model-viewer.min.js?v=a9dc98f8">
+<link rel="preload" as="image" href="/img/dron-01.webp?v=cb72949d" fetchpriority="high">
+<link rel="preload" as="fetch" type="model/gltf-binary" crossorigin="anonymous" href="/models/dron.glb?v=abc63a42">
+<link rel="preload" as="script" href="/assets/vendor/meshopt_decoder.js?v=4e9d0f0e">
+
+<style>.seo{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "Dron generativo", "description": "Chasis de dron FPV de 3″ sub-250 g: diseño generativo en Fusion 360, validación por elementos finitos e impresión en ASA.", "image": "https://ormendiguchia.vercel.app/img/dron-01.jpg", "inLanguage": "es", "url": "https://ormendiguchia.vercel.app/proyectos/dron-generativo", "creator": {"@id": "https://ormendiguchia.vercel.app/#persona"}}</script>
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,100,400&display=swap">
+<style>
+/* Lámina de taller: papel de plano frío, tinta casi negra y un naranja de señal.
+   Una sola familia (Archivo) que va de texto normal a ancho extendido para los titulares. */
+:root{
+  --paper:#ECEDEE; --paper-2:#E1E3E5; --ink:#0B0C0D; --ink-2:#4E545B; --night:#0B0C0D; --night-2:#16181B; --on-night:#EEEFF0; --on-night-2:#9EA5AD;
+  --signal:#FF4D1A; --white:#FFFFFF;
+  --f:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --gut:max(20px,env(safe-area-inset-left,0px));
+  --e-out:cubic-bezier(.16,1,.3,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-stretch:100%}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit}
+p,h1,h2,h3,figure{margin:0}
+:focus-visible{outline:3px solid var(--signal);outline-offset:4px}
+::selection{background:var(--signal);color:var(--ink)}
+.wrap{max-width:1600px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+@media(min-width:900px){.wrap{padding-left:max(48px,env(safe-area-inset-left,0px));padding-right:max(48px,env(safe-area-inset-right,0px))}}
+.wide{font-stretch:125%;font-weight:800;letter-spacing:-.045em;line-height:.86;text-transform:uppercase;min-width:0;max-width:100%}
+.mask{display:block;overflow:hidden;padding-top:.16em;margin-top:-.16em;padding-bottom:.06em;margin-bottom:-.06em}
+.mask>span{display:block;will-change:transform}
+.fit,.fill{white-space:nowrap}
+
+/* Cabecera */
+.hd{position:fixed;left:0;right:0;top:0;z-index:30;mix-blend-mode:difference;color:#fff;pointer-events:none}
+.hd .in{display:flex;align-items:center;justify-content:space-between;height:84px;padding-top:env(safe-area-inset-top,0px)}
+.hd a{pointer-events:auto;text-decoration:none}
+.hd .wm{font-weight:700;font-size:17px;letter-spacing:-.01em}
+.hd nav{display:flex;gap:28px;align-items:center}
+.hd nav a{font-size:16px;font-weight:500;position:relative;padding:12px 2px}
+.hd nav a::after{content:"";position:absolute;left:2px;right:2px;bottom:6px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--e-out)}
+.hd nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.hd nav a.lang{border:1px solid currentColor;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:650;letter-spacing:.04em;min-width:44px;text-align:center}
+.hd nav a.lang::after{display:none}
+@media(max-width:700px){.hd nav .opt{display:none}.hd nav{gap:14px}.hd .wm{font-size:15px;white-space:nowrap}}
+
+/* Botón */
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;font-size:16px;position:relative;overflow:hidden;isolation:isolate;transition:color .45s var(--e-out)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--signal);transform:translateY(101%);border-radius:inherit;transition:transform .55s var(--e-out);z-index:-1}
+.btn:hover{color:var(--ink)}
+.btn:hover::before{transform:none}
+.btn .ar{display:inline-block;transition:transform .45s var(--e-out)}
+.btn:hover .ar{transform:translateX(5px)}
+.btn.inv{background:var(--paper);color:var(--ink)}
+
+/* Cortinilla de cambio de página */
+.veil{position:fixed;inset:0;z-index:60;background:var(--signal);transform:translateY(100%);pointer-events:none;display:flex;align-items:flex-end}
+.veil span{font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.045em;font-size:clamp(48px,9vw,150px);line-height:.85;padding:0 var(--gut) 40px;color:var(--ink)}
+
+/* ---------- PORTADA ---------- */
+.hero{height:100svh;position:relative;overflow:hidden;background:var(--paper)}
+.hero .in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding-top:60px}
+.hero h1{line-height:.84;position:relative;will-change:transform;width:min(86%,1180px);margin:0 auto;font-size:min(9vw,170px)}
+.hero .lede{width:min(86%,1180px);margin:40px auto 0;display:flex;justify-content:space-between;align-items:flex-end;gap:20px 48px;flex-wrap:wrap}
+.hero .lede p{max-width:34em;font-size:clamp(17px,1.4vw,20px);color:var(--ink-2)}
+.hero h1 .l2{text-align:right}
+.hero .ch{display:inline-block;will-change:transform}
+.hero .cue{position:absolute;left:50%;bottom:max(28px,env(safe-area-inset-bottom,0px));width:1px;height:64px;background:rgba(11,12,13,.18);overflow:hidden}
+.hero .cue::after{content:"";position:absolute;left:0;top:0;width:1px;height:40%;background:var(--ink);animation:cue 1.8s var(--e-out) infinite}
+@keyframes cue{0%{transform:translateY(-100%)}100%{transform:translateY(260%)}}
+.hero .shade{position:absolute;inset:0;background:var(--night);opacity:0;pointer-events:none}
+
+/* Índice de proyectos: una fila por proyecto, legible de un vistazo */
+.ix{list-style:none;margin:0;padding:0;border-top:1px solid rgba(11,12,13,.18)}
+.ix li{border-bottom:1px solid rgba(11,12,13,.14)}
+.ix a{display:grid;grid-template-columns:56px minmax(0,4fr) minmax(0,3fr) minmax(0,5fr);gap:8px 24px;align-items:baseline;padding:20px 0;text-decoration:none;transition:color .3s ease}
+.ix a:hover .n{color:var(--signal)}
+.ix .no{font-variant-numeric:tabular-nums;color:var(--ink-2);font-size:15px}
+.ix .n{font-stretch:118%;font-weight:750;letter-spacing:-.03em;text-transform:uppercase;font-size:clamp(24px,2.4vw,40px);line-height:1;transition:color .3s ease}
+.ix .r{font-size:15px;font-weight:650;color:var(--signal)}
+.ix .d{font-size:16px;color:var(--ink-2)}
+
+/* Casos: el caso de ingeniería es el argumento; el modelo 3D, una prueba que se carga al pedirla */
+.cases{padding-block:40px 0}
+.case{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:40px 56px;align-items:start;padding-block:96px;border-top:1px solid rgba(11,12,13,.18)}
+.case .k{font-size:15px;color:var(--ink-2);display:flex;gap:16px;flex-wrap:wrap}
+.case .k b{font-weight:700}.case .k .r{color:var(--signal);font-weight:650}
+.case h3{font-size:clamp(44px,5.6vw,100px);margin:18px 0 20px}
+.case .tag{font-size:clamp(18px,1.5vw,22px);line-height:1.4;max-width:30em}
+.cf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 24px;margin:32px 0 0;font-size:16px}
+.cf dt{color:var(--ink-2);font-weight:600;white-space:nowrap}
+.cf dd{margin:0}
+.case .go{margin-top:36px}
+.m3d{position:relative;background:var(--paper-2);aspect-ratio:4/3;overflow:hidden}
+.m3d>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.m3d.wh>img{object-fit:contain;background:#fff;padding:6%}
+.m3d model-viewer{position:absolute;inset:0;width:100%;height:100%;background:var(--paper-2);--poster-color:transparent}
+.m3d .ld{position:absolute;left:16px;bottom:16px;z-index:3;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);font:600 15px var(--f);cursor:pointer;transition:background-color .3s ease,color .3s ease}
+.m3d .ld:hover{background:var(--signal);color:var(--ink)}
+.m3d.on .ld,.m3d.on>img{display:none}
+.mdesc{font-size:15px;color:var(--ink-2);margin-top:12px}
+
+/* Fichas breves */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px}
+.card{text-decoration:none;display:flex;flex-direction:column;gap:12px}
+.card .im{aspect-ratio:4/3;overflow:hidden;background:var(--paper-2)}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--e-out)}
+.card .im.wh{background:#fff}.card .im.wh img{object-fit:contain;padding:6%}
+.card:hover .im img{transform:scale(1.05)}
+.card .n{font-stretch:118%;font-weight:750;letter-spacing:-.03em;text-transform:uppercase;font-size:clamp(24px,2vw,34px);line-height:1}
+.card:hover .n{color:var(--signal)}
+.card .r{font-size:14px;font-weight:650;color:var(--signal)}
+.card .d{font-size:16px;color:var(--ink-2)}
+
+/* Proyectos */
+.work{padding-block:140px 0;position:relative}
+.more{padding-block:120px 200px}
+.more h2{font-size:clamp(40px,4.6vw,84px);margin-bottom:48px}
+.work .top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
+.work h2{font-size:clamp(56px,8.6vw,150px)}
+.work .top p{max-width:380px;font-size:17px}
+.float{position:fixed;left:0;top:0;width:min(21vw,308px);aspect-ratio:4/3;pointer-events:none;z-index:20;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.6);will-change:transform,opacity}
+.float img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}
+.float img.on{opacity:1}
+.float img.wh{object-fit:contain;background:#fff;padding:6%}
+@media(hover:none),(max-width:899px){
+  .float{display:none}
+}
+
+/* Sobre mí */
+.about{background:var(--paper-2);padding-block:200px}
+.about .in{display:flex;flex-direction:column;gap:72px}
+.about .abc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 48px;border-top:1px solid rgba(11,12,13,.18);padding-top:32px}
+.about h3{font-size:15px;font-weight:700;color:var(--signal);margin:0 0 12px;letter-spacing:.01em}
+.about .abc p,.about .abc li{font-size:17px}
+.about .abc ul{margin:10px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.about .abc a{font-weight:650}
+.about h2{font-size:clamp(56px,8.6vw,150px);margin-bottom:48px}
+.about .say{font-size:clamp(22px,2.2vw,34px);line-height:1.3;font-weight:550;letter-spacing:-.02em;max-width:30em}
+.about .side{display:flex;flex-direction:column;gap:16px}
+.about .side h3{margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools span{background:var(--paper);padding:8px 14px;font-size:16px;border-radius:999px}
+
+/* Cierre */
+.end{background:var(--signal);color:var(--ink);padding-block:160px 40px;overflow:hidden}
+.end .q{font-size:clamp(30px,3.6vw,56px);line-height:1.08;font-weight:650;letter-spacing:-.03em;max-width:15em}
+.end .acts{display:flex;gap:14px;flex-wrap:wrap}
+.end .big{font-size:min(10.6vw,200px);margin-top:140px;white-space:nowrap}
+.end .legal{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px;font-size:15px}
+
+/* ---------- PROYECTO ---------- */
+.ph-hero{padding-block:150px 64px}
+.ph-hero .back{display:inline-flex;gap:10px;align-items:center;text-decoration:none;font-weight:600;font-size:16px;margin-bottom:56px;min-height:44px}
+.ph-hero .back span{transition:transform .45s var(--e-out)}
+.ph-hero .back:hover span{transform:translateX(-6px)}
+.ph-hero h1{font-size:min(11vw,200px)}
+.ph-hero .sub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;margin-top:48px;align-items:end}
+.ph-hero .sub .lead{font-size:clamp(20px,1.9vw,27px);line-height:1.38;font-weight:450;max-width:620px}
+.ph-hero .ficha{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 24px;margin:0;font-size:16px;justify-self:end;max-width:460px;width:100%;border-top:1px solid rgba(11,12,13,.18);padding-top:16px}
+.ph-hero .ficha dt{color:var(--ink-2)}
+.ph-hero .ficha dd{margin:0;font-weight:550}
+.pvis{max-height:min(86svh,900px);position:relative;overflow:hidden;background:var(--paper-2)}
+.pcase{padding-top:120px}
+.pcase h2{font-size:clamp(40px,4.6vw,84px)}
+.pcase .cf{font-size:17px;gap:18px 32px;margin-top:0}
+.pvis .ghost{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:1;pointer-events:none;color:var(--paper-2);font-size:min(14vw,260px)}
+.pvis>img{display:block;width:100%;height:100%;max-height:min(86svh,900px);object-fit:cover}
+.pvis .hint{position:absolute;left:var(--gut);bottom:24px;font-size:15px;color:var(--ink-2);display:flex;gap:16px;align-items:center;flex-wrap:wrap;z-index:3}
+.viewer{padding-top:120px}
+.viewer .vtop{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap;margin-bottom:32px}
+.viewer h2{font-size:clamp(40px,4.6vw,84px)}
+.viewer .vtop p{font-size:16px;color:var(--ink-2)}
+.vbox{position:relative;background:var(--paper-2)}
+.vtools{position:absolute;left:max(20px,env(safe-area-inset-left,0px));top:20px;right:20px;z-index:4;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
+.vcomp{display:flex;flex-wrap:wrap;gap:8px;pointer-events:auto}
+.vcomp button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(11,12,13,.25);background:rgba(236,237,238,.85);color:var(--ink);font:600 15px var(--f);cursor:pointer;transition:background-color .3s ease,color .3s ease,border-color .3s ease}
+.vcomp button:hover{border-color:var(--ink)}
+.vcomp button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.vbox model-viewer{display:block;width:100%;height:min(70svh,740px);background:transparent;--poster-color:transparent;cursor:grab}
+.vbox .m3d{aspect-ratio:auto;height:min(70svh,740px)}
+@media(max-width:899px){.vbox model-viewer,.vbox .m3d{height:62svh}.vcomp button{min-height:40px;padding:0 14px;font-size:14px}}
+.vbox .vbtn{display:none}.vbox.on .vbtn{display:flex}
+.vcomp,.vctl,.vanim{display:none}.viewer.on .vcomp,.viewer.on .vanim{display:flex}
+.vbox model-viewer:active{cursor:grabbing}
+.vbtn{position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:20px;display:flex;gap:8px}
+.vbtn button{min-width:48px;height:48px;padding:0 14px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);font:600 20px/1 var(--f);cursor:pointer;transition:background-color .3s ease,color .3s ease}
+.vbtn button.txt{font-size:15px;padding:0 20px}
+.vbtn button:hover{background:var(--signal);color:var(--ink)}
+.pvis .hint button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);font:600 15px var(--f);cursor:pointer;transition:background-color .3s ease}
+.pvis .hint button:hover{background:var(--signal)}
+.pvis .hint button:disabled{opacity:.45;cursor:default}
+.figs{padding-block:120px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
+.figs .n{font-stretch:125%;font-weight:800;letter-spacing:-.05em;font-size:clamp(46px,5.2vw,96px);line-height:.88;display:block}
+.figs div:first-child .n{color:var(--signal)}
+.figs .l{display:block;margin-top:14px;font-size:17px}
+.blk{padding-block:120px 0}
+.tx2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 64px;align-items:start}
+.tx2 h2{font-size:clamp(40px,4.6vw,84px)}
+@media(min-width:900px){.tx2 h2{position:sticky;top:110px}}
+.tx2 .body{display:flex;flex-direction:column;gap:20px;max-width:680px}
+.tx2 .body>p:first-child{font-size:clamp(20px,1.7vw,24px);line-height:1.45}
+.specs{display:grid;gap:24px;margin-top:8px}
+.specs b{display:block;font-weight:650}
+.fig{display:flex;flex-direction:column;gap:12px}
+.fig .bx{overflow:hidden;background:var(--paper-2);cursor:zoom-in}
+.fig .bx.wh{background:var(--white)}
+.fig .bx img{width:100%}
+.fig figcaption{font-size:15px;color:var(--ink-2)}
+/* imagen a todo el ancho: nunca se recorta; si es muy alta se encaja dentro del alto de pantalla */
+.full .bx img{display:block;width:100%;height:auto;max-height:78svh;object-fit:contain}
+.fig .bx.cut{background:transparent}
+.grid{display:grid;gap:24px;align-items:start}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.drawband{background:var(--white);padding-block:110px;margin-top:120px}
+.drawband .fig .bx{background:var(--white)}
+.drawband + .blk{padding-top:120px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:16px 18px;text-align:left;font-size:17px}
+thead th{font-weight:600;color:var(--ink-2);border-bottom:1px solid rgba(11,12,13,.2)}
+tbody tr+tr td{border-top:1px solid rgba(11,12,13,.12)}
+td:not(:first-child),th:not(:first-child){text-align:right}
+.tblw{overflow-x:auto;background:var(--white);padding:10px;border-radius:4px}
+.steps{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 64px;align-items:center}
+.steps ol{list-style:none;margin:0;padding:0;counter-reset:s;display:flex;flex-direction:column;gap:24px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:baseline}
+.steps li::before{content:counter(s);font-stretch:125%;font-weight:800;font-size:48px;line-height:1;color:var(--signal)}
+.nextp{display:block;text-decoration:none;background:var(--night);color:var(--on-night);margin-top:200px;padding-block:120px;overflow:hidden}
+.nextp .k{font-size:17px;color:var(--on-night-2)}
+.nextp .t{font-size:min(11vw,200px);margin-top:20px;transition:color .4s ease}
+.nextp:hover .t{color:var(--signal)}
+.nextp .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:40px;align-items:end}
+.nextp .im{overflow:hidden;aspect-ratio:4/3}
+.nextp .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--e-out)}
+.nextp:hover .im img{transform:scale(1.07)}
+.nextp .im.wh{background:#fff}.nextp .im.wh img{object-fit:contain;padding:6%}
+
+/* Despiece señalado */
+.co .cbx{position:relative;overflow:hidden;cursor:zoom-in;background:var(--night-2)}
+.co .cbx img{width:100%;display:block}
+.co svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.co svg line{stroke:var(--on-night);stroke-width:.12;vector-effect:non-scaling-stroke;stroke-width:1px}
+.co svg circle{fill:var(--signal)}
+.co .cl{position:absolute;transform:translateY(-50%);font-size:clamp(11px,1vw,15px);font-weight:600;color:var(--on-night);white-space:nowrap;display:flex;gap:8px;align-items:center}
+.co .cl b{color:var(--signal);font-variant-numeric:tabular-nums}
+.co .cl.l{right:85.5%}.co .cl.r{left:80.5%}
+.co .cd{display:none}
+.co .clist{display:none}
+@media(max-width:899px){
+  .co svg,.co .cl{display:none}
+  .co .cd{display:grid;place-items:center;position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:var(--signal);color:var(--ink);font-size:12px;font-weight:700}
+  .co .clist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px;margin:8px 0 0;padding-left:22px;font-size:15px}
+}
+
+/* Franja BeluG: hélices en marcha */
+.band{position:relative;height:min(70svh,720px);background:var(--night);overflow:hidden;margin-top:120px}
+.band video,.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band p{position:absolute;left:var(--gut);right:var(--gut);bottom:24px;color:var(--on-night-2);font-size:15px;z-index:2;max-width:46em}
+.band.sk{height:auto;overflow:visible}
+.band.sk .bimg{position:relative;aspect-ratio:1600/640}
+.band.sk img{object-fit:contain}
+.band .bn{list-style:none;margin:0;padding:0}
+.band .bn li{position:absolute;color:var(--on-night);font-size:14px;line-height:1.4;width:min(16vw,250px);transform:translateY(-50%)}
+.band .bn li b{display:none}
+.band .bn li.r{margin-left:26px}.band .bn li.l{margin-left:-26px;transform:translate(-100%,-50%);text-align:right}
+@media(max-width:899px){.band{height:56svh;margin-top:88px}
+  .band.sk{height:auto}.band.sk .bimg{aspect-ratio:1000/640}.band.sk img{object-fit:cover;object-position:47% 50%}.band.sk p{position:static;padding:16px var(--gut) 28px}.band .bn{padding:16px var(--gut) 0;display:grid;gap:10px}
+  .band .bn li,.band .bn li.l,.band .bn li.r{position:static;transform:none;width:auto;margin:0;text-align:left;display:grid;grid-template-columns:28px 1fr;font-size:15px;color:var(--on-night-2)}
+  .band .bn li b{display:block;color:var(--on-night);font-weight:600}}
+
+/* Visor */
+.lb{position:fixed;inset:0;z-index:70;background:rgba(11,12,13,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));cursor:zoom-out}
+.lb img{max-height:84vh;width:auto;max-width:100%;object-fit:contain}
+.lb p{color:var(--on-night-2);font-size:15px;text-align:center}
+.lb button{position:absolute;top:max(18px,env(safe-area-inset-top,0px));right:max(18px,env(safe-area-inset-right,0px))}
+
+@media(max-width:899px){
+  .about .abc{grid-template-columns:minmax(0,1fr)}
+  .ph-hero .sub,.tx2,.steps,.nextp .row,.case{grid-template-columns:minmax(0,1fr)}
+  .ix a{grid-template-columns:36px minmax(0,1fr);padding:16px 0}.ix .r,.ix .d{grid-column:2}
+  .case{padding-block:64px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.more{padding-block:88px 120px}.work{padding-top:96px}
+  .pcase{padding-top:88px}
+  .ph-hero .ficha{justify-self:start}
+  .figs{grid-template-columns:repeat(2,minmax(0,1fr));padding-block:80px}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about{padding-block:120px}
+  .blk{padding-block:88px 0}.drawband{margin-top:88px;padding-block:72px}
+  .pvis,.pvis>img{max-height:62svh}
+  .end{padding-block:110px 32px}.end .big{margin-top:96px}
+  .nextp{margin-top:120px;padding-block:88px}
+}
+@media(max-width:520px){.g2,.g3,.cards{grid-template-columns:minmax(0,1fr)}.cf{grid-template-columns:minmax(0,1fr);gap:4px}.cf dd{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){
+  .about .say .w{opacity:1}
+  .btn::before,.card .im img{transition:none}
+}
+</style>
+
+<header class="hd" aria-label="Cabecera">
+  <div class="wrap in">
+    <a class="wm" href="#">Óscar Ramón Mendiguchía</a>
+    <nav aria-label="Principal"><a class="opt" data-a="proyectos" href="#proyectos">Proyectos</a><a class="opt" data-a="sobre-mi" href="#sobre-mi">Sobre mí</a><a data-a="contacto" href="#contacto">Contacto</a><a class="lang" id="lang" href="#" hreflang="en" lang="en" aria-label="English version">EN</a></nav>
+  </div>
+</header>
+<div class="veil" aria-hidden="true"><span id="veilT"></span></div>
+<main id="app" data-ssr="dron-generativo:es">
+<section class="wrap ph-hero">
+  <a class="back" href="/es#proyectos"><span aria-hidden="true">←</span> Todos los proyectos</a>
+  <h1 class="wide" aria-label="Dron generativo"><span class="mask fit"><span>Dron</span></span><span class="mask fit l2"><span>generativo</span></span></h1>
+  <div class="sub"><p class="lead rv">Chasis de dron FPV de 3″ sub-250 g: diseño generativo en Fusion 360, validación por elementos finitos e impresión en ASA.</p><dl class="ficha rv"><dt>Responsable</dt><dd>Diseño generativo, FEA y canopy</dd><dt>Fecha</dt><dd>2026 Q4</dd><dt>Herramientas</dt><dd>Fusion 360 (diseño generativo) · Inventor Stress Analysis · Inventor Nastran · Blender</dd></dl></div>
+</section>
+<div class="pvis"><img class="pimg" src="/img/dron-01.webp?v=cb72949d" alt="Dron generativo" width="1800" height="1012" fetchpriority="high" decoding="async" data-zoom="/img/dron-01.webp?v=cb72949d"></div>
+<section class="wrap figs"><div class="rv"><span class="n" data-count="28,2 g">28,2 g</span><span class="l">masa del chasis</span></div><div class="rv"><span class="n" data-count="≥ 55">≥ 55</span><span class="l">coeficiente de seguridad en vuelo</span></div></section>
+<section class="wrap pcase" aria-labelledby="cs-h"><div class="tx2"><h2 id="cs-h" class="wide rvh">El caso</h2><div class="body"><dl class="cf"><dt>Problema</dt><dd>Crear un chasis de dron FPV de 3″ impreso en 3D que aguante las cargas con rigidez y se comporte bien frente a las vibraciones.</dd><dt>Restricciones</dt><dd>Materiales imprimibles en FDM, potencia de los motores y categoría sub-250 g.</dd><dt>Decisión clave</dt><dd>Diseño generativo en Fusion 360 con cuatro casos de carga y objetivo de masa mínima con SF ≥ 2.</dd><dt>Alternativa descartada</dt><dd>Una geometría generativa fina y maciza, en lugar de gruesa y hueca.</dd><dt>Iteración</dt><dd>Simulación con un macizo de material equivalente en lugar del modelo hueco, inviable de mallar.</dd><dt>Validación</dt><dd>Estático en Inventor y modal en Nastran: desplazamiento por debajo de 0,5 mm y SF ≥ 55 en los casos de vuelo.</dd></dl></div></div></section>
+
+
+     <section class="viewer" id="visor" aria-labelledby="vw-h">
+       <div class="wrap vtop"><h2 id="vw-h" class="wide rvh">Explóralo</h2><p>Arrastra para girar · pellizca o usa + y − para acercar</p></div>
+       <div class="vbox"><div class="m3d " id="m3v" data-slug="dron-generativo"><img src="/img/dron-01.webp?v=cb72949d" alt="Dron generativo" loading="lazy" decoding="async"></div>
+       <div class="vtools">
+       <div class="vcomp vanim"><button type="button" data-anim="1" aria-pressed="false">Ver animación</button></div>
+       
+       
+       </div>
+         <div class="vbtn"><button type="button" data-z="1" aria-label="Acercar">+</button><button type="button" data-z="-1" aria-label="Alejar">−</button><button type="button" data-z="0" class="txt">Centrar</button></div></div>
+       <p class="wrap mdesc" id="m3v-d">Modelo 3D de Dron generativo: Chasis de dron FPV de 3″ sub-250 g: diseño generativo en Fusion 360, validación por elementos finitos e impresión en ASA. Diseño generativo en Fusion 360 con cuatro casos de carga y objetivo de masa mínima con SF ≥ 2.</p>
+     </section>
+<section class="wrap blk"><div class="tx2"><h2 class="wide rvh">La rigidez, no la resistencia</h2><div class="body rv"><p>Primero se analizó un chasis con geometrías parecidas a las de los chasis de carbono. Con los materiales FDM planteados no cumplía: se doblaba más de lo que admite el control de vuelo.</p><p>El desplazamiento va con 1/E y ningún filamento imprimible multiplica E por 4–5. La rigidez tenía que salir de la forma, así que se pasó a diseño generativo.</p></div></div></section><section class="drawband"><div class="wrap"><figure class="fig full"><div class="bx wh" data-zoom="/img/dron-fea-geometria.webp?v=30fc4209" data-cap="Chasis generativo: isométrica, planta y perfil" role="button" tabindex="0" aria-label="Ampliar: Chasis generativo: isométrica, planta y perfil"><img class="par" src="/img/dron-fea-geometria.webp?v=30fc4209" alt="Chasis generativo: isométrica, planta y perfil" width="2000" height="495" loading="lazy" decoding="async"></div><figcaption>Chasis generativo: isométrica, planta y perfil</figcaption></figure></div></section><section class="wrap blk"><div class="tx2"><h2 class="wide rvh">Estudio generativo</h2><div class="body rv"><p>Se compararon cuatro candidatos y se eligió el de mayores coeficientes de seguridad, para resistir mejor los golpes y reducir las vibraciones.</p><div class="specs"><p><b>Conservar</b>Asientos de motor, cuna de la batería, tacos del stack y pivotes de cámara.</p><p><b>Cargas</b>Empuje máximo, alabeo, caída e impacto lateral (C1–C4).</p><p><b>Simetría</b>Plano X = 0.</p><p><b>Fabricación</b>FDM con dirección de impresión Z y voladizo máximo de 45°.</p><p><b>Objetivo</b>Masa mínima con SF ≥ 2.</p></div></div></div></section><section class="wrap blk"><div class="grid g2"><figure class="fig "><div class="bx " data-zoom="/img/dron-02.webp?v=d9522bd2" data-cap="Perfil: largueros triangulados y viga trasera profunda" role="button" tabindex="0" aria-label="Ampliar: Perfil: largueros triangulados y viga trasera profunda"><img class="par" src="/img/dron-02.webp?v=d9522bd2" alt="Perfil: largueros triangulados y viga trasera profunda" width="1600" height="900" loading="lazy" decoding="async"></div><figcaption>Perfil: largueros triangulados y viga trasera profunda</figcaption></figure><figure class="fig "><div class="bx " data-zoom="/img/dron-04.webp?v=98fdb09a" data-cap="Planta: brazos cortos de gran canto" role="button" tabindex="0" aria-label="Ampliar: Planta: brazos cortos de gran canto"><img class="par" src="/img/dron-04.webp?v=98fdb09a" alt="Planta: brazos cortos de gran canto" width="1600" height="900" loading="lazy" decoding="async"></div><figcaption>Planta: brazos cortos de gran canto</figcaption></figure></div></section><section class="wrap blk"><div class="tx2"><h2 class="wide rvh">Simular lo que se imprime</h2><div class="body rv"><p>La pieza real es hueca: 2 paredes y gyroid al 5 %. Mallarla tal cual daba 1,85 millones de elementos y 75 minutos por malla.</p><p>Se sustituyó por un macizo de material equivalente con la misma rigidez a flexión E·I y la misma masa. Las tensiones de pared se recuperan con un factor de 3,3.</p><div class="specs"><p><b>Material equivalente</b>E 720 MPa, ρ 0,479 g/cm³.</p><p><b>Malla</b>117 745 tetraedros parabólicos; convergencia por debajo del 10 % en 3 pasos.</p><p><b>Modal</b>Inventor Nastran con masas concentradas de motores, batería, stack y cámara: 154,7 g.</p></div></div></div></section><section class="drawband"><div class="wrap"><figure class="fig full"><div class="bx wh" data-zoom="/img/dron-secciones.webp?v=e6c37290" data-cap="Sección de brazo: material impreso en azul y núcleo de relleno al 5 % en amarillo" role="button" tabindex="0" aria-label="Ampliar: Sección de brazo: material impreso en azul y núcleo de relleno al 5 % en amarillo"><img class="par" src="/img/dron-secciones.webp?v=e6c37290" alt="Sección de brazo: material impreso en azul y núcleo de relleno al 5 % en amarillo" width="896" height="404" loading="lazy" decoding="async"></div><figcaption>Sección de brazo: material impreso en azul y núcleo de relleno al 5 % en amarillo</figcaption></figure></div></section><section class="wrap blk"><figure class="fig full"><div class="bx " data-zoom="/img/dron-fea-c1c2.webp?v=cbed12f6" data-cap="C1 y C2: desplazamiento vertical y Von Mises con las sondas" role="button" tabindex="0" aria-label="Ampliar: C1 y C2: desplazamiento vertical y Von Mises con las sondas"><img class="par" src="/img/dron-fea-c1c2.webp?v=cbed12f6" alt="C1 y C2: desplazamiento vertical y Von Mises con las sondas" width="2000" height="920" loading="lazy" decoding="async"></div><figcaption>C1 y C2: desplazamiento vertical y Von Mises con las sondas</figcaption></figure></section><section class="wrap blk"><figure class="fig full"><div class="bx " data-zoom="/img/dron-fea-cargas.webp?v=4dee3fa8" data-cap="Desplazamiento total en los cuatro casos" role="button" tabindex="0" aria-label="Ampliar: Desplazamiento total en los cuatro casos"><img class="par" src="/img/dron-fea-cargas.webp?v=4dee3fa8" alt="Desplazamiento total en los cuatro casos" width="2000" height="920" loading="lazy" decoding="async"></div><figcaption>Desplazamiento total en los cuatro casos</figcaption></figure></section><section class="wrap blk"><div class="tx2"><h2 class="wide rvh">Resultados</h2><div class="body rv"><div class="specs"><p><b>Vuelo</b>0,12 mm en C1 y 0,46 mm en C2, por debajo de 0,5 mm, con SF ≥ 55.</p><p><b>Rigidez de brazo</b>30 N/mm delante y 170 N/mm detrás.</p><p><b>Caída</b>≈ 0,9 m en plano sobre suelo rígido. Cota pesimista, sin disipación.</p><p><b>Impacto lateral</b>≈ 2,5 m/s sin plastificar. Rompe en la raíz del brazo, no en la cuna.</p><p><b>Vibración</b>Torsión a 87,4 Hz y flexión de brazos por encima de 145 Hz.</p></div></div></div></section><section class="wrap blk"><figure class="fig full"><div class="bx " data-zoom="/img/dron-fea-modos.webp?v=bfe0f2fd" data-cap="Modos elásticos 7–10 en libre-libre" role="button" tabindex="0" aria-label="Ampliar: Modos elásticos 7–10 en libre-libre"><img class="par" src="/img/dron-fea-modos.webp?v=bfe0f2fd" alt="Modos elásticos 7–10 en libre-libre" width="2000" height="920" loading="lazy" decoding="async"></div><figcaption>Modos elásticos 7–10 en libre-libre</figcaption></figure></section><section class="wrap blk"><div class="tx2"><h2 class="wide rvh">Frente al chasis previo</h2><div class="body rv"><div class="tblw"><table><thead><tr><th scope="col"></th><th scope="col">Chasis previo</th><th scope="col">Generativo</th><th scope="col"></th></tr></thead><tbody><tr><td>Desplazamiento en C1</td><td>2,29 mm</td><td>0,12 mm</td><td>≈ 20 veces menos</td></tr><tr><td>Masa del chasis</td><td>34,6 g</td><td>28,2 g</td><td>−19 %</td></tr><tr><td>Rigidez de brazo</td><td>1,3–2,5 N/mm</td><td>30–170 N/mm</td><td>delanteros / traseros</td></tr><tr><td>Primer modo elástico</td><td>≈ 54 Hz</td><td>87 Hz</td><td>previo estimado</td></tr></tbody></table></div></div></div></section><section class="wrap blk"><div class="tx2"><h2 class="wide rvh">Coste frente a chasis comerciales</h2><div class="body rv"><div class="tblw"><table><thead><tr><th scope="col">Chasis</th><th scope="col">Tipo</th><th scope="col">Masa (g)</th><th scope="col">Precio (€)</th></tr></thead><tbody><tr><td>Generativo</td><td>ASA impreso, pull–push</td><td>≈ 28–29</td><td>≈ 0,8 (material)</td></tr><tr><td>HyperLite ToothFairy 3″</td><td>Carbono, carreras</td><td>30 (con tornillería)</td><td>32,99</td></tr><tr><td>ImpulseRC Micro Reverb 3″</td><td>Carbono, freestyle</td><td>33</td><td>50,99</td></tr><tr><td>GEPRC GEP-CL30</td><td>Carbono, cinewhoop con protectores</td><td>62,6 (con protectores)</td><td>48,99</td></tr><tr><td>Axisflying MANTA 30</td><td>Carbono, cinewhoop</td><td>86,5</td><td>49,99</td></tr></tbody></table></div><p style="font-size:15px;color:var(--ink-2)">Precios de tienda consultados en diciembre de 2026.</p></div></div></section><section class="wrap blk"><div class="tx2"><h2 class="wide rvh">Canopy y enganche</h2><div class="body rv"><p>Canopy VI Tiburón, con aleta dorsal que guía la antena. La cámara queda sujeta por el canopy con dos tornillos M2, así que los soportes de cámara salen del chasis.</p><p>El enganche trasero pasa de dos patitas que obligaban a tallar ranuras en el chasis a un clip único por fuera de la viga, a presión.</p><div class="specs"><p><b>Clip</b>10 mm de ancho, 1,6 mm de grueso, 0,35 mm de holgura y cantos de r 0,7 mm.</p><p><b>Interferencia</b>0 mm³ con el chasis y el resto de componentes.</p></div></div></div></section><section class="wrap blk"><div class="grid g2"><figure class="fig "><div class="bx " data-zoom="/img/dron-06.webp?v=f8957313" data-cap="Clip trasero sobre la viga" role="button" tabindex="0" aria-label="Ampliar: Clip trasero sobre la viga"><img class="par" src="/img/dron-06.webp?v=f8957313" alt="Clip trasero sobre la viga" width="1600" height="900" loading="lazy" decoding="async"></div><figcaption>Clip trasero sobre la viga</figcaption></figure><figure class="fig "><div class="bx " data-zoom="/img/dron-05.webp?v=220a0bfe" data-cap="DJI O4 Lite sujeta por el canopy" role="button" tabindex="0" aria-label="Ampliar: DJI O4 Lite sujeta por el canopy"><img class="par" src="/img/dron-05.webp?v=220a0bfe" alt="DJI O4 Lite sujeta por el canopy" width="1600" height="900" loading="lazy" decoding="async"></div><figcaption>DJI O4 Lite sujeta por el canopy</figcaption></figure></div></section><section class="wrap blk"><div class="tx2"><h2 class="wide rvh">Montaje</h2><div class="body rv"><div class="specs"><p><b>Propulsión</b>T-Motor F1404 con hélices Gemfan Hurricane 3525.</p><p><b>Electrónica</b>Stack FC + ESC y DJI O4 Lite.</p><p><b>Batería</b>Tattu 4S 450 mAh.</p><p><b>Tornillería</b>30 piezas DIN 912: M2 en motores, cámara y hélices; M3x18 con insertos de latón en el stack.</p></div></div></div></section><section class="wrap blk"><figure class="fig full"><div class="bx " data-zoom="/img/dron-07.webp?v=a05a9021" data-cap="Despiece: el chasis queda fijo y salen canopy, cámara, stack, batería y motores" role="button" tabindex="0" aria-label="Ampliar: Despiece: el chasis queda fijo y salen canopy, cámara, stack, batería y motores"><img class="par" src="/img/dron-07.webp?v=a05a9021" alt="Despiece: el chasis queda fijo y salen canopy, cámara, stack, batería y motores" width="1800" height="1012" loading="lazy" decoding="async"></div><figcaption>Despiece: el chasis queda fijo y salen canopy, cámara, stack, batería y motores</figcaption></figure></section>
+<a class="nextp" href="/proyectos/belug-04">
+  <div class="wrap row"><div><span class="k">Siguiente proyecto</span><p class="t wide fit">BeluG-04</p></div><span class="im "><img src="/img/belug-04-02.webp?v=3b2305e3" alt="" loading="lazy"></span></div>
+</a>
+<footer class="end" id="contacto">
+  <div class="wrap">
+    <div class="acts rv"><a class="btn" href="https://www.linkedin.com/in/oramonmendiguchia">Escribir por LinkedIn <span class="ar" aria-hidden="true">↗</span></a><a class="btn inv" href="https://www.youtube.com/@MendiMekanik">YouTube · MendiMekanik <span class="ar" aria-hidden="true">↗</span></a></div>
+    <p class="big wide mask fill" aria-hidden="true" id="bigname"><span>Óscar Ramón Mendiguchía</span></p>
+    <div class="legal"><span>© 2026 Óscar Ramón Mendiguchía</span><span>Valladolid · Diseñado y construido por Mendi</span></div>
+  </div>
+</footer></main>
+<div class="float" id="float" aria-hidden="true"></div>
+
+<script>self.ModelViewerElement = { meshoptDecoderLocation: '/assets/vendor/meshopt_decoder.js?v=4e9d0f0e' };</script>
+<script src="/assets/vendor/gsap.min.js?v=47da594c"></script>
+<script src="/assets/vendor/ScrollTrigger.min.js?v=ba1fa78e"></script>
+<script type="module" src="/assets/vendor/model-viewer.min.js"></script>
+<script>
+const DATAS = {"es": {"projects": [{"slug": "zaiclop", "name": "Zaiclop", "tagline": "Robot cuadrúpedo didáctico, impreso entero en 3D y construido con la placa, la batería y los sensores de un BQ Zowi.", "meta": ["Proyecto personal", "2026", "Fusion 360 · PlatformIO · Blender", "PLA · componentes reciclados de un BQ Zowi"], "figures": [["0", "componentes comprados"], ["8", "servos: cadera y rodilla en cada pata"], ["6,8 s", "carga del firmware por Bluetooth"]], "cover": {"src": "/img/zaiclop-01.webp?v=d2e45ec5", "w": 1500, "h": 844}, "coverKind": "photo", "hero": {"src": "/img/zaiclop-01.webp?v=d2e45ec5", "w": 1500, "h": 844}, "model": {"src": "/models/zaiclop.glb?v=364e69a1", "orbit": "30deg 72deg 115%", "cam": [[0, "32deg 64deg 0.68m", null]], "end": 9.0, "ctl": [["marcha", "Marcha"], ["baile", "Baile"], ["tapa", "Ocultar tapa"]], "len": 5}, "blocks": [{"type": "text", "title": "Segunda vida para un Zowi", "body": ["El Zowi es un robot educativo bípedo de BQ. Zaiclop aprovecha su placa, su batería, la matriz LED, el sensor de ultrasonidos, el zumbador, el micrófono y la tornillería M3. Los servos del Zowi se quedan fuera: las patas llevan ocho MG90S controlados por un PCA9685 por I2C.", "El objetivo es un robot didáctico: piezas impresas en FDM, componentes baratos y un montaje sencillo, con la tornillería del propio Zowi."], "specs": [["Cerebro", "Placa del Zowi, con un ATmega328P a 16 MHz."], ["Energía", "LiPo 1S de 4040 mAh del Zowi."], ["Actuación", "8 × MG90S con un controlador PCA9685 por I2C."], ["Sensores", "Ultrasonidos, micrófono y dos botones."], ["Expresión", "Matriz LED de 6 × 5 y zumbador."], ["Conexión", "Bluetooth clásico."]], "aside": null}, {"type": "images", "layout": "pair-tall", "items": [{"src": "/img/zaiclop-zowi-original.webp?v=fba6a64f", "w": 1050, "h": 1400, "kind": "photo", "cap": "El punto de partida: un BQ Zowi"}, {"src": "/img/zaiclop-zowi-placa.webp?v=33a2dedc", "w": 1050, "h": 1400, "kind": "photo", "cap": "La placa del Zowi, que pasa a ser el cerebro"}]}, {"type": "images", "layout": "full", "items": [{"src": "/img/zaiclop-zowi-componentes.webp?v=c71d1372", "w": 1400, "h": 1050, "kind": "photo", "cap": "Desmontaje: batería, matriz LED, ultrasonidos, placa y tornillería. Los cuatro servos del Zowi no se reutilizan"}]}, {"type": "images", "layout": "callouts", "items": [{"src": "/img/zaiclop-03.webp?v=892bc376", "w": 1500, "h": 844, "kind": "photo", "cap": "Despiece total: tapa y tornillos, placa del Zowi y PCA9685, bandeja, batería, matriz con su difusor, ultrasonidos con sus cuñas, servos y patas"}], "points": [[50.1, 5.3, "Tornillos de la tapa", "l", 6], [50, 14.2, "Tapa", "l", 15], [49.3, 26.7, "Placa del Zowi y PCA9685", "r", 22], [56, 31, "Difusor", "r", 31], [44.7, 33.8, "Bandeja electrónica", "l", 30], [56, 37.9, "Matriz LED", "r", 40], [48, 43.3, "Batería LiPo", "l", 42], [45.3, 52, "Cuerpo", "l", 53], [39, 54, "Servo MG90S", "l", 64], [30, 73.5, "Pata", "l", 82], [61.7, 64, "Ultrasonidos", "r", 62]]}, {"type": "text", "title": "Un solo ojo", "body": ["De ahí el nombre: Zaiclop es un cíclope. Su único ojo es la matriz LED de 6 × 5, detrás de un difusor de PLA blanco de 1,6 mm. Los dos cilindros de debajo no son ojos: son el emisor y el receptor del sensor de distancia por ultrasonidos."], "specs": [], "aside": null}, {"type": "images", "layout": "pair", "items": [{"src": "/img/zaiclop-ojo-real.webp?v=f08e1968", "w": 1400, "h": 1050, "kind": "photo", "cap": "El ojo encendido detrás del difusor; debajo, el sensor de distancia"}, {"src": "/img/zaiclop-02.webp?v=10217439", "w": 1400, "h": 1050, "kind": "photo", "cap": "Render del frontal con el ojo en reposo"}]}, {"type": "images", "layout": "full", "items": [{"src": "/img/zaiclop-05.webp?v=abf622fb", "w": 1500, "h": 400, "kind": "drawing", "cap": "Expresiones del ojo con los fotogramas del firmware: reposo, mirar a un lado, andar, obstáculo, feliz y dormir"}]}, {"type": "text", "title": "Diseñado para imprimir y montar", "body": ["El cuerpo y la tapa se imprimen sin soportes: los tacos de los servos de cadera llevan cuñas a 45° debajo, el bloque de los botones tiene la cara inferior a 45° y la tapa se imprime a 45°. Hasta llegar a la versión final se imprimieron tres cascos.", "El difusor entra desde arriba con 0,2 mm de holgura y queda atrapado al cerrar la tapa. El sensor de ultrasonidos se sujeta por su placa, sin tocar las cápsulas, con dos cuñas impresas extraíbles.", "Para calibrar los servos no hace falta instrumental: una plantilla impresa sujeta el robot en la postura de referencia del CAD."], "specs": [["Difusor", "1,6 mm, 8 capas de 0,2 mm, PLA blanco."]], "aside": null}, {"type": "images", "layout": "trio", "items": [{"src": "/img/zaiclop-printing-patas.webp?v=705a26a8", "w": 1400, "h": 1050, "kind": "photo", "cap": "Fémures y tibias en la Bambu Lab"}, {"src": "/img/zaiclop-printing-bandeja.webp?v=e1fb853b", "w": 1400, "h": 1050, "kind": "photo", "cap": "Bandeja aligerada y tapa"}, {"src": "/img/zaiclop-printing-casco.webp?v=b0529e3b", "w": 1400, "h": 1050, "kind": "photo", "cap": "Casco, impreso de pie"}]}, {"type": "images", "layout": "pair", "items": [{"src": "/img/zaiclop-cascos-v1-v3.webp?v=8c48f742", "w": 1400, "h": 1050, "kind": "photo", "cap": "Tres versiones del casco, con mi logo como ventilación de la batería"}, {"src": "/img/zaiclop-pintado.webp?v=43cacf54", "w": 1400, "h": 1050, "kind": "photo", "cap": "Casco y tapas de pata pintados"}]}, {"type": "images", "layout": "full", "items": [{"src": "/img/zaiclop-04.webp?v=6be12a3e", "w": 1270, "h": 714, "kind": "photo", "cap": "Perfil: patas de 55 + 55 mm con las rodillas hacia atrás"}]}, {"type": "text", "title": "Montaje", "body": ["Zaiclop se monta y se desmonta con un destornillador. Los cuatro servos de cadera se fijan con solo dos tornillos y unas cuñas impresas; la matriz LED y la bandeja electrónica entran a presión, y la tapa se cierra con tornillos.", "Con la tapa quitada, cada componente está a la vista y tiene una función reconocible: la placa del Zowi decide, el PCA9685 reparte la señal a los ocho servos, la batería alimenta, la matriz es el ojo y el sensor de ultrasonidos mide distancias. Montarlo sirve para entender cómo está organizado un robot por dentro: sensores, control, actuadores y energía."], "specs": [["Servos de cadera", "2 tornillos y cuñas impresas para los cuatro."], ["Matriz LED", "A presión, detrás del difusor."], ["Bandeja electrónica", "A presión, sobre la batería."], ["Tapa", "Tornillos M3."]], "aside": null}, {"type": "images", "layout": "quad", "items": [{"src": "/img/zaiclop-interior-bandeja.webp?v=3c564dc3", "w": 1400, "h": 1050, "kind": "photo", "cap": "Bandeja sobre la batería, entre los servos de cadera"}, {"src": "/img/zaiclop-ultrasonidos-cunas.webp?v=2d8a9a6a", "w": 1400, "h": 1050, "kind": "photo", "cap": "Ultrasonidos sujeto por la placa, con cuñas"}, {"src": "/img/zaiclop-interior-planta.webp?v=4a3ddc81", "w": 1400, "h": 1050, "kind": "photo", "cap": "Placa del Zowi y PCA9685 en el lomo"}, {"src": "/img/zaiclop-placa-en-cuerpo.webp?v=fabe4486", "w": 1400, "h": 1050, "kind": "photo", "cap": "Botones y USB accesibles desde el lateral"}]}, {"type": "text", "title": "Programado desde cero", "body": ["Antes de nada, copia de la flash original. Después, un firmware propio por capas en PlatformIO, puesto en marcha por escalones: cada uno con un criterio de paso antes de subir al siguiente.", "Con ocho servos arrancando a la vez desde la batería del Zowi, la placa no se reinicia ni cae la tensión del micro. El firmware se sube por cable USB o por Bluetooth; sin cable, la carga tarda 6,8 s."], "specs": [], "aside": null}, {"type": "images", "layout": "pair", "items": [{"src": "/img/zaiclop-banco-servos.webp?v=08406c59", "w": 1400, "h": 1050, "kind": "photo", "cap": "Banco de pruebas: placa, PCA9685 y ocho servos sueltos"}, {"src": "/img/zaiclop-primer-montaje.webp?v=9b1ce224", "w": 1400, "h": 1050, "kind": "photo", "cap": "Primer montaje, todavía sin tapa"}]}, {"type": "images", "layout": "full", "items": [{"src": "/img/zaiclop-proto-1.webp?v=9f6ad6e0", "w": 1500, "h": 844, "kind": "photo", "cap": "Prototipo terminado: el ojo encendido detrás del difusor y, debajo, el sensor de ultrasonidos"}]}, {"type": "images", "layout": "quad", "items": [{"src": "/img/zaiclop-proto-2.webp?v=bb44b4bb", "w": 1400, "h": 1050, "kind": "photo", "cap": "De frente, con el ojo en reposo"}, {"src": "/img/zaiclop-proto-3.webp?v=e830d08c", "w": 1400, "h": 1050, "kind": "photo", "cap": "Sentado"}, {"src": "/img/zaiclop-proto-4.webp?v=bbf28c4b", "w": 1400, "h": 1050, "kind": "photo", "cap": "Cabeceo con el morro abajo"}, {"src": "/img/zaiclop-proto-5.webp?v=5362fed1", "w": 1400, "h": 1050, "kind": "photo", "cap": "Base del casco, con los dos tornillos del montaje de los servos"}]}, {"type": "text", "title": "Control desde el móvil", "body": ["Una web app en Chrome se conecta por Bluetooth (Web Serial) o por USB: mando con joystick, programas, posturas, animaciones del ojo y telemetría. Tiene un modo de demostración para probarla sin robot."], "specs": [], "aside": null}, {"type": "images", "layout": "full", "items": [{"src": "/img/zaiclop-06.webp?v=90048f4f", "w": 1440, "h": 900, "kind": "photo", "cap": "App de control en modo demostración"}]}, {"type": "text", "title": "Cómo se ha trabajado", "body": ["El proyecto lo he dirigido yo de principio a fin: definí el propósito, los requisitos y la arquitectura, tomé todas las decisiones de diseño y validé cada paso en el banco de pruebas y en el robot.", "Claude, combinando Fable 5.2 y Opus 5.5, ha trabajado bajo esa dirección como ejecutor: modelado híbrido en Fusion 360 y escritura del firmware, siempre sobre mis especificaciones y sujeto a mi revisión. Las verificaciones, las pruebas y la ingeniería de diseño han sido responsabilidad mía."], "specs": [], "aside": null}], "ficha": ["Diseño, CAD, firmware y montaje", "2026 Q4", "Fusion 360 · PlatformIO · Blender · Bambu Lab (FDM)"], "reto": "Robótica · reutilizar electrónica", "caso": {"problema": "Dar una segunda vida a la electrónica de un BQ Zowi: un robot cuadrúpedo didáctico con piezas FDM, componentes baratos y montaje sencillo.", "restriccion": "Placa, batería LiPo 1S, sensores y tornillería M3 del Zowi como base fija. Cuerpo y tapa impresos sin soportes; montaje y desmontaje con un destornillador.", "decision": "Ocho MG90S controlados por un PCA9685 por I2C.", "descartado": "Los cuatro servos originales del Zowi, que no se reutilizan.", "iteracion": "Tres cascos impresos hasta la versión final. Firmware propio puesto en marcha por escalones, cada uno con un criterio de paso.", "validacion": "Con los ocho servos arrancando a la vez desde la batería, la placa no se reinicia ni cae la tensión del micro.", "aprendizaje": ""}}, {"slug": "dron-generativo", "name": "Dron generativo", "tagline": "Chasis de dron FPV de 3″ sub-250 g: diseño generativo en Fusion 360, validación por elementos finitos e impresión en ASA.", "meta": ["Diseño Mecánico · UVa", "2026", "Fusion 360 · Inventor · Nastran · Blender", "ASA impreso en FDM"], "figures": [["28,2 g", "masa del chasis"], ["≥ 55", "coeficiente de seguridad en vuelo"]], "cover": {"src": "/img/dron-01.webp?v=cb72949d", "w": 1800, "h": 1012}, "coverKind": "photo", "hero": {"src": "/img/dron-01.webp?v=cb72949d", "w": 1800, "h": 1012}, "model": {"src": "/models/dron.glb?v=abc63a42", "orbit": "30deg 65deg 105%", "cycle": "/models/dron.glb?v=abc63a42", "anim": "ensamblaje_explosionado", "cam": [[0, null, null]], "end": 5.0}, "blocks": [{"type": "text", "title": "La rigidez, no la resistencia", "body": ["Primero se analizó un chasis con geometrías parecidas a las de los chasis de carbono. Con los materiales FDM planteados no cumplía: se doblaba más de lo que admite el control de vuelo.", "El desplazamiento va con 1/E y ningún filamento imprimible multiplica E por 4–5. La rigidez tenía que salir de la forma, así que se pasó a diseño generativo."], "specs": [], "aside": null}, {"type": "images", "layout": "full", "items": [{"src": "/img/dron-fea-geometria.webp?v=30fc4209", "w": 2000, "h": 495, "kind": "drawing", "cap": "Chasis generativo: isométrica, planta y perfil"}]}, {"type": "text", "title": "Estudio generativo", "body": ["Se compararon cuatro candidatos y se eligió el de mayores coeficientes de seguridad, para resistir mejor los golpes y reducir las vibraciones."], "specs": [["Conservar", "Asientos de motor, cuna de la batería, tacos del stack y pivotes de cámara."], ["Cargas", "Empuje máximo, alabeo, caída e impacto lateral (C1–C4)."], ["Simetría", "Plano X = 0."], ["Fabricación", "FDM con dirección de impresión Z y voladizo máximo de 45°."], ["Objetivo", "Masa mínima con SF ≥ 2."]], "aside": null}, {"type": "images", "layout": "pair", "items": [{"src": "/img/dron-02.webp?v=d9522bd2", "w": 1600, "h": 900, "kind": "photo", "cap": "Perfil: largueros triangulados y viga trasera profunda"}, {"src": "/img/dron-04.webp?v=98fdb09a", "w": 1600, "h": 900, "kind": "photo", "cap": "Planta: brazos cortos de gran canto"}]}, {"type": "text", "title": "Simular lo que se imprime", "body": ["La pieza real es hueca: 2 paredes y gyroid al 5 %. Mallarla tal cual daba 1,85 millones de elementos y 75 minutos por malla.", "Se sustituyó por un macizo de material equivalente con la misma rigidez a flexión E·I y la misma masa. Las tensiones de pared se recuperan con un factor de 3,3."], "specs": [["Material equivalente", "E 720 MPa, ρ 0,479 g/cm³."], ["Malla", "117 745 tetraedros parabólicos; convergencia por debajo del 10 % en 3 pasos."], ["Modal", "Inventor Nastran con masas concentradas de motores, batería, stack y cámara: 154,7 g."]], "aside": null}, {"type": "images", "layout": "full", "items": [{"src": "/img/dron-secciones.webp?v=e6c37290", "w": 896, "h": 404, "kind": "drawing", "cap": "Sección de brazo: material impreso en azul y núcleo de relleno al 5 % en amarillo"}]}, {"type": "images", "layout": "full", "items": [{"src": "/img/dron-fea-c1c2.webp?v=cbed12f6", "w": 2000, "h": 920, "kind": "photo", "cap": "C1 y C2: desplazamiento vertical y Von Mises con las sondas"}]}, {"type": "images", "layout": "full", "items": [{"src": "/img/dron-fea-cargas.webp?v=4dee3fa8", "w": 2000, "h": 920, "kind": "photo", "cap": "Desplazamiento total en los cuatro casos"}]}, {"type": "text", "title": "Resultados", "body": [], "specs": [["Vuelo", "0,12 mm en C1 y 0,46 mm en C2, por debajo de 0,5 mm, con SF ≥ 55."], ["Rigidez de brazo", "30 N/mm delante y 170 N/mm detrás."], ["Caída", "≈ 0,9 m en plano sobre suelo rígido. Cota pesimista, sin disipación."], ["Impacto lateral", "≈ 2,5 m/s sin plastificar. Rompe en la raíz del brazo, no en la cuna."], ["Vibración", "Torsión a 87,4 Hz y flexión de brazos por encima de 145 Hz."]], "aside": null}, {"type": "images", "layout": "full", "items": [{"src": "/img/dron-fea-modos.webp?v=bfe0f2fd", "w": 2000, "h": 920, "kind": "photo", "cap": "Modos elásticos 7–10 en libre-libre"}]}, {"type": "table", "title": "Frente al chasis previo", "head": ["", "Chasis previo", "Generativo", ""], "rows": [["Desplazamiento en C1", "2,29 mm", "0,12 mm", "≈ 20 veces menos"], ["Masa del chasis", "34,6 g", "28,2 g", "−19 %"], ["Rigidez de brazo", "1,3–2,5 N/mm", "30–170 N/mm", "delanteros / traseros"], ["Primer modo elástico", "≈ 54 Hz", "87 Hz", "previo estimado"]], "note": ""}, {"type": "table", "title": "Coste frente a chasis comerciales", "head": ["Chasis", "Tipo", "Masa (g)", "Precio (€)"], "rows": [["Generativo", "ASA impreso, pull–push", "≈ 28–29", "≈ 0,8 (material)"], ["HyperLite ToothFairy 3″", "Carbono, carreras", "30 (con tornillería)", "32,99"], ["ImpulseRC Micro Reverb 3″", "Carbono, freestyle", "33", "50,99"], ["GEPRC GEP-CL30", "Carbono, cinewhoop con protectores", "62,6 (con protectores)", "48,99"], ["Axisflying MANTA 30", "Carbono, cinewhoop", "86,5", "49,99"]], "note": "Precios de tienda consultados en diciembre de 2026."}, {"type": "text", "title": "Canopy y enganche", "body": ["Canopy VI Tiburón, con aleta dorsal que guía la antena. La cámara queda sujeta por el canopy con dos tornillos M2, así que los soportes de cámara salen del chasis.", "El enganche trasero pasa de dos patitas que obligaban a tallar ranuras en el chasis a un clip único por fuera de la viga, a presión."], "specs": [["Clip", "10 mm de ancho, 1,6 mm de grueso, 0,35 mm de holgura y cantos de r 0,7 mm."], ["Interferencia", "0 mm³ con el chasis y el resto de componentes."]], "aside": null}, {"type": "images", "layout": "pair", "items": [{"src": "/img/dron-06.webp?v=f8957313", "w": 1600, "h": 900, "kind": "photo", "cap": "Clip trasero sobre la viga"}, {"src": "/img/dron-05.webp?v=220a0bfe", "w": 1600, "h": 900, "kind": "photo", "cap": "DJI O4 Lite sujeta por el canopy"}]}, {"type": "text", "title": "Montaje", "body": [], "specs": [["Propulsión", "T-Motor F1404 con hélices Gemfan Hurricane 3525."], ["Electrónica", "Stack FC + ESC y DJI O4 Lite."], ["Batería", "Tattu 4S 450 mAh."], ["Tornillería", "30 piezas DIN 912: M2 en motores, cámara y hélices; M3x18 con insertos de latón en el stack."]], "aside": null}, {"type": "images", "layout": "full", "items": [{"src": "/img/dron-07.webp?v=a05a9021", "w": 1800, "h": 1012, "kind": "photo", "cap": "Despiece: el chasis queda fijo y salen canopy, cámara, stack, batería y motores"}]}], "ficha": ["Diseño generativo, FEA y canopy", "2026 Q4", "Fusion 360 (diseño generativo) · Inventor Stress Analysis · Inventor Nastran · Blender"], "reto": "Estructura · rigidez con diseño generativo", "caso": {"problema": "Crear un chasis de dron FPV de 3″ impreso en 3D que aguante las cargas con rigidez y se comporte bien frente a las vibraciones.", "restriccion": "Materiales imprimibles en FDM, potencia de los motores y categoría sub-250 g.", "decision": "Diseño generativo en Fusion 360 con cuatro casos de carga y objetivo de masa mínima con SF ≥ 2.", "descartado": "Una geometría generativa fina y maciza, en lugar de gruesa y hueca.", "iteracion": "Simulación con un macizo de material equivalente en lugar del modelo hueco, inviable de mallar.", "validacion": "Estático en Inventor y modal en Nastran: desplazamiento por debajo de 0,5 mm y SF ≥ 55 en los casos de vuelo.", "aprendizaje": ""}}, {"slug": "belug-04", "name": "BeluG-04", "tagline": "Dron conceptual con hélices helicoidales y carcasa de cuerpo continuo.", "meta": ["Proyecto personal · MON Drones", "2025–2026", "Fusion 360"], "figures": [["3:1", "relación empuje/peso (TWR)"], ["4", "hélices helicoidales de tres palas"], ["Crazyflie 2.1", "controlador previsto para el prototipo"]], "cover": {"src": "/img/belug-04-02.webp?v=3b2305e3", "w": 1500, "h": 844}, "coverKind": "photo", "hero": {"src": "/img/belug-04-01.webp?v=29369072", "w": 1500, "h": 838}, "model": {"src": "/models/belug.glb?v=688b4f70", "orbit": "35deg 68deg 110%"}, "blocks": [{"type": "text", "title": "Bocetos de la carcasa", "body": ["Primeras exploraciones a mano alzada: volúmenes ovalados y continuos vistos desde arriba, de perfil y en perspectiva, con una línea que recorre el cuerpo y separa las dos mitades de la carcasa.", "En el centro, un esquema de la disposición general: cuerpo central, brazos y rotores. La línea perimetral de los bocetos reaparece en el diseño final como la banda de luz."], "specs": [], "aside": null}, {"type": "images", "layout": "full", "items": [{"src": "/img/cfaad656-boceto.webp?v=77d98b64", "w": 1500, "h": 836, "kind": "drawing", "cap": "Bocetos de la carcasa y disposición de brazos y rotores"}]}, {"type": "text", "title": "Hélices helicoidales y carcasa aerodinámica", "body": [], "specs": [["Propulsión", "Cuatro rotores con hélices helicoidales de tres palas, con una relación empuje/peso de 3:1."], ["Carcasa", "Carcasa aerodinámica de cuerpo continuo, con una única banda de luz como firma visual."], ["Objetivo", "Concepto de dron centrado en la estabilidad, la velocidad y la agilidad."]], "aside": null}, {"type": "images", "layout": "trio", "items": [{"src": "/img/belug-04-02.webp?v=3b2305e3", "w": 1500, "h": 844, "kind": "photo", "cap": "Vista cenital"}, {"src": "/img/belug-04-04.webp?v=4137213f", "w": 1500, "h": 844, "kind": "photo", "cap": "Contrapicado"}, {"src": "/img/belug-04-05.webp?v=3441af39", "w": 1500, "h": 844, "kind": "photo", "cap": "Contrapicado trasero"}, {"src": "/img/belug-04-06.webp?v=40485cf2", "w": 1500, "h": 844, "kind": "photo", "cap": "Cuerpo y banda de luz"}, {"src": "/img/belug-04-07.webp?v=9153dbd5", "w": 1500, "h": 844, "kind": "photo", "cap": "Brazo y aro perimetral"}, {"src": "/img/belug-04-08.webp?v=b868411d", "w": 1500, "h": 844, "kind": "photo", "cap": "Detalle inferior con sensor"}]}, {"type": "images", "layout": "pair-tall", "items": [{"src": "/img/belug-04-01.webp?v=29369072", "w": 1500, "h": 838, "kind": "photo", "cap": "En escena: prado"}, {"src": "/img/belug-04-09.webp?v=2005f5d2", "w": 1500, "h": 844, "kind": "photo", "cap": "En escena: montaña"}]}], "ficha": ["Proyecto personal", "2025", "Fusion 360 · Blender · 3ds Max"], "reto": "Concepto · forma y propulsión", "band": {"svg": "/img/belug-flujo.svg?v=f585bf1b", "notes": [[18.8, 41.9, "l", "Punto de remanso: la velocidad cae a cero y la presión es máxima (Cp = 1)."], [35.0, 17.2, "r", "Las líneas se juntan: el flujo se acelera y la presión baja sobre el lomo."], [20.0, 73.4, "l", "Escalón bajo el morro: posible separación local. Suavizar la transición."], [56.1, 25.0, "r", "Desprendimiento: la cola se corta y el flujo se suelta del cuerpo."], [71.1, 73.4, "r", "Estela de baja presión: buena parte del arrastre nace aquí. Afinar la cola la estrecha."]]}}, {"slug": "mecanismo-dosificador", "name": "Mecanismo dosificador", "tagline": "Un tapón que dosifica especias por giros de 120°, sin agitar el bote.", "meta": ["Trabajo en equipo · 3.er curso", "Tolerancias, FDM y prototipo", "rPET monomaterial · prototipo en PET-G"], "figures": [["≈1,14 ml", "volumen real por click"], ["120°", "giro por click, con trinquete"], ["142 mm", "altura del conjunto"], ["±0,10 mm", "tolerancia general"]], "cover": {"src": "/img/qiub-01.webp?v=0a2e8518", "w": 1100, "h": 1344}, "coverKind": "photo", "hero": {"src": "/img/qiub-01.webp?v=0a2e8518", "w": 1100, "h": 1344}, "model": {"src": "/models/qiub.glb?v=42736bba", "orbit": "30deg 78deg 140%", "cycle": "/models/mecanismo.glb?v=9cd329d1", "anim": "ciclo", "cam": [[0, "166deg 85deg 1.5m", "-0.042m -0.47m -0.145m"], [6.9, null, null]], "end": 8.0}, "blocks": [{"type": "text", "title": "Dosificar especias sin agitar el bote", "body": ["Las tapas perforadas obligan a sacudir el envase, sobredosifican y dejan entrar el vapor de la cocción. La propuesta es un tapón con tornillo sin fin que entrega una dosis fija por cada giro de 120° y cierra el paso al soltarlo.", "Se integra en la línea de envasado existente, con la misma rosca y el mismo bote, y se diseña en rPET monomaterial. Una tolva asimétrica con difusores en diente evita que el polvo forme bóveda."], "specs": [], "aside": null}, {"type": "images", "layout": "full", "items": [{"src": "/img/qiub-02.webp?v=72c0fcbb", "w": 1500, "h": 844, "kind": "photo", "cap": "Panel del proyecto: mecanismo de trinquete, embudo excéntrico y cotas"}]}, {"type": "text", "title": "Del boceto al tornillo sin fin", "body": ["Se exploraron compuertas y válvulas por gravedad, pero atascaban y ocupaban demasiado. Los primeros esquemas ya contraponen el molinillo tradicional, de giro libre, con un dosificador limitado por rosca.", "El tornillo sin fin resolvía el volumen exacto y la barrera contra derrames en un espacio mínimo, y se integraba en el tapón sin alterar el bote de la marca."], "specs": [], "aside": null}, {"type": "images", "layout": "full", "items": [{"src": "/img/42e1e9e0-boceto.webp?v=f091c87d", "w": 1500, "h": 868, "kind": "drawing", "cap": "Bocetos: mecanismo, graduaciones, tornillo sin fin y tapón en sección"}]}, {"type": "text", "title": "Planos acotados", "body": ["La tapa y el tornillo se montan a presión: un pivote en el extremo del eje encaja en un taladro ciego moldeado en la tapa, sin piezas de fijación adicionales.", "El trinquete vuelve a la posición de bloqueo por la elasticidad del propio material. Tolerancia general ±0,10 mm, más estricta en el ajuste eje-agujero."], "specs": [], "aside": null}, {"type": "images", "layout": "pair", "items": [{"src": "/img/qiub-04.webp?v=1e281ac5", "w": 1500, "h": 1072, "kind": "drawing", "cap": "Plano de conjunto con sección A-A"}, {"src": "/img/qiub-05.webp?v=2f5e8e60", "w": 1500, "h": 1072, "kind": "drawing", "cap": "Plano de la tapa"}]}, {"type": "text", "title": "Iterar hasta que fluya y retenga", "body": ["Prototipos impresos para eliminar la compactación del producto: embudo asimétrico y orificio de salida calibrado. La versión final, en PET-G, funciona con producto real y se integra en la gama actual de botes."], "specs": [], "aside": null}, {"type": "images", "layout": "pair", "items": [{"src": "/img/qiub-06.webp?v=e0d129d7", "w": 1500, "h": 308, "kind": "photo", "cap": "Cuatro iteraciones impresas"}, {"src": "/img/qiub-07.webp?v=21aea1e4", "w": 1500, "h": 509, "kind": "photo", "cap": "Prototipo final en PET-G sobre botes reales"}]}, {"type": "table", "title": "Masa por click, validada con pesaje directo", "head": ["Especia", "g/ml", "g/click"], "rows": [["Cúrcuma", "0,55", "0,63"], ["N. moscada", "0,50", "0,57"], ["Cayena", "0,45", "0,51"]], "note": "Densidades aproximadas."}], "ficha": ["Encargado principal de diseño y prototipado", "2026 Q1", "CATIA V5 · Blender · impresión FDM en PET-G"], "reto": "Mecanismo · tolerancias y FDM", "caso": {"problema": "Las tapas perforadas obligan a sacudir el envase, sobredosifican y dejan entrar el vapor de la cocción.", "restriccion": "Misma rosca y mismo bote de la línea de envasado existente, rPET monomaterial y tolerancia general de ±0,10 mm.", "decision": "Tornillo sin fin en el tapón: dosis fija por cada giro de 120° con trinquete, y el paso se cierra al soltarlo.", "descartado": "Compuertas y válvulas por gravedad: atascaban y ocupaban demasiado.", "iteracion": "Prototipos impresos para eliminar la compactación del producto: embudo asimétrico y orificio de salida calibrado.", "validacion": "Masa por click medida con pesaje directo en cúrcuma, nuez moscada y cayena: ≈1,14 ml reales por click.", "aprendizaje": ""}}, {"slug": "ovum-g1", "name": "OVUM G-1", "tagline": "Monturas ultraligeras de biocerámico de cáscara de huevo.", "meta": ["Concurso SILMO Optical Design", "2026", "Fusion 360 · diseño generativo", "Biocerámico de cáscara de huevo"], "figures": [["152,76 mm", "ancho de montura"], ["164,65 mm", "longitud de patilla"], ["49,25 mm", "altura en vista lateral"]], "cover": {"src": "/img/ovum-g1-02.webp?v=03dfed15", "w": 1200, "h": 1023}, "coverKind": "photo", "hero": {"src": "/img/ovum-g1-01.webp?v=6dcd7af1", "w": 1480, "h": 1804}, "model": {"src": "/models/ovum.glb?v=e36b5498", "orbit": "25deg 72deg 115%", "cycle": "/models/gafas.glb?v=1b091e56", "anim": "intro", "cam": [[0, "-48deg 74deg 3.2m", "-0.22m 0m 0m"], [5.5, null, null]], "end": 6.4}, "blocks": [{"type": "text", "title": "Un residuo que vuelve a ser estructura", "body": ["Monturas ópticas ultraligeras y circulares fabricadas con un biocerámico de residuo de cáscara de huevo. Optimización topológica en los puntos críticos con las herramientas de diseño generativo de Fusion."], "specs": [], "aside": null}, {"type": "images", "layout": "pair", "items": [{"src": "/img/7aee43e1-boceto.webp?v=a39ed707", "w": 1500, "h": 831, "kind": "drawing", "cap": "Bocetos: perspectiva, frontal y vistas de la patilla"}, {"src": "/img/5b6baa98-boceto.webp?v=a4d77a61", "w": 907, "h": 392, "kind": "drawing", "cap": "Detalle: patillas aligeradas"}]}, {"type": "text", "title": "Menos material donde no hay tensión", "body": ["Las patillas siguen la lógica del hueso trabecular y de las redes de micelio: una resta estratégica de material en las zonas de baja carga. El resultado es un componente rígido y robusto con mucha menos masa."], "specs": [], "aside": null}, {"type": "images", "layout": "trio", "items": [{"src": "/img/ovum-g1-05.webp?v=627c059a", "w": 1114, "h": 878, "kind": "cutout", "cap": "Perspectiva"}, {"src": "/img/ovum-g1-06.webp?v=0944a23b", "w": 1375, "h": 342, "kind": "cutout", "cap": "Vista lateral"}, {"src": "/img/ovum-g1-07.webp?v=6fd2b6f0", "w": 1000, "h": 892, "kind": "render", "cap": "Puestas"}]}, {"type": "text", "title": "De la cáscara a la montura", "body": ["La pasta de cáscara de huevo transforma un residuo orgánico en un material estructuralmente sólido. Su acabado natural y texturizado enlaza el producto directamente con su origen biológico."], "specs": [], "aside": null}, {"type": "images", "layout": "full", "items": [{"src": "/img/ovum-g1-08.webp?v=bd87767e", "w": 1500, "h": 830, "kind": "photo", "cap": "Bisagra en pasta de cáscara de huevo, textura moteada"}]}, {"type": "text", "title": "Prototipo impreso", "body": ["Antes del biocerámico, la geometría se prueba impresa en el taller: ajuste en la cara, apertura de las patillas y aligeramientos."], "specs": [], "aside": null}, {"type": "images", "layout": "pair", "items": [{"src": "/img/ovum-proto-01.webp?v=2d41d7d8", "w": 1600, "h": 1200, "kind": "photo", "cap": "Montura recién impresa en la Bambu Lab"}, {"src": "/img/ovum-proto-02.webp?v=74124536", "w": 1600, "h": 1200, "kind": "photo", "cap": "Prototipo lijado, vista lateral"}]}, {"type": "text", "title": "Ajuste, lentes y bisagras", "body": [], "specs": [["Ergonomía", "Geometría envolvente para ampliar la visión periférica, ajuste optimizado en el puente nasal y canales de ventilación."], ["Lentes", "Encaje mecánico desde la base de la montura, sin tornillos: retención segura y cambio de lente rápido."], ["Bisagras", "Absorben la carga cíclica y reparten la tensión por igual en las patillas para proteger el material orgánico."]], "aside": null}, {"type": "images", "layout": "pair", "items": [{"src": "/img/ovum-g1-09.webp?v=170dd193", "w": 1500, "h": 421, "kind": "drawing", "cap": "Campo visual periférico y ajuste"}, {"src": "/img/ovum-g1-10.webp?v=eb8ebddd", "w": 1500, "h": 1085, "kind": "drawing", "cap": "Vistas acotadas y componentes de encaje"}]}], "ficha": ["Diseño y optimización topológica", "2026 Q2", "Fusion 360 (diseño generativo) · Blender · impresión FDM y SLA · biocerámico de cáscara de huevo"], "reto": "Material · optimización topológica", "caso": {"problema": "Monturas ópticas ultraligeras fabricadas con un residuo: biocerámico de cáscara de huevo.", "restriccion": "Un material orgánico que hay que proteger de la carga cíclica en bisagras y patillas.", "decision": "Optimización topológica con el diseño generativo de Fusion: se resta material en las zonas de baja carga, con la lógica del hueso trabecular.", "descartado": "", "iteracion": "Antes del biocerámico, la geometría se prueba impresa: ajuste en la cara, apertura de las patillas y aligeramientos.", "validacion": "", "aprendizaje": ""}}, {"slug": "bmw-m6-concept", "name": "BMW M6 concept", "tagline": "Investigación de marca y modelo 3D de un nuevo M6 en CATIA V5, superficie a superficie.", "meta": ["Diseño Asistido por Ordenador · UVa", "CATIA V5 · Blender"], "figures": [["4,7 m", "de largo"], ["1,3 m", "de alto"]], "cover": {"src": "/img/bmw-m6-concept-02.webp?v=da80ae3f", "w": 1500, "h": 840}, "coverKind": "photo", "hero": {"src": "/img/bmw-m6-concept-02.webp?v=da80ae3f", "w": 1500, "h": 840}, "model": {"src": "/models/bmw.glb?v=6be00c53", "orbit": "30deg 76deg 105%"}, "blocks": [{"type": "text", "title": "Una línea que envuelve el coche", "body": ["La exploración partió de la identidad de BMW: el flujo futurista del i8, la estampa musculosa de los M y la elegancia de la Serie 7. La idea central, una línea continua que envuelve el coche, se simplificó al tramo trasero, unificando el pilar A con el alerón."], "specs": [], "aside": null}, {"type": "images", "layout": "full", "items": [{"src": "/img/080d5c52-boceto.webp?v=1c3c9ec0", "w": 1500, "h": 595, "kind": "drawing", "cap": "Bocetos: frontales, tres cuartos y perfiles"}]}, {"type": "text", "title": "Del boceto al modelo paramétrico", "body": ["Modelo paramétrico en CATIA V5 con dimensiones y geometría de referencia definidas desde el principio, organizado en árbol por subgrupos. Fill para superficies simples como el capó y Multisección para el guardabarros trasero, con control de curvatura y continuidad."], "specs": [], "aside": null}, {"type": "images", "layout": "pair", "items": [{"src": "/img/bmw-m6-concept-04.webp?v=b5f981c1", "w": 1200, "h": 1046, "kind": "photo", "cap": "Planos de referencia y superficies en CATIA V5"}, {"src": "/img/9ed85c93-boceto.webp?v=e45524af", "w": 1500, "h": 968, "kind": "drawing", "cap": "Alzado, frontal y planta"}]}, {"type": "text", "title": "Firma lumínica y entorno", "body": ["Los riñones iluminados y el piloto trasero definen la identidad del coche de noche. Pruebas de color y escena en calle, carretera y circuito."], "specs": [], "aside": null}, {"type": "images", "layout": "trio", "items": [{"src": "/img/bmw-m6-concept-02.webp?v=da80ae3f", "w": 1500, "h": 840, "kind": "photo", "cap": "Firma lumínica frontal"}, {"src": "/img/bmw-m6-concept-06.webp?v=1948f366", "w": 1500, "h": 858, "kind": "photo", "cap": "Trasera nocturna en carretera"}, {"src": "/img/bmw-m6-concept-07.webp?v=6980d906", "w": 1500, "h": 794, "kind": "photo", "cap": "Piloto trasero"}, {"src": "/img/bmw-m6-concept-08.webp?v=adfe0981", "w": 1500, "h": 1200, "kind": "photo", "cap": "En pista"}, {"src": "/img/bmw-m6-concept-09.webp?v=38b60b8f", "w": 1500, "h": 770, "kind": "photo", "cap": "Perfil delantero"}, {"src": "/img/bmw-m6-concept-10.webp?v=00c4d696", "w": 1386, "h": 927, "kind": "photo", "cap": "En circuito"}]}], "ficha": ["Trabajo individual", "2024", "CATIA V5 · Blender"], "reto": "Superficies · CATIA V5"}, {"slug": "mies", "name": "MIES", "tagline": "Mobiliario modular: la espiga de cereal convertida en pilar de aluminio.", "meta": ["Proyecto de cátedra · ETSAVA", "2026", "Al 5052 H32 · contrachapado de chopo"], "figures": [["+20", "configuraciones posibles"], ["2100 mm", "altura de los pilares"], ["36°", "ángulo del trapecio"], ["100 %", "materiales reciclables"]], "cover": {"src": "/img/mies-02.webp?v=49a76eb4", "w": 968, "h": 1026}, "coverKind": "drawing", "hero": {"src": "/img/mies-01.webp?v=1b1081ec", "w": 880, "h": 640}, "model": {"src": "/models/mies_v.glb?v=5abcb993", "orbit": "30deg 74deg 105%", "cycle": "/models/mies.glb?v=aa5f9484", "anim": "montaje", "cam": [[0, null, null]], "end": 5.55, "sweep": 50, "comps": [["Un módulo", "/models/mies_v.glb?v=5abcb993", 0], ["Pentágono", "/models/mies_pentagono.glb?v=ccab8eaf", 7.0], ["Refugio", "/models/mies_refugio.glb?v=b94d2f35", 9.0], ["Zig-zag", "/models/mies_zigzag.glb?v=8244434a", 9.0], ["En C", "/models/mies_c.glb?v=741cb0ff", 7.8]]}, "blocks": [{"type": "text", "title": "Menos es más, en Castilla", "body": ["MIES. 1. f. Cereal maduro listo para ser segado, base del paisaje castellano. 2. m. (Arq.) Arquitectura basada en la claridad material y estructural.", "Mobiliario modular basado en una inversión conceptual: la fragilidad de las espigas de cereal se convierte en pilares de aluminio. Su geometría trapezoidal permite agrupaciones espaciales basadas en el pentágono."], "specs": [], "aside": null}, {"type": "images", "layout": "full", "items": [{"src": "/img/mies-02.webp?v=49a76eb4", "w": 968, "h": 1026, "kind": "drawing", "cap": "Renders del mobiliario MIES"}]}, {"type": "text", "title": "Pilares de aluminio y baldas de chopo", "body": ["Las baldas, de contrachapado de chopo, tienen una posición fija determinada por cortes precisos que, al encajar en los pilares, definen la estructura. Las perforaciones de los perfiles permiten anclar cuerdas tensadas y sostener paneles A1.", "El chopo crea un vínculo con los recursos forestales de Castilla y León; el aluminio aporta la precisión industrial."], "specs": [], "aside": null}, {"type": "images", "layout": "trio", "items": [{"src": "/img/mies-03.webp?v=b90c9438", "w": 458, "h": 760, "kind": "drawing", "cap": "Alzado acotado de pilares y baldas"}, {"src": "/img/mies-04.webp?v=1fdc4a13", "w": 520, "h": 235, "kind": "drawing", "cap": "Planta de la balda base"}, {"src": "/img/mies-05.webp?v=4974bb12", "w": 343, "h": 454, "kind": "drawing", "cap": "Baldas B.1 a B.3"}]}, {"type": "text", "title": "Del círculo al zig-zag", "body": ["En círculo, los módulos crean zonas de reunión abiertas; alternados en zig-zag, la estructura se estira para acompañar zonas de paso. Las configuraciones abiertas funcionan como pequeños refugios que dividen el espacio de forma suave."], "specs": [], "aside": null}, {"type": "images", "layout": "pair", "items": [{"src": "/img/mies-06.webp?v=e736fa16", "w": 370, "h": 550, "kind": "drawing", "cap": "Plantas: pentágono, zig-zag y refugio"}, {"src": "/img/mies-07.webp?v=73584926", "w": 435, "h": 420, "kind": "drawing", "cap": "Siete módulos en pentágono"}]}, {"type": "steps", "title": "De abajo hacia arriba", "items": ["Se asienta la base para dar estabilidad al conjunto.", "Se encajan los pilares que forman el esqueleto estructural.", "Con el bastidor levantado, se colocan las baldas de abajo hacia arriba."], "image": {"src": "/img/mies-08.webp?v=701aa68b", "w": 290, "h": 515, "kind": "drawing", "cap": "Despiece del módulo"}}, {"type": "text", "title": "Bolsa de rafia reciclada", "body": ["Rafia agrícola reciclada de alta resistencia. Las asas permiten cargar la pieza entre dos personas: la instalación es un esfuerzo compartido desde el primer momento."], "specs": [], "aside": {"src": "/img/mies-09.webp?v=0aeb77f6", "w": 365, "h": 240, "kind": "drawing", "cap": "Dos personas cargando la bolsa"}}], "ficha": ["Planos y despiece · modelado 3D y renders", "2026 Q1", "CATIA V5"], "reto": "Mobiliario modular · ensamblaje"}, {"slug": "ingenieria-inversa", "name": "Ingeniería inversa · Taller", "tagline": "Una pieza descatalogada del calefactor de un Peugeot 205, medida, modelada e instalada en horas.", "meta": ["Taller propio", "Calibre · CAD · FDM Bambu Lab"], "figures": [["±0,05 mm", "tolerancia del modelo"], ["1 h 30", "de diseño completo"], ["1983–1998", "Peugeot 205, sin recambio"]], "cover": {"src": "/img/ingenieria-inversa-01.webp?v=15115191", "w": 1500, "h": 612}, "coverKind": "photo", "hero": {"src": "/img/ingenieria-inversa-01.webp?v=15115191", "w": 1500, "h": 612}, "model": {"src": "/models/rev.glb?v=ce0fafd9", "orbit": "40deg 62deg 120%"}, "blocks": [{"type": "text", "title": "No había recambio", "body": ["Un componente del módulo calefactor del Peugeot 205 (1983–1998) sin recambio disponible. La solución es restituirlo: medir el original, modelarlo por completo e imprimir un primer prototipo."], "specs": [], "aside": null}, {"type": "images", "layout": "trio", "items": [{"src": "/img/ingenieria-inversa-01.webp?v=15115191", "w": 1500, "h": 612, "kind": "photo", "cap": "Original y réplica"}, {"src": "/img/ingenieria-inversa-02.webp?v=1eae7c8b", "w": 973, "h": 553, "kind": "photo", "cap": "La pieza en su módulo"}, {"src": "/img/ingenieria-inversa-03.webp?v=ac41ce75", "w": 1100, "h": 623, "kind": "photo", "cap": "Medición con calibre"}]}, {"type": "text", "title": "Del calibre al primer prototipo", "body": ["La pieza se modela por completo a partir de la medición del original, con tolerancias de ±0,05 mm. Para la impresión se elige la orientación que hace trabajar las capas a favor de la resistencia."], "specs": [], "aside": null}, {"type": "images", "layout": "quad", "items": [{"src": "/img/ingenieria-inversa-04.webp?v=0e89ed01", "w": 641, "h": 641, "kind": "photo", "cap": "Modelo CAD · planta"}, {"src": "/img/ingenieria-inversa-05.webp?v=d3fc9dad", "w": 623, "h": 624, "kind": "photo", "cap": "Modelo CAD · isométrica"}, {"src": "/img/ingenieria-inversa-06.webp?v=6e37da4a", "w": 650, "h": 650, "kind": "photo", "cap": "Orientación y capas en el laminador"}, {"src": "/img/ingenieria-inversa-07.webp?v=cdda20c3", "w": 1400, "h": 507, "kind": "photo", "cap": "Primer prototipo imprimiéndose"}]}], "ficha": ["Proyecto personal", "2026", "Fusion 360 · Bambu Lab A1 (FDM)"], "reto": "Ingeniería inversa · recambio"}]}, "en": {"projects": [{"slug": "zaiclop", "name": "Zaiclop", "tagline": "An educational quadruped robot, fully 3D-printed and built on the board, battery and sensors of a BQ Zowi.", "meta": ["Personal project", "2026", "Fusion 360 · PlatformIO · Blender", "PLA · parts recycled from a BQ Zowi"], "figures": [["0", "parts bought"], ["8", "servos: hip and knee on each leg"], ["6.8 s", "firmware upload over Bluetooth"]], "cover": {"src": "/img/zaiclop-01.webp?v=d2e45ec5", "w": 1500, "h": 844}, "coverKind": "photo", "hero": {"src": "/img/zaiclop-01.webp?v=d2e45ec5", "w": 1500, "h": 844}, "model": {"src": "/models/zaiclop.glb?v=364e69a1", "orbit": "30deg 72deg 115%", "cam": [[0, "32deg 64deg 0.68m", null]], "end": 9.0, "ctl": [["marcha", "Walk"], ["baile", "Dance"], ["tapa", "Hide lid"]], "len": 5}, "blocks": [{"type": "text", "title": "A second life for a Zowi", "body": ["The Zowi is a two-legged educational robot by BQ. Zaiclop reuses its board, battery, LED matrix, ultrasonic sensor, buzzer, microphone and M3 screws. The Zowi servos stay out: the legs use eight MG90S driven by a PCA9685 over I2C.", "The goal is an educational robot: FDM-printed parts, cheap components and simple assembly with the Zowi’s own screws."], "specs": [["Brain", "Zowi board with an ATmega328P at 16 MHz."], ["Power", "The Zowi’s 1S 4040 mAh LiPo."], ["Actuation", "8 × MG90S with a PCA9685 controller over I2C."], ["Sensors", "Ultrasonic, microphone and two buttons."], ["Expression", "6 × 5 LED matrix and buzzer."], ["Link", "Classic Bluetooth."]], "aside": null}, {"type": "images", "layout": "pair-tall", "items": [{"src": "/img/zaiclop-zowi-original.webp?v=fba6a64f", "w": 1050, "h": 1400, "kind": "photo", "cap": "The starting point: a BQ Zowi"}, {"src": "/img/zaiclop-zowi-placa.webp?v=33a2dedc", "w": 1050, "h": 1400, "kind": "photo", "cap": "The Zowi board, now the robot’s brain"}]}, {"type": "images", "layout": "full", "items": [{"src": "/img/zaiclop-zowi-componentes.webp?v=c71d1372", "w": 1400, "h": 1050, "kind": "photo", "cap": "Teardown: battery, LED matrix, ultrasonic sensor, board and screws. The four Zowi servos are not reused"}]}, {"type": "images", "layout": "callouts", "items": [{"src": "/img/zaiclop-03.webp?v=892bc376", "w": 1500, "h": 844, "kind": "photo", "cap": "Full exploded view: lid and screws, Zowi board and PCA9685, tray, battery, matrix with its diffuser, ultrasonic sensor with its wedges, servos and legs"}], "points": [[50.1, 5.3, "Lid screws", "l", 6], [50, 14.2, "Lid", "l", 15], [49.3, 26.7, "Zowi board and PCA9685", "r", 22], [56, 31, "Diffuser", "r", 31], [44.7, 33.8, "Electronics tray", "l", 30], [56, 37.9, "LED matrix", "r", 40], [48, 43.3, "LiPo battery", "l", 42], [45.3, 52, "Body", "l", 53], [39, 54, "MG90S servo", "l", 64], [30, 73.5, "Leg", "l", 82], [61.7, 64, "Ultrasonic sensor", "r", 62]]}, {"type": "text", "title": "One eye", "body": ["Hence the name: Zaiclop is a cyclops. Its only eye is the 6 × 5 LED matrix, behind a 1.6 mm white PLA diffuser. The two cylinders below are not eyes: they are the transmitter and receiver of the ultrasonic distance sensor."], "specs": [], "aside": null}, {"type": "images", "layout": "pair", "items": [{"src": "/img/zaiclop-ojo-real.webp?v=f08e1968", "w": 1400, "h": 1050, "kind": "photo", "cap": "The eye lit behind the diffuser; below it, the distance sensor"}, {"src": "/img/zaiclop-02.webp?v=10217439", "w": 1400, "h": 1050, "kind": "photo", "cap": "Render of the front with the eye at rest"}]}, {"type": "images", "layout": "full", "items": [{"src": "/img/zaiclop-05.webp?v=abf622fb", "w": 1500, "h": 400, "kind": "drawing", "cap": "Eye expressions from the firmware frames: rest, looking aside, walking, obstacle, happy and sleeping"}]}, {"type": "text", "title": "Designed to print and assemble", "body": ["The body and lid print without supports: the hip-servo bosses have 45° wedges underneath, the button block has a 45° underside and the lid prints at 45°. Three shells were printed before the final version.", "The diffuser drops in from above with 0.2 mm clearance and is trapped when the lid closes. The ultrasonic sensor is held by its board, never by the capsules, with two removable printed wedges.", "Calibrating the servos needs no instruments: a printed jig holds the robot in the CAD reference pose."], "specs": [["Diffuser", "1.6 mm, 8 layers of 0.2 mm, white PLA."]], "aside": null}, {"type": "images", "layout": "trio", "items": [{"src": "/img/zaiclop-printing-patas.webp?v=705a26a8", "w": 1400, "h": 1050, "kind": "photo", "cap": "Femurs and tibias on the Bambu Lab"}, {"src": "/img/zaiclop-printing-bandeja.webp?v=e1fb853b", "w": 1400, "h": 1050, "kind": "photo", "cap": "Lightened tray and lid"}, {"src": "/img/zaiclop-printing-casco.webp?v=b0529e3b", "w": 1400, "h": 1050, "kind": "photo", "cap": "Shell, printed upright"}]}, {"type": "images", "layout": "pair", "items": [{"src": "/img/zaiclop-cascos-v1-v3.webp?v=8c48f742", "w": 1400, "h": 1050, "kind": "photo", "cap": "Three versions of the shell, with my logo as the battery vent"}, {"src": "/img/zaiclop-pintado.webp?v=43cacf54", "w": 1400, "h": 1050, "kind": "photo", "cap": "Painted shell and leg covers"}]}, {"type": "images", "layout": "full", "items": [{"src": "/img/zaiclop-04.webp?v=6be12a3e", "w": 1270, "h": 714, "kind": "photo", "cap": "Profile: 55 + 55 mm legs with knees pointing backwards"}]}, {"type": "text", "title": "Assembly", "body": ["Zaiclop goes together and comes apart with a screwdriver. The four hip servos are held by just two screws and some printed wedges; the LED matrix and the electronics tray press-fit, and the lid closes with screws.", "With the lid off, every component is in view and has a recognisable job: the Zowi board decides, the PCA9685 passes the signal to the eight servos, the battery powers it all, the matrix is the eye and the ultrasonic sensor measures distance. Building it shows how a robot is organised inside: sensors, control, actuators and power."], "specs": [["Hip servos", "2 screws and printed wedges for all four."], ["LED matrix", "Press-fit, behind the diffuser."], ["Electronics tray", "Press-fit, above the battery."], ["Lid", "M3 screws."]], "aside": null}, {"type": "images", "layout": "quad", "items": [{"src": "/img/zaiclop-interior-bandeja.webp?v=3c564dc3", "w": 1400, "h": 1050, "kind": "photo", "cap": "Tray over the battery, between the hip servos"}, {"src": "/img/zaiclop-ultrasonidos-cunas.webp?v=2d8a9a6a", "w": 1400, "h": 1050, "kind": "photo", "cap": "Ultrasonic sensor held by its board, with wedges"}, {"src": "/img/zaiclop-interior-planta.webp?v=4a3ddc81", "w": 1400, "h": 1050, "kind": "photo", "cap": "Zowi board and PCA9685 in the back"}, {"src": "/img/zaiclop-placa-en-cuerpo.webp?v=fabe4486", "w": 1400, "h": 1050, "kind": "photo", "cap": "Buttons and USB reachable from the side"}]}, {"type": "text", "title": "Programmed from scratch", "body": ["First, a backup of the original flash. Then a layered firmware of my own in PlatformIO, brought up step by step, each step with a pass criterion before moving on.", "With eight servos starting at once from the Zowi battery, the board does not reset and the microcontroller voltage does not drop. Firmware uploads over USB cable or over Bluetooth; cable-free, it takes 6.8 s."], "specs": [], "aside": null}, {"type": "images", "layout": "pair", "items": [{"src": "/img/zaiclop-banco-servos.webp?v=08406c59", "w": 1400, "h": 1050, "kind": "photo", "cap": "Test bench: board, PCA9685 and eight loose servos"}, {"src": "/img/zaiclop-primer-montaje.webp?v=9b1ce224", "w": 1400, "h": 1050, "kind": "photo", "cap": "First assembly, still without the lid"}]}, {"type": "images", "layout": "full", "items": [{"src": "/img/zaiclop-proto-1.webp?v=9f6ad6e0", "w": 1500, "h": 844, "kind": "photo", "cap": "Finished prototype: the eye lit behind the diffuser and, below it, the ultrasonic sensor"}]}, {"type": "images", "layout": "quad", "items": [{"src": "/img/zaiclop-proto-2.webp?v=bb44b4bb", "w": 1400, "h": 1050, "kind": "photo", "cap": "Front view, eye at rest"}, {"src": "/img/zaiclop-proto-3.webp?v=e830d08c", "w": 1400, "h": 1050, "kind": "photo", "cap": "Sitting"}, {"src": "/img/zaiclop-proto-4.webp?v=bbf28c4b", "w": 1400, "h": 1050, "kind": "photo", "cap": "Pitching nose-down"}, {"src": "/img/zaiclop-proto-5.webp?v=5362fed1", "w": 1400, "h": 1050, "kind": "photo", "cap": "Underside of the shell, with the two screws that mount the servos"}]}, {"type": "text", "title": "Phone control", "body": ["A Chrome web app connects over Bluetooth (Web Serial) or USB: joystick, programs, poses, eye animations and telemetry. A demo mode lets you try it without the robot."], "specs": [], "aside": null}, {"type": "images", "layout": "full", "items": [{"src": "/img/zaiclop-06.webp?v=90048f4f", "w": 1440, "h": 900, "kind": "photo", "cap": "Control app in demo mode"}]}, {"type": "text", "title": "How it was made", "body": ["I led the project from start to finish: I set the purpose, the requirements and the architecture, made every design decision and validated each step on the test bench and on the robot.", "Claude, combining Fable 5.2 and Opus 5.5, worked under that direction as the executor: hybrid modelling in Fusion 360 and writing the firmware, always to my specifications and subject to my review. Verification, testing and design engineering were my responsibility."], "specs": [], "aside": null}], "ficha": ["Design, CAD, firmware and assembly", "2026 Q4", "Fusion 360 · PlatformIO · Blender · Bambu Lab (FDM)"], "reto": "Robotics · reusing electronics", "caso": {"problema": "Give the electronics of a BQ Zowi a second life: an educational quadruped robot with FDM parts, cheap components and simple assembly.", "restriccion": "The Zowi board, 1S LiPo, sensors and M3 screws as a fixed base. Body and lid print without supports; it goes together and comes apart with a screwdriver.", "decision": "Eight MG90S controlled by a PCA9685 over I2C.", "descartado": "The four original Zowi servos, which are not reused.", "iteracion": "Three shells printed before the final version. Own firmware brought up step by step, each step with a pass criterion.", "validacion": "With all eight servos starting at once from the battery, the board does not reset and the microcontroller voltage does not drop.", "aprendizaje": ""}}, {"slug": "dron-generativo", "name": "Generative drone", "tagline": "A sub-250 g 3″ FPV drone frame: generative design in Fusion 360, finite element validation and printed in ASA.", "meta": ["Mechanical Design · UVa", "2026", "Fusion 360 · Inventor · Nastran · Blender", "FDM-printed ASA"], "figures": [["28.2 g", "frame mass"], ["≥ 55", "safety factor in flight"]], "cover": {"src": "/img/dron-01.webp?v=cb72949d", "w": 1800, "h": 1012}, "coverKind": "photo", "hero": {"src": "/img/dron-01.webp?v=cb72949d", "w": 1800, "h": 1012}, "model": {"src": "/models/dron.glb?v=abc63a42", "orbit": "30deg 65deg 105%", "cycle": "/models/dron.glb?v=abc63a42", "anim": "ensamblaje_explosionado", "cam": [[0, null, null]], "end": 5.0}, "blocks": [{"type": "text", "title": "Stiffness, not strength", "body": ["A frame with geometry similar to carbon frames was analysed first. With the FDM materials considered it did not pass: it deflected more than flight control allows.", "Deflection scales with 1/E and no printable filament multiplies E by 4–5. The stiffness had to come from the shape, so the work moved to generative design."], "specs": [], "aside": null}, {"type": "images", "layout": "full", "items": [{"src": "/img/dron-fea-geometria.webp?v=30fc4209", "w": 2000, "h": 495, "kind": "drawing", "cap": "Generative frame: isometric, top and side views"}]}, {"type": "text", "title": "Generative study", "body": ["Four candidates were compared and the one with the highest safety factors was chosen, to take impacts better and reduce vibration."], "specs": [["Preserve", "Motor seats, battery cradle, stack standoffs and camera pivots."], ["Loads", "Full thrust, roll, drop and side impact (C1–C4)."], ["Symmetry", "X = 0 plane."], ["Manufacturing", "FDM, Z print direction, 45° maximum overhang."], ["Objective", "Minimum mass with SF ≥ 2."]], "aside": null}, {"type": "images", "layout": "pair", "items": [{"src": "/img/dron-02.webp?v=d9522bd2", "w": 1600, "h": 900, "kind": "photo", "cap": "Side: triangulated rails and a deep rear beam"}, {"src": "/img/dron-04.webp?v=98fdb09a", "w": 1600, "h": 900, "kind": "photo", "cap": "Top: short, deep arms"}]}, {"type": "text", "title": "Simulating what gets printed", "body": ["The real part is hollow: 2 walls and 5 % gyroid. Meshing it as is meant 1.85 million elements and 75 minutes per mesh.", "It was replaced by a solid of equivalent material with the same bending stiffness E·I and the same mass. Wall stresses are recovered with a factor of 3.3."], "specs": [["Equivalent material", "E 720 MPa, ρ 0.479 g/cm³."], ["Mesh", "117,745 parabolic tetrahedra; convergence below 10 % in 3 steps."], ["Modal", "Inventor Nastran with lumped masses for motors, battery, stack and camera: 154.7 g."]], "aside": null}, {"type": "images", "layout": "full", "items": [{"src": "/img/dron-secciones.webp?v=e6c37290", "w": 896, "h": 404, "kind": "drawing", "cap": "Arm section: printed material in blue, 5 % infill core in yellow"}]}, {"type": "images", "layout": "full", "items": [{"src": "/img/dron-fea-c1c2.webp?v=cbed12f6", "w": 2000, "h": 920, "kind": "photo", "cap": "C1 and C2: vertical displacement and Von Mises with probes"}]}, {"type": "images", "layout": "full", "items": [{"src": "/img/dron-fea-cargas.webp?v=4dee3fa8", "w": 2000, "h": 920, "kind": "photo", "cap": "Total displacement in the four load cases"}]}, {"type": "text", "title": "Results", "body": [], "specs": [["Flight", "0.12 mm in C1 and 0.46 mm in C2, below 0.5 mm, with SF ≥ 55."], ["Arm stiffness", "30 N/mm front and 170 N/mm rear."], ["Drop", "≈ 0.9 m flat onto rigid ground. A pessimistic bound, without dissipation."], ["Side impact", "≈ 2.5 m/s without yielding. It breaks at the arm root, not at the cradle."], ["Vibration", "Torsion at 87.4 Hz and arm bending above 145 Hz."]], "aside": null}, {"type": "images", "layout": "full", "items": [{"src": "/img/dron-fea-modos.webp?v=bfe0f2fd", "w": 2000, "h": 920, "kind": "photo", "cap": "Elastic modes 7–10, free-free"}]}, {"type": "table", "title": "Against the earlier frame", "head": ["", "Earlier frame", "Generative", ""], "rows": [["Displacement in C1", "2.29 mm", "0.12 mm", "≈ 20 times less"], ["Frame mass", "34.6 g", "28.2 g", "−19 %"], ["Arm stiffness", "1.3–2.5 N/mm", "30–170 N/mm", "front / rear"], ["First elastic mode", "≈ 54 Hz", "87 Hz", "earlier one estimated"]], "note": ""}, {"type": "table", "title": "Cost against commercial frames", "head": ["Frame", "Type", "Mass (g)", "Price (€)"], "rows": [["Generative", "Printed ASA, pull–push", "≈ 28–29", "≈ 0.8 (material)"], ["HyperLite ToothFairy 3″", "Carbon, racing", "30 (with hardware)", "32.99"], ["ImpulseRC Micro Reverb 3″", "Carbon, freestyle", "33", "50.99"], ["GEPRC GEP-CL30", "Carbon, cinewhoop with guards", "62.6 (with guards)", "48.99"], ["Axisflying MANTA 30", "Carbon, cinewhoop", "86.5", "49.99"]], "note": "Retail prices checked in December 2026."}, {"type": "text", "title": "Canopy and clip", "body": ["Canopy VI Tiburón, with a dorsal fin that guides the antenna. The canopy holds the camera with two M2 screws, so the camera mounts come off the frame.", "The rear attachment goes from two small hooks that needed slots cut into the frame to a single snap-fit clip outside the beam."], "specs": [["Clip", "10 mm wide, 1.6 mm thick, 0.35 mm clearance and r 0.7 mm edges."], ["Interference", "0 mm³ with the frame and every other part."]], "aside": null}, {"type": "images", "layout": "pair", "items": [{"src": "/img/dron-06.webp?v=f8957313", "w": 1600, "h": 900, "kind": "photo", "cap": "Rear clip over the beam"}, {"src": "/img/dron-05.webp?v=220a0bfe", "w": 1600, "h": 900, "kind": "photo", "cap": "DJI O4 Lite held by the canopy"}]}, {"type": "text", "title": "Assembly", "body": [], "specs": [["Propulsion", "T-Motor F1404 with Gemfan Hurricane 3525 props."], ["Electronics", "FC + ESC stack and DJI O4 Lite."], ["Battery", "Tattu 4S 450 mAh."], ["Fasteners", "30 DIN 912 parts: M2 on motors, camera and props; M3x18 with brass inserts on the stack."]], "aside": null}, {"type": "images", "layout": "full", "items": [{"src": "/img/dron-07.webp?v=a05a9021", "w": 1800, "h": 1012, "kind": "photo", "cap": "Exploded view: the frame stays put while canopy, camera, stack, battery and motors move out"}]}], "ficha": ["Generative design, FEA and canopy", "2026 Q4", "Fusion 360 (generative design) · Inventor Stress Analysis · Inventor Nastran · Blender"], "reto": "Structure · stiffness through generative design", "caso": {"problema": "Build a 3D-printed 3″ FPV drone frame stiff enough to carry the loads and with sound behaviour under vibration.", "restriccion": "FDM-printable materials, motor power and the sub-250 g class.", "decision": "Generative design in Fusion 360 with four load cases and a minimum-mass objective at SF ≥ 2.", "descartado": "A thin, solid generative geometry instead of a thick, hollow one.", "iteracion": "Simulation with a solid of equivalent material instead of the hollow model, which could not be meshed in practice.", "validacion": "Static in Inventor and modal in Nastran: displacement below 0.5 mm and SF ≥ 55 in the flight cases.", "aprendizaje": ""}}, {"slug": "belug-04", "name": "BeluG-04", "tagline": "Concept drone with helical propellers and a continuous-body shell.", "meta": ["Personal project · MON Drones", "2025–2026", "Fusion 360"], "figures": [["3:1", "thrust-to-weight ratio (TWR)"], ["4", "three-blade helical propellers"], ["Crazyflie 2.1", "planned controller for the prototype"]], "cover": {"src": "/img/belug-04-02.webp?v=3b2305e3", "w": 1500, "h": 844}, "coverKind": "photo", "hero": {"src": "/img/belug-04-01.webp?v=29369072", "w": 1500, "h": 838}, "model": {"src": "/models/belug.glb?v=688b4f70", "orbit": "35deg 68deg 110%"}, "blocks": [{"type": "text", "title": "Shell sketches", "body": ["First freehand explorations: continuous oval volumes seen from above, in profile and in perspective, with a line running around the body that splits the two halves of the shell.", "In the centre, a layout scheme: central body, arms and rotors. The perimeter line from the sketches returns in the final design as the light band."], "specs": [], "aside": null}, {"type": "images", "layout": "full", "items": [{"src": "/img/cfaad656-boceto.webp?v=77d98b64", "w": 1500, "h": 836, "kind": "drawing", "cap": "Sketches of the shell and the arm and rotor layout"}]}, {"type": "text", "title": "Helical propellers and an aerodynamic shell", "body": [], "specs": [["Propulsion", "Four rotors with three-blade helical propellers and a 3:1 thrust-to-weight ratio."], ["Shell", "Aerodynamic continuous-body shell, with a single light band as its visual signature."], ["Goal", "A drone concept built around stability, speed and agility."]], "aside": null}, {"type": "images", "layout": "trio", "items": [{"src": "/img/belug-04-02.webp?v=3b2305e3", "w": 1500, "h": 844, "kind": "photo", "cap": "Top view"}, {"src": "/img/belug-04-04.webp?v=4137213f", "w": 1500, "h": 844, "kind": "photo", "cap": "Low angle"}, {"src": "/img/belug-04-05.webp?v=3441af39", "w": 1500, "h": 844, "kind": "photo", "cap": "Low angle, rear"}, {"src": "/img/belug-04-06.webp?v=40485cf2", "w": 1500, "h": 844, "kind": "photo", "cap": "Body and light band"}, {"src": "/img/belug-04-07.webp?v=9153dbd5", "w": 1500, "h": 844, "kind": "photo", "cap": "Arm and perimeter ring"}, {"src": "/img/belug-04-08.webp?v=b868411d", "w": 1500, "h": 844, "kind": "photo", "cap": "Underside with sensor"}]}, {"type": "images", "layout": "pair-tall", "items": [{"src": "/img/belug-04-01.webp?v=29369072", "w": 1500, "h": 838, "kind": "photo", "cap": "In scene: meadow"}, {"src": "/img/belug-04-09.webp?v=2005f5d2", "w": 1500, "h": 844, "kind": "photo", "cap": "In scene: mountains"}]}], "ficha": ["Personal project", "2025", "Fusion 360 · Blender · 3ds Max"], "reto": "Concept · form and propulsion", "band": {"svg": "/img/belug-flujo.svg?v=f585bf1b", "notes": [[18.8, 41.9, "l", "Stagnation point: velocity drops to zero and pressure peaks (Cp = 1)."], [35.0, 17.2, "r", "Streamlines bunch up: the flow speeds up and pressure drops over the top."], [20.0, 73.4, "l", "Step under the nose: possible local separation. Smooth the transition."], [56.1, 25.0, "r", "Separation: the tail ends abruptly and the flow leaves the body."], [71.1, 73.4, "r", "Low-pressure wake: much of the drag starts here. A finer tail narrows it."]]}}, {"slug": "mecanismo-dosificador", "name": "Dosing mechanism", "tagline": "A cap that doses spices in 120° clicks, no shaking needed.", "meta": ["Team project · 3rd year", "Tolerances, FDM and prototype", "Mono-material rPET · PET-G prototype"], "figures": [["≈1,14 ml", "real volume per click"], ["120°", "turn per click, with ratchet"], ["142 mm", "assembly height"], ["±0,10 mm", "general tolerance"]], "cover": {"src": "/img/qiub-01.webp?v=0a2e8518", "w": 1100, "h": 1344}, "coverKind": "photo", "hero": {"src": "/img/qiub-01.webp?v=0a2e8518", "w": 1100, "h": 1344}, "model": {"src": "/models/qiub.glb?v=42736bba", "orbit": "30deg 78deg 140%", "cycle": "/models/mecanismo.glb?v=9cd329d1", "anim": "ciclo", "cam": [[0, "166deg 85deg 1.5m", "-0.042m -0.47m -0.145m"], [6.9, null, null]], "end": 8.0}, "blocks": [{"type": "text", "title": "Dosing spices without shaking the jar", "body": ["Perforated lids force you to shake the jar, over-dose and let cooking steam in. The proposal is a cap with an Archimedes screw that delivers a fixed dose for every 120° turn and closes when released.", "It fits the existing packaging line, with the same thread and the same jar, and is designed in mono-material rPET. An asymmetric hopper with tooth diffusers keeps the powder from bridging."], "specs": [], "aside": null}, {"type": "images", "layout": "full", "items": [{"src": "/img/qiub-02.webp?v=72c0fcbb", "w": 1500, "h": 844, "kind": "photo", "cap": "Project board: ratchet mechanism, eccentric funnel and dimensions"}]}, {"type": "text", "title": "From sketch to Archimedes screw", "body": ["Gates and gravity valves were explored, but they jammed and took up too much space. The first schemes already set the free-turning traditional grinder against a thread-limited doser.", "The screw solved both the exact volume and the spill barrier in minimal space, and fitted inside the cap without changing the brand’s jar."], "specs": [], "aside": null}, {"type": "images", "layout": "full", "items": [{"src": "/img/42e1e9e0-boceto.webp?v=f091c87d", "w": 1500, "h": 868, "kind": "drawing", "cap": "Sketches: mechanism, graduations, screw and cap in section"}]}, {"type": "text", "title": "Dimensioned drawings", "body": ["Cap and screw snap together: a pivot at the end of the shaft fits a blind hole moulded into the cap, with no extra fasteners.", "The ratchet returns to its locked position through the material’s own elasticity. General tolerance ±0.10 mm, tighter on the shaft–hole fit."], "specs": [], "aside": null}, {"type": "images", "layout": "pair", "items": [{"src": "/img/qiub-04.webp?v=1e281ac5", "w": 1500, "h": 1072, "kind": "drawing", "cap": "Assembly drawing with section A-A"}, {"src": "/img/qiub-05.webp?v=2f5e8e60", "w": 1500, "h": 1072, "kind": "drawing", "cap": "Cap drawing"}]}, {"type": "text", "title": "Iterate until it flows and holds", "body": ["Printed prototypes to eliminate product compaction: asymmetric funnel and a calibrated outlet. The final PET-G version works with real product and fits the current jar range."], "specs": [], "aside": null}, {"type": "images", "layout": "pair", "items": [{"src": "/img/qiub-06.webp?v=e0d129d7", "w": 1500, "h": 308, "kind": "photo", "cap": "Four printed iterations"}, {"src": "/img/qiub-07.webp?v=21aea1e4", "w": 1500, "h": 509, "kind": "photo", "cap": "Final PET-G prototype on real jars"}]}, {"type": "table", "title": "Mass per click, validated by direct weighing", "head": ["Spice", "g/ml", "g/click"], "rows": [["Turmeric", "0,55", "0,63"], ["Nutmeg", "0,50", "0,57"], ["Cayenne", "0,45", "0,51"]], "note": "Approximate densities."}], "ficha": ["Lead for design and prototyping", "2026 Q1", "CATIA V5 · Blender · FDM printing in PETG"], "reto": "Mechanism · tolerances and FDM", "caso": {"problema": "Perforated lids force you to shake the jar, over-dose and let cooking steam in.", "restriccion": "Same thread and same jar as the existing packaging line, mono-material rPET and a general tolerance of ±0.10 mm.", "decision": "An Archimedes screw in the cap: a fixed dose for every 120° ratcheted turn, closing when released.", "descartado": "Gates and gravity valves: they jammed and took up too much space.", "iteracion": "Printed prototypes to eliminate product compaction: asymmetric funnel and a calibrated outlet.", "validacion": "Mass per click measured by direct weighing with turmeric, nutmeg and cayenne: ≈1.14 ml actual per click.", "aprendizaje": ""}}, {"slug": "ovum-g1", "name": "OVUM G-1", "tagline": "Ultralight frames made from an eggshell bioceramic.", "meta": ["SILMO Optical Design Contest", "2026", "Fusion 360 · generative design", "Eggshell bioceramic"], "figures": [["152,76 mm", "frame width"], ["164,65 mm", "temple length"], ["49,25 mm", "side-view height"]], "cover": {"src": "/img/ovum-g1-02.webp?v=03dfed15", "w": 1200, "h": 1023}, "coverKind": "photo", "hero": {"src": "/img/ovum-g1-01.webp?v=6dcd7af1", "w": 1480, "h": 1804}, "model": {"src": "/models/ovum.glb?v=e36b5498", "orbit": "25deg 72deg 115%", "cycle": "/models/gafas.glb?v=1b091e56", "anim": "intro", "cam": [[0, "-48deg 74deg 3.2m", "-0.22m 0m 0m"], [5.5, null, null]], "end": 6.4}, "blocks": [{"type": "text", "title": "Waste that becomes structure again", "body": ["Ultralight, circular eyewear frames made from an eggshell-waste bioceramic. Topology optimisation at the critical points with Fusion’s generative design tools."], "specs": [], "aside": null}, {"type": "images", "layout": "pair", "items": [{"src": "/img/7aee43e1-boceto.webp?v=a39ed707", "w": 1500, "h": 831, "kind": "drawing", "cap": "Sketches: perspective, front and temple views"}, {"src": "/img/5b6baa98-boceto.webp?v=a4d77a61", "w": 907, "h": 392, "kind": "drawing", "cap": "Detail: lightened temples"}]}, {"type": "text", "title": "Less material where there is no stress", "body": ["The temples follow the logic of trabecular bone and mycelium networks: a strategic removal of material in low-load areas. The result is a stiff, robust part with far less mass."], "specs": [], "aside": null}, {"type": "images", "layout": "trio", "items": [{"src": "/img/ovum-g1-05.webp?v=627c059a", "w": 1114, "h": 878, "kind": "cutout", "cap": "Perspective"}, {"src": "/img/ovum-g1-06.webp?v=0944a23b", "w": 1375, "h": 342, "kind": "cutout", "cap": "Side view"}, {"src": "/img/ovum-g1-07.webp?v=6fd2b6f0", "w": 1000, "h": 892, "kind": "render", "cap": "Worn"}]}, {"type": "text", "title": "From shell to frame", "body": ["Eggshell paste turns organic waste into a structurally sound material. Its natural, textured finish ties the product directly to its biological origin."], "specs": [], "aside": null}, {"type": "images", "layout": "full", "items": [{"src": "/img/ovum-g1-08.webp?v=bd87767e", "w": 1500, "h": 830, "kind": "photo", "cap": "Hinge in eggshell paste, speckled texture"}]}, {"type": "text", "title": "Printed prototype", "body": ["Before the bioceramic, the geometry is tested as a print in the workshop: fit on the face, temple opening and lightening cut-outs."], "specs": [], "aside": null}, {"type": "images", "layout": "pair", "items": [{"src": "/img/ovum-proto-01.webp?v=2d41d7d8", "w": 1600, "h": 1200, "kind": "photo", "cap": "Frame fresh off the Bambu Lab printer"}, {"src": "/img/ovum-proto-02.webp?v=74124536", "w": 1600, "h": 1200, "kind": "photo", "cap": "Sanded prototype, side view"}]}, {"type": "text", "title": "Fit, lenses and hinges", "body": [], "specs": [["Ergonomics", "Wraparound geometry for wider peripheral vision, an optimised nose bridge and ventilation channels."], ["Lenses", "Mechanical snap-fit from the base of the frame, no screws: secure retention and quick lens changes."], ["Hinges", "They absorb cyclic loads and spread stress evenly across the temples to protect the organic material."]], "aside": null}, {"type": "images", "layout": "pair", "items": [{"src": "/img/ovum-g1-09.webp?v=170dd193", "w": 1500, "h": 421, "kind": "drawing", "cap": "Peripheral field of view and fit"}, {"src": "/img/ovum-g1-10.webp?v=eb8ebddd", "w": 1500, "h": 1085, "kind": "drawing", "cap": "Dimensioned views and snap-fit parts"}]}], "ficha": ["Design and topology optimisation", "2026 Q2", "Fusion 360 (generative design) · Blender · FDM and SLA printing · eggshell bioceramic"], "reto": "Material · topology optimisation", "caso": {"problema": "Ultralight eyewear frames made from waste: an eggshell bioceramic.", "restriccion": "An organic material that has to be protected from cyclic loads at the hinges and temples.", "decision": "Topology optimisation with Fusion’s generative design: material removed in low-load areas, following the logic of trabecular bone.", "descartado": "", "iteracion": "Before the bioceramic, the geometry is tested as a print: fit on the face, temple opening and lightening cut-outs.", "validacion": "", "aprendizaje": ""}}, {"slug": "bmw-m6-concept", "name": "BMW M6 concept", "tagline": "Brand research and a 3D model of a new M6 in CATIA V5, surface by surface.", "meta": ["Computer-Aided Design · UVa", "CATIA V5 · Blender"], "figures": [["4,7 m", "long"], ["1,3 m", "high"]], "cover": {"src": "/img/bmw-m6-concept-02.webp?v=da80ae3f", "w": 1500, "h": 840}, "coverKind": "photo", "hero": {"src": "/img/bmw-m6-concept-02.webp?v=da80ae3f", "w": 1500, "h": 840}, "model": {"src": "/models/bmw.glb?v=6be00c53", "orbit": "30deg 76deg 105%"}, "blocks": [{"type": "text", "title": "One line that wraps the car", "body": ["The exploration started from BMW’s identity: the futuristic flow of the i8, the muscular stance of the M cars and the elegance of the 7 Series. The core idea, one continuous line wrapping the car, was simplified to the rear section, joining the A-pillar with the spoiler."], "specs": [], "aside": null}, {"type": "images", "layout": "full", "items": [{"src": "/img/080d5c52-boceto.webp?v=1c3c9ec0", "w": 1500, "h": 595, "kind": "drawing", "cap": "Sketches: front, three-quarter and profile views"}]}, {"type": "text", "title": "From sketch to parametric model", "body": ["Parametric model in CATIA V5 with dimensions and reference geometry set from the start, organised in a tree by subgroups. Fill for simple surfaces such as the bonnet and Multi-section for the rear wing, with curvature and continuity control."], "specs": [], "aside": null}, {"type": "images", "layout": "pair", "items": [{"src": "/img/bmw-m6-concept-04.webp?v=b5f981c1", "w": 1200, "h": 1046, "kind": "photo", "cap": "Reference planes and surfaces in CATIA V5"}, {"src": "/img/9ed85c93-boceto.webp?v=e45524af", "w": 1500, "h": 968, "kind": "drawing", "cap": "Elevation, front and plan"}]}, {"type": "text", "title": "Light signature and setting", "body": ["The illuminated kidney grille and the rear light define the car’s identity at night. Colour and scene tests in the city, on the road and on track."], "specs": [], "aside": null}, {"type": "images", "layout": "trio", "items": [{"src": "/img/bmw-m6-concept-02.webp?v=da80ae3f", "w": 1500, "h": 840, "kind": "photo", "cap": "Front light signature"}, {"src": "/img/bmw-m6-concept-06.webp?v=1948f366", "w": 1500, "h": 858, "kind": "photo", "cap": "Rear at night on the road"}, {"src": "/img/bmw-m6-concept-07.webp?v=6980d906", "w": 1500, "h": 794, "kind": "photo", "cap": "Rear light"}, {"src": "/img/bmw-m6-concept-08.webp?v=adfe0981", "w": 1500, "h": 1200, "kind": "photo", "cap": "On track"}, {"src": "/img/bmw-m6-concept-09.webp?v=38b60b8f", "w": 1500, "h": 770, "kind": "photo", "cap": "Front profile"}, {"src": "/img/bmw-m6-concept-10.webp?v=00c4d696", "w": 1386, "h": 927, "kind": "photo", "cap": "At the circuit"}]}], "ficha": ["Individual work", "2024", "CATIA V5 · Blender"], "reto": "Surfaces · CATIA V5"}, {"slug": "mies", "name": "MIES", "tagline": "Modular furniture: the cereal stalk turned into an aluminium pillar.", "meta": ["Studio project · ETSAVA", "2026", "Al 5052 H32 · poplar plywood"], "figures": [["+20", "possible configurations"], ["2100 mm", "pillar height"], ["36°", "trapezoid angle"], ["100 %", "recyclable materials"]], "cover": {"src": "/img/mies-02.webp?v=49a76eb4", "w": 968, "h": 1026}, "coverKind": "drawing", "hero": {"src": "/img/mies-01.webp?v=1b1081ec", "w": 880, "h": 640}, "model": {"src": "/models/mies_v.glb?v=5abcb993", "orbit": "30deg 74deg 105%", "cycle": "/models/mies.glb?v=aa5f9484", "anim": "montaje", "cam": [[0, null, null]], "end": 5.55, "sweep": 50, "comps": [["One module", "/models/mies_v.glb?v=5abcb993", 0], ["Pentagon", "/models/mies_pentagono.glb?v=ccab8eaf", 7.0], ["Shelter", "/models/mies_refugio.glb?v=b94d2f35", 9.0], ["Zig-zag", "/models/mies_zigzag.glb?v=8244434a", 9.0], ["C shape", "/models/mies_c.glb?v=741cb0ff", 7.8]]}, "blocks": [{"type": "text", "title": "Less is more, in Castile", "body": ["MIES. 1. (Spanish) Ripe cereal ready to be harvested, the base of the Castilian landscape. 2. (Arch.) Architecture built on material and structural clarity.", "Modular furniture built on a conceptual inversion: the fragility of cereal stalks becomes aluminium pillars. Its trapezoidal geometry allows spatial groupings based on the pentagon."], "specs": [], "aside": null}, {"type": "images", "layout": "full", "items": [{"src": "/img/mies-02.webp?v=49a76eb4", "w": 968, "h": 1026, "kind": "drawing", "cap": "Renders of the MIES furniture"}]}, {"type": "text", "title": "Aluminium pillars and poplar shelves", "body": ["The poplar plywood shelves sit in fixed positions set by precise cuts that, once slotted into the pillars, define the structure. Holes in the profiles take tensioned cords and hold A1 panels.", "Poplar links the piece to the forest resources of Castilla y León; aluminium brings industrial precision."], "specs": [], "aside": null}, {"type": "images", "layout": "trio", "items": [{"src": "/img/mies-03.webp?v=b90c9438", "w": 458, "h": 760, "kind": "drawing", "cap": "Dimensioned elevation of pillars and shelves"}, {"src": "/img/mies-04.webp?v=1fdc4a13", "w": 520, "h": 235, "kind": "drawing", "cap": "Base shelf plan"}, {"src": "/img/mies-05.webp?v=4974bb12", "w": 343, "h": 454, "kind": "drawing", "cap": "Shelves B.1 to B.3"}]}, {"type": "text", "title": "From circle to zigzag", "body": ["In a circle, the modules create open meeting areas; alternating in a zigzag, the structure stretches along walkways. Open configurations work as small shelters that gently divide the space."], "specs": [], "aside": null}, {"type": "images", "layout": "pair", "items": [{"src": "/img/mies-06.webp?v=e736fa16", "w": 370, "h": 550, "kind": "drawing", "cap": "Plans: pentagon, zigzag and shelter"}, {"src": "/img/mies-07.webp?v=73584926", "w": 435, "h": 420, "kind": "drawing", "cap": "Seven modules in a pentagon"}]}, {"type": "steps", "title": "From the bottom up", "items": ["The base is set down to stabilise the assembly.", "The pillars that form the structural skeleton are slotted in.", "With the frame up, the shelves go in from the bottom up."], "image": {"src": "/img/mies-08.webp?v=701aa68b", "w": 290, "h": 515, "kind": "drawing", "cap": "Exploded view of the module"}}, {"type": "text", "title": "Recycled raffia bag", "body": ["High-strength recycled agricultural raffia. The handles let two people carry the piece, so installing it is shared work from the start."], "specs": [], "aside": {"src": "/img/mies-09.webp?v=0aeb77f6", "w": 365, "h": 240, "kind": "drawing", "cap": "Two people carrying the bag"}}], "ficha": ["Drawings and exploded views · 3D modelling and renders", "2026 Q1", "CATIA V5"], "reto": "Modular furniture · assembly"}, {"slug": "ingenieria-inversa", "name": "Reverse engineering · Workshop", "tagline": "A discontinued Peugeot 205 heater part, measured, modelled and installed within hours.", "meta": ["Own workshop", "Calipers · CAD · FDM Bambu Lab"], "figures": [["±0,05 mm", "model tolerance"], ["1 h 30", "of full design"], ["1983–1998", "Peugeot 205, no spare part"]], "cover": {"src": "/img/ingenieria-inversa-01.webp?v=15115191", "w": 1500, "h": 612}, "coverKind": "photo", "hero": {"src": "/img/ingenieria-inversa-01.webp?v=15115191", "w": 1500, "h": 612}, "model": {"src": "/models/rev.glb?v=ce0fafd9", "orbit": "40deg 62deg 120%"}, "blocks": [{"type": "text", "title": "There was no spare part", "body": ["A component of the Peugeot 205 (1983–1998) heater module with no spare available. The solution is to recreate it: measure the original, model it completely and print a first prototype."], "specs": [], "aside": null}, {"type": "images", "layout": "trio", "items": [{"src": "/img/ingenieria-inversa-01.webp?v=15115191", "w": 1500, "h": 612, "kind": "photo", "cap": "Original and replica"}, {"src": "/img/ingenieria-inversa-02.webp?v=1eae7c8b", "w": 973, "h": 553, "kind": "photo", "cap": "The part in its module"}, {"src": "/img/ingenieria-inversa-03.webp?v=ac41ce75", "w": 1100, "h": 623, "kind": "photo", "cap": "Measuring with calipers"}]}, {"type": "text", "title": "From calipers to first prototype", "body": ["The part is fully modelled from measurements of the original, to ±0.05 mm. For printing, the orientation is chosen so the layers work in favour of strength."], "specs": [], "aside": null}, {"type": "images", "layout": "quad", "items": [{"src": "/img/ingenieria-inversa-04.webp?v=0e89ed01", "w": 641, "h": 641, "kind": "photo", "cap": "CAD model · plan"}, {"src": "/img/ingenieria-inversa-05.webp?v=d3fc9dad", "w": 623, "h": 624, "kind": "photo", "cap": "CAD model · isometric"}, {"src": "/img/ingenieria-inversa-06.webp?v=6e37da4a", "w": 650, "h": 650, "kind": "photo", "cap": "Orientation and layers in the slicer"}, {"src": "/img/ingenieria-inversa-07.webp?v=cdda20c3", "w": 1400, "h": 507, "kind": "photo", "cap": "First prototype printing"}]}], "ficha": ["Personal project", "2026", "Fusion 360 · Bambu Lab A1 (FDM)"], "reto": "Reverse engineering · spare part"}]}};
+const PATHS = true;
+/* Idioma: inglés por defecto. En la web publicada lo da la URL (español en /es y /proyectos/...);
+   en la vista previa se recuerda en el navegador */
+const langOf = path => /^\/(es|proyectos)(\/|$)/.test(path) ? 'es' : 'en';
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+let LANG = PATHS ? langOf(location.pathname) : (lsGet('lang') === 'es' ? 'es' : 'en');
+let P = DATAS[LANG].projects;
+const UI = {
+  es: { projects: 'Proyectos', about: 'Sobre mí', contact: 'Contacto', other: 'EN', otherLabel: 'English version', hero1: 'Ingeniero', hero2: 'de producto', role: 'Ingeniero de producto',
+    see: 'Ver proyecto', workP: 'Siete proyectos. Los tres primeros, contados como casos: problema, restricciones, decisiones y lo que se validó.',
+    lede: 'Estudiante de 4.º de Ingeniería en Diseño Industrial y Desarrollo de Producto (UVa). Diseño paramétrico, GD&T, DFM/DFA y prototipado propio en FDM y SLA.',
+    seeWork: 'Ver proyectos', colP: 'Proyecto', colR: 'Reto', colD: 'Resultado', caseTag: 'Caso', cases: 'Casos', more: 'Más proyectos', readCase: 'Leer el caso completo',
+    load3d: 'Ver en 3D', bandL: 'Flujo alrededor del perfil de BeluG-04', bandP: 'Esquema del flujo alrededor del perfil lateral. Ilustrativo: no es una simulación.', anim: 'Ver animación', caseH: 'El caso',
+    f_problema: 'Problema', f_restriccion: 'Restricciones', f_decision: 'Decisión clave', f_descartado: 'Alternativa descartada', f_iteracion: 'Iteración', f_validacion: 'Validación', f_aprendizaje: 'Aprendizaje',
+    say: 'Diseño cruzando disciplinas: mecánica, fabricación, materiales, electrónica y uso. Mi trabajo es que encajen entre sí para llegar al mejor resultado: tolerancias, montaje, material y coste se deciden junto con la forma, y cada proyecto termina en una pieza que se puede montar, probar y medir.',
+    ab1h: 'Proyectos con proyección física', ab1: 'Pensados para usarse, no solo para enseñarse:', ab1l: [['zaiclop', 'un cuadrúpedo que reutiliza la electrónica de un robot educativo'], ['mecanismo-dosificador', 'una dosis fija por giro, validada con pesaje'], ['ingenieria-inversa', 'una pieza descatalogada rehecha desde el calibre']],
+    ab2h: 'Lo que traigo de fuera de la carrera', ab2: 'Sintetizo lo que aprendo en campos distintos y lo llevo a los proyectos: el diagnóstico y la mecánica de mi propio taller, la constancia como atleta nacional y el prototipado propio, de la impresora 3D a la pieza probada.',
+    ab3h: 'Prácticas internacionales', ab3: 'Entre el Q1 y el Q2 de 2027 hago prácticas en Ciudad de México, en el sector de la construcción civil y la energía. Es un campo muy distinto al diseño de producto, y por eso lo elegí: para superarme y mejorar como ingeniero aprendiendo de campos distintos.', abT: 'Herramientas', abS: 'Métodos', skills: ['FEA', 'DFM', 'DFA', 'GD&T', 'Optimización topológica', 'Ingeniería inversa', 'Prototipado'],
+    fdm: 'FDM y SLA', silicone: 'Moldeo en silicona', yt: 'Fuera del estudio, diagnostico y reparo coches en mi canal', li: 'Escribir por LinkedIn', made: 'Valladolid · Diseñado y construido por Mendi',
+    enlarge: 'Ampliar', image: 'imagen', explore: 'Explóralo', exploreP: 'Arrastra para girar · pellizca o usa + y − para acercar',
+    comps: 'Composiciones', zin: 'Acercar', zout: 'Alejar', center: 'Centrar', ctl: 'Controles del robot', modelOf: 'Modelo 3D de', interactive: 'interactivo', back: 'Todos los proyectos',
+    resp: 'Responsable', date: 'Fecha', tools: 'Herramientas', next: 'Siguiente proyecto', close: 'Cerrar', home: 'Inicio', header: 'Cabecera', main: 'Principal' },
+  en: { projects: 'Projects', about: 'About', contact: 'Contact', other: 'ES', otherLabel: 'Versión en español', hero1: 'Product', hero2: 'engineer', role: 'Product engineer',
+    see: 'View project', workP: 'Seven projects. The first three are told as case studies: problem, constraints, decisions and what was validated.',
+    lede: 'Fourth-year student of Industrial Design and Product Development Engineering (University of Valladolid). Parametric design, GD&T, DFM/DFA and in-house prototyping in FDM and SLA.',
+    seeWork: 'See projects', colP: 'Project', colR: 'Challenge', colD: 'Outcome', caseTag: 'Case', cases: 'Case studies', more: 'More projects', readCase: 'Read the full case',
+    load3d: 'View in 3D', bandL: 'Flow around the BeluG-04 profile', bandP: 'Sketch of the flow around the side profile. Illustrative, not a simulation.', anim: 'Play animation', caseH: 'The case',
+    f_problema: 'Problem', f_restriccion: 'Constraints', f_decision: 'Key decision', f_descartado: 'Rejected alternative', f_iteracion: 'Iteration', f_validacion: 'Validation', f_aprendizaje: 'Learning',
+    say: 'I design across disciplines: mechanics, manufacturing, materials, electronics and use. My job is to make them fit together for the best result: tolerances, assembly, material and cost are decided together with the form, and every project ends in a part that can be assembled, tested and measured.',
+    ab1h: 'Projects with a physical outcome', ab1: 'Made to be used, not just shown:', ab1l: [['zaiclop', 'a quadruped that reuses the electronics of an educational robot'], ['mecanismo-dosificador', 'a fixed dose per turn, validated by weighing'], ['ingenieria-inversa', 'a discontinued part remade from calliper measurements']],
+    ab2h: 'What I bring from outside the degree', ab2: 'I pull together what I learn in different fields and bring it into my projects: diagnosis and mechanics from my own workshop, consistency as a national-level athlete, and in-house prototyping, from the 3D printer to the tested part.',
+    ab3h: 'International internship', ab3: 'From Q1 to Q2 2027 I am interning in Mexico City, in the civil construction and energy sector. It is a very different field from product design, and that is why I chose it: to push myself and grow as an engineer by learning from different fields.', abT: 'Tools', abS: 'Methods', skills: ['FEA', 'DFM', 'DFA', 'GD&T', 'Topology optimisation', 'Reverse engineering', 'Prototyping'],
+    fdm: 'FDM & SLA', silicone: 'Silicone moulding', yt: 'Outside the studio, I diagnose and repair cars on my channel', li: 'Message me on LinkedIn', made: 'Valladolid · Designed and built by Mendi',
+    enlarge: 'Enlarge', image: 'image', explore: 'Explore it', exploreP: 'Drag to rotate · pinch or use + and − to zoom',
+    comps: 'Compositions', zin: 'Zoom in', zout: 'Zoom out', center: 'Reset', ctl: 'Robot controls', modelOf: '3D model of', interactive: 'interactive', back: 'All projects',
+    resp: 'Responsible for', date: 'Date', tools: 'Tools', next: 'Next project', close: 'Close', home: 'Home', header: 'Header', main: 'Main' },
+};
+const t = k => UI[LANG][k];
+const pname = slug => P.find(p => p.slug === slug).name.split(' · ')[0];
+const LINKEDIN = 'https://www.linkedin.com/in/oramonmendiguchia', YT = 'https://www.youtube.com/@MendiMekanik';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduce) document.documentElement.classList.add('rm');
+const fine = matchMedia('(hover: hover) and (min-width: 900px)').matches;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const app = document.getElementById('app');
+const hasG = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+if (hasG) gsap.registerPlugin(ScrollTrigger);
+const short = n => n.split(' · ')[0];
+const lines = (txt, n) => { const w = txt.split(' '); if (w.length === 1) return [txt]; const k = Math.ceil(w.length / n); const out = []; for (let i = 0; i < w.length; i += k) out.push(w.slice(i, i + k).join(' ')); return out; };
+const masked = (ls, cls = '') => ls.map((l, i) => `<span class="mask ${cls}${i ? ' l2' : ''}"><span>${esc(l)}</span></span>`).join('');
+const chars = t => [...t].map(c => c === ' ' ? ' ' : `<span class="ch">${esc(c)}</span>`).join('');
+
+/* Titulares: cada línea cabe siempre en su ancho con la fuente real.
+   .fill ocupa el ancho exacto; .fit solo se reduce si no cabe; el resto de titulares se reduce si una palabra desborda. */
+function fitText() {
+  document.querySelectorAll('.fit,.fill').forEach(el => {
+    el.style.fontSize = '';
+    const cs = getComputedStyle(el), avail = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    if (!avail) return;
+    const d0 = el.style.display, w0 = el.style.width;
+    el.style.display = 'inline-block'; el.style.width = 'auto';
+    const tw = el.offsetWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    el.style.display = d0; el.style.width = w0;
+    const fs = parseFloat(cs.fontSize);
+    if (el.classList.contains('fill')) el.style.fontSize = Math.min(fs * avail / tw * .995, innerHeight * .3) + 'px';
+    else if (tw > avail) el.style.fontSize = fs * avail / tw * .99 + 'px';
+    for (let k = 0; k < 4; k++) { const r = el.scrollWidth / el.clientWidth; if (!(r > 1.002)) break; el.style.fontSize = parseFloat(el.style.fontSize || cs.fontSize) / r * .99 + 'px'; }
+  });
+  document.querySelectorAll('.wide:not(.fit):not(.fill), .figs .n').forEach(el => {
+    el.style.fontSize = '';
+    for (let k = 0; k < 4; k++) {
+      const boxes = [el, ...el.querySelectorAll('.mask')];
+      const r = Math.max(...boxes.map(b => b.clientWidth ? b.scrollWidth / b.clientWidth : 1));
+      if (r <= 1.005) break;
+      el.style.fontSize = parseFloat(getComputedStyle(el).fontSize) / r * .98 + 'px';
+    }
+  });
+}
+
+let lenis = null;   // scroll nativo: sin desplazamiento suave ni escenas fijadas
+const goTop = () => { if (lenis) lenis.scrollTo(0, { immediate: true }); else window.scrollTo(0, 0); };
+/* Salto a una sección al llegar desde otra página: la posición se calcula cuando las escenas fijadas ya
+   han medido su recorrido, y se vuelve a ajustar si la página cambia de alto (fuentes, imágenes) poco después */
+let pendingAnchor = null, pendingUntil = 0;
+const jumpTo = el => {
+  if (hasG) ScrollTrigger.refresh();
+  if (lenis) { lenis.resize(); lenis.scrollTo(el, { immediate: true, force: true }); }
+  else window.scrollTo(0, el.getBoundingClientRect().top + scrollY);
+};
+/* Saltos dentro de la página: los cortos se desplazan; los largos (Inicio desde abajo, un enlace lejano)
+   funden a blanco y saltan, para no ver las escenas recorrerse al revés */
+const goTo = el => {
+  const y = el === document.body ? 0 : el.getBoundingClientRect().top + scrollY;
+  if (Math.abs(y - scrollY) < innerHeight * 1.5 || !hasG || reduce) { if (lenis) lenis.scrollTo(y, { duration: 1 }); else scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); return; }
+  gsap.to(app, { autoAlpha: 0, duration: .22, ease: 'power1.in', onComplete: () => {
+    if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo(0, y);
+    ScrollTrigger.update(); gsap.to(app, { autoAlpha: 1, duration: .35, delay: .05, ease: 'power1.out' });
+  } });
+};
+
+/* ---------- Portada ---------- */
+const IMG = s => '/img/' + s;
+/* Enlaces: en la web publicada cada proyecto tiene su URL; en la vista previa se usan anclas */
+const HOME = () => LANG === 'en' ? '/' : '/es';
+const PH = s => PATHS ? (LANG === 'en' ? '/projects/' : '/proyectos/') + s : '#p-' + s;
+const AH = id => PATHS ? (LANG === 'en' ? '/#' : '/es#') + id : '#' + id;
+const CASE_KEYS = ['problema', 'restriccion', 'decision', 'descartado', 'iteracion', 'validacion', 'aprendizaje'];
+/* Campos del caso con contenido; los vacíos no se muestran */
+const caseDl = (p, keys = CASE_KEYS) => p.caso ? `<dl class="cf">${keys.filter(k => p.caso[k]).map(k => `<dt>${t('f_' + k)}</dt><dd>${esc(p.caso[k])}</dd>`).join('')}</dl>` : '';
+/* Descripción textual de cada modelo 3D: qué es y qué resuelve, legible sin tocar el visor */
+const modelDesc = p => [p.tagline, p.caso && p.caso.decision].filter(Boolean).join(' ');
+/* Póster estático; el modelo solo se descarga al pulsar */
+function m3d(p, id) {
+  return `<div class="m3d ${p.coverKind !== 'photo' ? 'wh' : ''}" id="${id}" data-slug="${esc(p.slug)}"><img src="${esc(p.cover.src)}" alt="${esc(short(p.name))}" loading="lazy" decoding="async">${p.model && id !== 'm3v' ? `<button type="button" class="ld" aria-describedby="${id}-d">${t('load3d')}</button>` : ''}</div>`;
+}
+const FLAG = () => P.filter(p => p.caso), REST = () => P.filter(p => !p.caso);
+function home() {
+  const ord = [...FLAG(), ...REST()];
+  const ix = ord.map((p, i) => `
+    <li><a href="${PH(p.slug)}" data-i="${P.indexOf(p)}"><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="n">${esc(short(p.name))}</span><span class="r">${esc(p.reto || '')}</span><span class="d">${esc(p.tagline)}</span></a></li>`).join('');
+  const cases = FLAG().map((p, i) => `
+    <article class="case" id="caso-${esc(p.slug)}" aria-labelledby="ch-${esc(p.slug)}">
+      <div>
+        <p class="k"><b>${t('caseTag')} ${String(i + 1).padStart(2, '0')}</b><span class="r">${esc(p.reto || '')}</span><span>${esc((p.ficha || [])[1] || '')}</span></p>
+        <h3 class="wide" id="ch-${esc(p.slug)}">${esc(short(p.name))}</h3>
+        <p class="tag">${esc(p.tagline)}</p>
+        ${caseDl(p, ['problema', 'restriccion', 'decision', 'descartado'])}
+        <p class="go"><a class="btn" href="${PH(p.slug)}">${t('readCase')} <span class="ar" aria-hidden="true">→</span></a></p>
+      </div>
+      <div>${m3d(p, 'm3-' + p.slug)}<p class="mdesc" id="m3-${esc(p.slug)}-d">${esc(t('modelOf'))} ${esc(short(p.name))}: ${esc(modelDesc(p))}</p></div>
+    </article>`).join('');
+  const cards = REST().map(p => `
+    <a class="card" href="${PH(p.slug)}"><span class="im ${p.coverKind !== 'photo' ? 'wh' : ''}"><img src="${esc(p.cover.src)}" alt="" loading="lazy" decoding="async"></span><span class="n">${esc(short(p.name))}</span><span class="r">${esc(p.reto || '')}</span><span class="d">${esc(p.tagline)}</span></a>`).join('');
+  return `
+<section class="hero" id="inicio">
+  <div class="wrap in"><h1 class="wide" id="hh" aria-label="${esc(t('role'))}"><span class="mask fill"><span>${chars(t('hero1'))}</span></span><span class="mask fill l2"><span>${chars(t('hero2'))}</span></span></h1>
+    <div class="lede"><p>${esc(t('lede'))}</p><a class="btn" href="${AH('proyectos')}">${t('seeWork')} <span class="ar" aria-hidden="true">↓</span></a></div></div>
+</section>
+
+<section class="wrap work" id="proyectos" aria-labelledby="work-h">
+  <div class="top"><h2 id="work-h" class="wide rvh">${t('projects')}</h2></div>
+  <ol class="ix" id="plist">${ix}</ol>
+</section>
+
+<section class="wrap cases" id="casos" aria-labelledby="cases-h">
+  <h2 id="cases-h" class="seo">${t('cases')}</h2>${cases}
+</section>
+
+<section class="wrap more" id="mas" aria-labelledby="more-h">
+  <h2 id="more-h" class="wide rvh">${t('more')}</h2>
+  <div class="cards">${cards}</div>
+</section>
+
+<section class="about" id="sobre-mi" aria-labelledby="ab-h">
+  <div class="wrap in">
+    <div>
+      <h2 id="ab-h" class="wide rvh">${t('about')}</h2>
+      <p class="say" id="say">${esc(t('say'))}</p>
+    </div>
+    <div class="abc">
+      <div><p>${t('ab1')}</p><ul>${t('ab1l').filter(([s]) => P.some(p => p.slug === s)).map(([s, d]) => `<li><a href="${PH(s)}">${esc(pname(s))}</a>: ${esc(d)}</li>`).join('')}</ul></div>
+      <div><p>${esc(t('ab2'))}</p></div>
+      <div><p>${esc(t('ab3'))}</p></div>
+    </div>
+    <div class="side">
+      <h3>${t('abS')}</h3>
+      <div class="tools">${t('skills').map(k => `<span>${esc(k)}</span>`).join('')}</div>
+      <h3>${t('abT')}</h3>
+      <div class="tools"><span>CATIA V5</span><span>Fusion 360</span><span>Blender</span><span>3ds Max</span><span>${t('fdm')}</span><span>${t('silicone')}</span><span>CNC</span></div>
+      <p>${t('yt')} <a href="${YT}">MendiMekanik</a>.</p>
+    </div>
+  </div>
+</section>` + endBlock();
+}
+function endBlock() {
+  return `
+<footer class="end" id="contacto">
+  <div class="wrap">
+    <div class="acts rv"><a class="btn" href="${LINKEDIN}">${t('li')} <span class="ar" aria-hidden="true">↗</span></a><a class="btn inv" href="${YT}">YouTube · MendiMekanik <span class="ar" aria-hidden="true">↗</span></a></div>
+    <p class="big wide mask fill" aria-hidden="true" id="bigname"><span>Óscar Ramón Mendiguchía</span></p>
+    <div class="legal"><span>© 2026 Óscar Ramón Mendiguchía</span><span>${t('made')}</span></div>
+  </div>
+</footer>`;
+}
+
+/* ---------- Proyecto ---------- */
+function fig(it, cls = '') {
+  return `<figure class="fig ${cls}"><div class="bx ${it.kind === 'cutout' ? 'cut' : it.kind && it.kind !== 'photo' ? 'wh' : ''}" data-zoom="${esc(it.src)}" data-cap="${esc(it.cap || '')}" role="button" tabindex="0" aria-label="${t('enlarge')}: ${esc(it.cap || t('image'))}"><img class="par" src="${esc(it.src)}" alt="${esc(it.cap || '')}" width="${it.w}" height="${it.h}" loading="lazy" decoding="async"></div>${it.cap ? `<figcaption>${esc(it.cap)}</figcaption>` : ''}</figure>`;
+}
+/* Despiece señalado: líneas desde cada componente hasta su nombre; en móvil, números y leyenda */
+function callouts(b) {
+  const it = b.items[0], ar = it.h / it.w * 100;
+  const lx = { l: 15, r: 80 };
+  const lines = b.points.map(([x, y, , sd, ly], k) => `<line x1="${x}" y1="${y * ar / 100}" x2="${lx[sd]}" y2="${ly * ar / 100}"/><circle cx="${x}" cy="${y * ar / 100}" r=".45"/>`).join('');
+  const labs = b.points.map(([x, y, l, sd, ly], k) => `<span class="cl ${sd}" style="top:${ly}%"><b>${k + 1}</b>${esc(l)}</span>`).join('');
+  const dots = b.points.map(([x, y], k) => `<span class="cd" style="left:${x}%;top:${y}%">${k + 1}</span>`).join('');
+  return `<section class="wrap blk"><figure class="fig co"><div class="cbx" data-zoom="${esc(it.src)}" data-cap="${esc(it.cap || '')}" role="button" tabindex="0" aria-label="${t('enlarge')}: ${esc(it.cap || t('image'))}">
+    <img src="${esc(it.src)}" alt="${esc(it.cap || '')}" width="${it.w}" height="${it.h}" loading="lazy" decoding="async">
+    <svg viewBox="0 0 100 ${ar}" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>${labs}${dots}</div>
+    <ol class="clist">${b.points.map(p => `<li>${esc(p[2])}</li>`).join('')}</ol>${it.cap ? `<figcaption>${esc(it.cap)}</figcaption>` : ''}</figure></section>`;
+}
+function block(b) {
+  if (b.type === 'text') {
+    const body = b.body.map(t => `<p>${esc(t)}</p>`).join('') + (b.specs && b.specs.length ? `<div class="specs">${b.specs.map(([k, v]) => `<p><b>${esc(k)}</b>${esc(v)}</p>`).join('')}</div>` : '') + (b.aside ? fig(b.aside) : '');
+    return `<section class="wrap blk"><div class="tx2"><h2 class="wide rvh">${esc(b.title)}</h2><div class="body rv">${body}</div></div></section>`;
+  }
+  if (b.type === 'images') {
+    const draw = b.items.every(it => it.kind !== 'photo');
+    const cols = { pair: 'g2', 'pair-tall': 'g2', trio: 'g3', quad: 'g2' }[b.layout] || 'g2';
+    if (b.layout === 'callouts') return callouts(b);
+    const inner = b.layout === 'full' ? fig(b.items[0], 'full') : `<div class="grid ${cols}">${b.items.map(it => fig(it)).join('')}</div>`;
+    return draw ? `<section class="drawband"><div class="wrap">${inner}</div></section>` : `<section class="wrap blk">${inner}</section>`;
+  }
+  if (b.type === 'table') return `<section class="wrap blk"><div class="tx2"><h2 class="wide rvh">${esc(b.title)}</h2><div class="body rv"><div class="tblw"><table><thead><tr>${b.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${b.note ? `<p style="font-size:15px;color:var(--ink-2)">${esc(b.note)}</p>` : ''}</div></div></section>`;
+  if (b.type === 'steps') return `<section class="wrap blk"><div class="steps"><div style="display:flex;flex-direction:column;gap:32px"><h2 class="wide rvh" style="font-size:clamp(40px,4.6vw,84px)">${esc(b.title)}</h2><ol class="rv">${b.items.map(t => `<li><span>${esc(t)}</span></li>`).join('')}</ol></div>${fig(b.image)}</div></section>`;
+  return '';
+}
+function project(p) {
+  const i = P.indexOf(p), nx = P[(i + 1) % P.length];
+  const nm = short(p.name), sub = p.name.split(' · ')[1];
+  const hero = `<div class="pvis"><img class="pimg" src="${esc(p.hero.src)}" alt="${esc(nm)}" width="${p.hero.w}" height="${p.hero.h}" fetchpriority="high" decoding="async" data-zoom="${esc(p.hero.src)}"></div>`;
+  const cs = p.caso ? `<section class="wrap pcase" aria-labelledby="cs-h"><div class="tx2"><h2 id="cs-h" class="wide rvh">${t('caseH')}</h2><div class="body">${caseDl(p)}</div></div></section>` : '';
+  const anim = p.model && p.model.cycle && p.model.anim;
+  const notes = p.band && p.band.notes ? `<ol class="bn">${p.band.notes.map((n, i) => `<li class="${n[2]}" style="left:${n[0]}%;top:${n[1]}%"><b>${i + 1}</b><span>${esc(n[3])}</span></li>`).join('')}</ol>` : '';
+  const band = p.band ? `<section class="band${p.band.svg ? ' sk' : ''}" id="band" aria-label="${esc(t('bandL'))}">${p.band.svg ? `<div class="bimg"><img src="${esc(p.band.svg)}" alt="" loading="lazy"></div>${notes}` : `<video muted loop playsinline preload="none" poster="${esc(p.band.poster)}" data-src="${esc(p.band.video)}" aria-hidden="true"></video>`}<p>${esc(t('bandP'))}</p></section>` : '';
+  const vis = p.model ? `
+     <section class="viewer" id="visor" aria-labelledby="vw-h">
+       <div class="wrap vtop"><h2 id="vw-h" class="wide rvh">${t('explore')}</h2><p>${t('exploreP')}</p></div>
+       <div class="vbox">${m3d(p, 'm3v')}
+       <div class="vtools">
+       ${anim ? `<div class="vcomp vanim"><button type="button" data-anim="1" aria-pressed="false">${t('anim')}</button></div>` : ''}
+       ${p.model.comps ? `<div class="vcomp" role="group" aria-label="${t('comps')}">${p.model.comps.map(([t, f, r], k) => `<button type="button" data-src="${esc(f)}" data-r="${r}" aria-pressed="${k ? 'false' : 'true'}">${esc(t)}</button>`).join('')}</div>` : ''}
+       ${p.model.ctl ? `<div class="vcomp vctl" role="group" aria-label="${t('ctl')}">${p.model.ctl.map(([k, l]) => `<button type="button" data-act="${esc(k)}" aria-pressed="false">${esc(l)}</button>`).join('')}</div>` : ''}
+       </div>
+         <div class="vbtn"><button type="button" data-z="1" aria-label="${t('zin')}">+</button><button type="button" data-z="-1" aria-label="${t('zout')}">−</button><button type="button" data-z="0" class="txt">${t('center')}</button></div></div>
+       <p class="wrap mdesc" id="m3v-d">${esc(t('modelOf'))} ${esc(nm)}: ${esc(modelDesc(p))}</p>
+     </section>` : '';
+  const figs = p.figures && p.figures.length ? `<section class="wrap figs">${p.figures.map(([n, l]) => `<div class="rv"><span class="n" data-count="${esc(n)}">${esc(n)}</span><span class="l">${esc(l)}</span></div>`).join('')}</section>` : '';
+  return `
+<section class="wrap ph-hero">
+  <a class="back" href="${AH('proyectos')}"><span aria-hidden="true">←</span> ${t('back')}</a>
+  <h1 class="wide" aria-label="${esc(nm)}">${masked(lines(nm, nm.split(' ').length > 1 ? 2 : 1), 'fit')}</h1>
+  <div class="sub"><p class="lead rv">${esc(p.tagline)}</p>${p.ficha ? `<dl class="ficha rv"><dt>${t('resp')}</dt><dd>${esc(p.ficha[0])}</dd><dt>${t('date')}</dt><dd>${esc(p.ficha[1])}</dd><dt>${t('tools')}</dt><dd>${esc(p.ficha[2])}</dd></dl>` : ''}</div>
+</section>
+${hero}
+${figs}
+${cs}
+${band}
+${vis}
+${p.blocks.map(block).join('')}
+<a class="nextp" href="${PH(nx.slug)}">
+  <div class="wrap row"><div><span class="k">${t('next')}</span><p class="t wide fit">${esc(short(nx.name))}</p></div><span class="im ${nx.coverKind !== 'photo' ? 'wh' : ''}"><img src="${esc(nx.cover.src)}" alt="" loading="lazy"></span></div>
+</a>` + endBlock();
+}
+
+/* ---------- Animación ---------- */
+function splitWords(el) { el.innerHTML = el.textContent.split(/\s+/).map(w => `<span class="w">${esc(w)}</span>`).join(' '); return [...el.querySelectorAll('.w')]; }
+function common() {
+  if (!hasG || reduce) return;
+  gsap.utils.toArray('.rvh').forEach(h => {
+    if (!h.querySelector('.mask')) { const t = h.textContent; h.innerHTML = `<span class="mask"><span>${esc(t)}</span></span>`; }
+    gsap.from(h.querySelectorAll('.mask>span'), { yPercent: 115, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 88%' } });
+  });
+  gsap.utils.toArray('.rv').forEach(el => gsap.from(el, { y: 36, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
+  const big = document.getElementById('bigname');
+  if (big) gsap.fromTo(big.firstElementChild, { yPercent: 100 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: big, start: 'top bottom', end: 'bottom bottom', scrub: true } });
+}
+function homeAnim() {
+  if (!hasG || reduce) return;
+  const hh = document.getElementById('hh'), chs = hh.querySelectorAll('.ch');
+  gsap.from(chs, { yPercent: 115, rotate: 6, duration: 1.3, ease: 'expo.out', stagger: .035, delay: .15 });
+  // al bajar, las dos líneas se deslizan en sentidos contrarios
+  const hs = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .7 };
+  gsap.to('.hero .cue', { autoAlpha: 0, ease: 'none', scrollTrigger: { ...hs, end: '15% top' } });
+  gsap.to('.hero h1 .mask:first-child>span', { xPercent: -16, ease: 'none', scrollTrigger: hs });
+  gsap.to('.hero h1 .l2>span', { xPercent: 12, ease: 'none', scrollTrigger: hs });
+}
+/* Imagen que sigue al cursor en la lista de proyectos.
+   Solo se ve mientras el cursor está encima de una fila; se comprueba en cada movimiento,
+   en cada scroll (la fila puede salir de debajo del cursor) y se oculta al cambiar de página. */
+const fl = document.getElementById('float');
+fl.innerHTML = P.map((p, i) => `<img src="${esc(p.cover.src)}" alt="" data-i="${i}" class="${p.coverKind !== 'photo' ? 'wh' : ''}">`).join('');
+let flOn = null, mx = -1, my = -1;
+const flImgs = [...fl.children];
+const qx = hasG ? gsap.quickTo(fl, 'x', { duration: .6, ease: 'expo.out' }) : null, qy = hasG ? gsap.quickTo(fl, 'y', { duration: .6, ease: 'expo.out' }) : null;
+function flShow(row) {
+  const k = row ? row.dataset.i : null;
+  if (k === flOn) return;
+  flOn = k;
+  if (k !== null) {
+    flImgs.forEach(im => im.classList.toggle('on', im.dataset.i === k));
+    gsap.to(fl, { opacity: 1, scale: 1, duration: .5, ease: 'expo.out', overwrite: 'auto' });
+  } else gsap.to(fl, { opacity: 0, scale: .6, duration: .3, ease: 'power2.out', overwrite: 'auto' });
+}
+function flCheck() {
+  if (mx < 0) return;
+  const el = document.elementFromPoint(mx, my);
+  flShow(el && el.closest('#plist a'));
+}
+function flHide() { flOn = null; if (hasG) { gsap.killTweensOf(fl, 'opacity,scale'); gsap.set(fl, { opacity: 0, scale: .6 }); } }
+if (fine && hasG) {
+  addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; qx(mx); qy(my); flCheck(); }, { passive: true });
+  addEventListener('scroll', flCheck, { passive: true });
+  document.documentElement.addEventListener('mouseleave', () => { mx = -1; flShow(null); });
+  addEventListener('blur', () => flShow(null));
+}
+function projectAnim(p) {
+  if (hasG && !reduce) {
+    gsap.from('.ph-hero h1 .mask>span', { yPercent: 110, duration: 1.3, ease: 'expo.out', stagger: .1, delay: .1 });
+    gsap.from('.ph-hero .back, .ph-hero .sub > *', { y: 24, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .07, delay: .4 });
+    gsap.utils.toArray('[data-count]').forEach(el => {
+      const raw = el.dataset.count, m = raw.match(/[\d.,]+/);
+      if (!m || /[A-Za-z]/.test(raw)) return;   // «Crazyflie 2.1» no es una cifra que contar
+      const val = parseFloat(m[0].replace('.', '').replace(',', '.')), dec = (m[0].split(',')[1] || '').length, o = { v: 0 };
+      ScrollTrigger.create({ trigger: el, start: 'top 85%', once: true, onEnter: () => gsap.to(o, { v: val, duration: 1.6, ease: 'expo.out', onUpdate: () => { el.textContent = raw.replace(m[0], o.v.toLocaleString('es-ES', { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: false })); } }) });
+    });
+  }
+}
+/* Modelo 3D bajo demanda: el póster se sustituye por el visor al pulsar; nunca hay más de uno cargado a la vez */
+function mountModel(box, focus) {
+  const p = P.find(q => q.slug === box.dataset.slug); if (!p || !p.model || box.classList.contains('on')) return;
+  document.querySelectorAll('.m3d.on').forEach(o => { if (o !== box) unmountModel(o); });
+  const m = p.model, inPage = box.id === 'm3v';
+  const v = document.createElement('model-viewer');
+  if (inPage) v.id = 'mvV';
+  v.setAttribute('src', m.src);
+  v.setAttribute('alt', `${t('modelOf')} ${short(p.name)}, ${t('interactive')}`);
+  v.setAttribute('aria-describedby', box.id + '-d');
+  v.setAttribute('camera-controls', ''); v.setAttribute('touch-action', 'pan-y'); v.setAttribute('disable-pan', '');
+  v.setAttribute('camera-orbit', m.orbit); v.setAttribute('min-camera-orbit', 'auto 8deg auto'); v.setAttribute('max-camera-orbit', p.slug === 'zaiclop' ? 'auto 172deg 6m' : 'auto 172deg auto');
+  v.setAttribute('environment-image', 'neutral'); v.setAttribute('exposure', '0.95'); v.setAttribute('shadow-intensity', '0.8'); v.setAttribute('shadow-softness', '0.9');
+  v.setAttribute('interaction-prompt', 'auto'); v.setAttribute('loading', 'eager');
+  if (!inPage && p.slug === 'zaiclop') v.setAttribute('zoom-sensitivity', '0.3');   // en la portada, la rueda no debe acercar de golpe
+  box.appendChild(v); box.classList.add('on');
+  if (inPage) { box.parentElement.classList.add('on'); box.closest('.viewer').classList.add('on'); viewer(m); }
+  if (focus) setTimeout(() => v.focus(), 50);
+}
+function unmountModel(box) {
+  const v = box.querySelector('model-viewer'); if (v) v.remove();
+  box.classList.remove('on');
+  if (box.id === 'm3v') { box.parentElement.classList.remove('on'); box.closest('.viewer').classList.remove('on'); }
+}
+app.addEventListener('click', e => { const b = e.target.closest('.m3d .ld'); if (b) mountModel(b.closest('.m3d'), true); });
+/* precarga del modelo al acercar el ratón o el dedo: al pulsar ya está en caché */
+const warm = new Set();
+const warmUp = e => { const box = e.target.closest && e.target.closest('.m3d[data-slug]'); if (!box) return;
+  const p = P.find(q => q.slug === box.dataset.slug); if (!p || !p.model || warm.has(p.model.src)) return;
+  warm.add(p.model.src); fetch(p.model.src, { credentials: 'same-origin' }).catch(() => warm.delete(p.model.src)); };
+['pointerover', 'touchstart', 'focusin'].forEach(ev => app.addEventListener(ev, warmUp, { passive: true }));
+let near = null;
+function autoMount() {
+  if (near) near.disconnect();
+  const box = document.getElementById('m3v'), band = document.getElementById('band');
+  if (!box && !band) return;
+  if (!('IntersectionObserver' in window)) { if (box) mountModel(box); return; }
+  near = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) { if (e.target === band) { const v = band.querySelector('video'); if (v) v.pause(); } return; }
+    if (e.target === band) mountBand(band);
+  }), { rootMargin: '400px 0px' });
+  if (box) (self.requestIdleCallback || (f => setTimeout(f, 200)))(() => mountModel(box), { timeout: 1200 });
+  if (band) near.observe(band);
+}
+/* Franja de BeluG: vídeo en bucle, cargado al acercarse y en pausa fuera de pantalla */
+function mountBand(band) {
+  const v = band.querySelector('video'); if (!v) return;
+  if (!v.src) { v.src = v.dataset.src; }
+  if (!reduce) v.play().catch(() => {});
+}
+/* Visor libre: la rueda sigue bajando la página; zoom con pellizco o con los botones */
+function viewer(m) {
+  const v = document.getElementById('mvV'); if (!v) return;
+  v.addEventListener('load', () => {
+    if (m.cycle && m.cycle === m.src && !(m.ctl) && (v.availableAnimations || []).includes(m.anim)) { v.animationName = m.anim; v.pause(); v.currentTime = m.end - .05; }
+  }, { once: true });
+  v.addEventListener('wheel', e => {
+    if (e.ctrlKey) return;                       // pellizco en trackpad: zoom
+    e.stopPropagation(); e.preventDefault();
+    // el giro de rueda se reenvía a la página, que baja igual que fuera del visor
+    if (lenis) window.dispatchEvent(new WheelEvent('wheel', { deltaX: e.deltaX, deltaY: e.deltaY, deltaMode: e.deltaMode, clientX: e.clientX, clientY: e.clientY }));
+    else scrollBy(0, e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1));
+  }, { capture: true, passive: false });
+  // robot en funcionamiento: reposo por defecto; marcha y baile en bucle; tapa oculta para ver el interior
+  const ab = [...document.querySelectorAll('.vctl button')];
+  if (ab.length) {
+    const lid = { on: false, mats: [] };
+    const setLid = hide => lid.mats.forEach(([mt, c]) => { mt.setAlphaMode(hide ? 'BLEND' : 'OPAQUE'); mt.pbrMetallicRoughness.setBaseColorFactor([c[0], c[1], c[2], hide ? 0 : 1]); });
+    // sombra dura y constante: el desenfoque de la sombra suave, recalculado en cada fotograma, es lo que más carga
+    v.setAttribute('shadow-softness', '0'); v.setAttribute('shadow-intensity', '0.55');
+    const act = (n, run = true) => {
+      if (!(v.availableAnimations || []).includes(n)) return;
+      if (v.animationName !== n) { v.animationName = n; v.currentTime = 0; }
+      if (run) v.play(); else v.pause();
+    };
+    v.addEventListener('load', () => {
+      v.jumpCameraToGoal();
+      const c = v.getCameraTarget(), o = v.getCameraOrbit();                      // encuadre fijo: el del robot de pie
+      v.dataset.tg = `${c.x}m ${c.y}m ${c.z}m`; v.dataset.or = `${o.theta}rad ${o.phi}rad ${o.radius}m`;
+      lid.mats = ['tapa', 'tornillo_tapa'].map(n => v.model.getMaterialByName(n)).filter(Boolean).map(mt => [mt, [...mt.pbrMetallicRoughness.baseColorFactor]]);
+      act('reposo', false); if (lid.on) setLid(true);
+    }, { once: true });
+    ab.forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.act, on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (k === 'tapa') { lid.on = on; setLid(on); return; }
+      ab.forEach(x => { if (x !== b && x.dataset.act !== 'tapa') x.setAttribute('aria-pressed', 'false'); });
+      act(k, on);                                   // segundo toque: se congela en la postura actual y se puede girar
+    }));
+  }
+  // animación del modelo (montaje, ciclo de dosificación, plegado...): se reproduce una vez
+  const an = document.querySelector('.vanim button');
+  if (an && m.cycle && m.anim) an.addEventListener('click', () => {
+    const go = () => { if (!(v.availableAnimations || []).includes(m.anim)) return; v.animationName = m.anim; v.currentTime = 0; an.setAttribute('aria-pressed', 'true');
+      v.addEventListener('finished', () => an.setAttribute('aria-pressed', 'false'), { once: true }); v.play({ repetitions: 1 }); };
+    document.querySelectorAll('.vcomp:not(.vctl):not(.vanim) button').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    if (v.src.split('?')[0].endsWith(m.cycle.split('?')[0].replace(/^\//, ''))) go();
+    else { v.addEventListener('load', go, { once: true }); v.src = m.cycle; }
+  });
+  // composiciones de varios módulos: se cargan y se montan una vez
+  const cb = [...document.querySelectorAll('.vcomp:not(.vctl):not(.vanim) button')];
+  const compOrbit = () => `35deg 58deg ${cb.find(x => x.getAttribute('aria-pressed') === 'true').dataset.r}m`;
+  cb.forEach(b => b.addEventListener('click', () => {
+    if (b.getAttribute('aria-pressed') === 'true') return;
+    cb.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    const multi = cb.indexOf(b) > 0;
+    v.addEventListener('load', async () => {
+      if (multi && (v.availableAnimations || []).length) {
+        // encuadre calculado con la composición ya montada; después se monta desde cero
+        v.maxCameraOrbit = 'auto 172deg 14m'; v.cameraOrbit = compOrbit(); v.cameraTarget = '0m 1.05m 0m'; v.fieldOfView = '30deg'; v.jumpCameraToGoal();
+        v.animationName = v.availableAnimations[0]; v.currentTime = 0;
+        v.addEventListener('finished', () => { v.pause(); v.currentTime = v.duration - .01; }, { once: true });
+        v.play({ repetitions: 1 });
+      } else { v.maxCameraOrbit = 'auto 172deg auto'; v.cameraOrbit = m.orbit; v.cameraTarget = 'auto auto auto'; v.fieldOfView = 'auto'; }
+    }, { once: true });
+    v.src = b.dataset.src;
+  }));
+  v.closest('.vbox').querySelectorAll('.vbtn button').forEach(b => b.addEventListener('click', () => {
+    const z = +b.dataset.z;
+    if (!z) {
+      if (cb.length && cb[0].getAttribute('aria-pressed') !== 'true') { v.cameraOrbit = compOrbit(); v.cameraTarget = '0m 1.05m 0m'; v.fieldOfView = '30deg'; }
+      else { v.cameraOrbit = v.dataset.or || m.orbit; v.cameraTarget = v.dataset.tg || 'auto auto auto'; v.fieldOfView = v.dataset.or ? v.getFieldOfView() + 'deg' : 'auto'; }
+      return;
+    }
+    const c = v.getCameraOrbit(); v.cameraOrbit = `${c.theta}rad ${c.phi}rad ${c.radius * (z > 0 ? .78 : 1.28)}m`;
+  }));
+}
+
+/* ---------- Visor ---------- */
+function lb(src, cap) {
+  const d = document.createElement('div'); d.className = 'lb'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', cap || t('image'));
+  d.innerHTML = `<button class="btn inv" type="button">${t('close')}</button><img src="${esc(src)}" alt="${esc(cap)}">${cap ? `<p>${esc(cap)}</p>` : ''}`;
+  const close = () => { d.remove(); removeEventListener('keydown', key); if (lenis) lenis.start(); };
+  const key = e => { if (e.key === 'Escape') close(); };
+  d.addEventListener('click', close); addEventListener('keydown', key); document.body.appendChild(d); d.querySelector('button').focus(); if (lenis) lenis.stop();
+}
+app.addEventListener('click', e => { const z = e.target.closest('[data-zoom]'); if (z) lb(z.dataset.zoom, z.dataset.cap || z.getAttribute('alt') || ''); });
+app.addEventListener('keydown', e => { const z = e.target.closest('[data-zoom]'); if (z && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); lb(z.dataset.zoom, z.dataset.cap || ''); } });
+
+/* ---------- Rutas ---------- */
+let cur = null, target = null;
+const veil = document.querySelector('.veil'), veilT = document.getElementById('veilT');
+function draw(key, proj, anchor) {
+  if (hasG) ScrollTrigger.getAll().forEach(t => t.kill());
+  document.querySelectorAll('.m3d.on').forEach(unmountModel);
+  cur = key;
+  if (app.dataset.ssr === key + ':' + LANG) app.removeAttribute('data-ssr');
+  else app.innerHTML = proj ? project(proj) : home();
+  document.title = proj ? short(proj.name) + ' · Óscar Ramón Mendiguchía' : 'Óscar Ramón Mendiguchía · ' + t('role');
+  chrome();
+  goTop();
+  fitText();
+  flHide();
+  if (proj) projectAnim(proj); else homeAnim();
+  autoMount();
+  common();
+  if (hasG) ScrollTrigger.refresh();
+  pendingAnchor = null;
+  if (anchor) { const el = document.getElementById(anchor); if (el) { pendingAnchor = el; pendingUntil = performance.now() + 2500; requestAnimationFrame(() => jumpTo(el)); } }
+}
+/* Cabecera en el idioma actual, con el botón que lleva a la misma página en el otro idioma */
+function chrome() {
+  document.documentElement.lang = LANG;
+  const hd = document.querySelector('.hd');
+  hd.setAttribute('aria-label', t('header')); hd.querySelector('nav').setAttribute('aria-label', t('main'));
+  hd.querySelector('.wm').setAttribute('href', PATHS ? HOME() : '#');
+  hd.querySelectorAll('nav a[data-a]').forEach(a => { a.textContent = t({ proyectos: 'projects', 'sobre-mi': 'about', contacto: 'contact' }[a.dataset.a]); a.setAttribute('href', AH(a.dataset.a)); });
+  const lg = document.getElementById('lang'), ot = LANG === 'en' ? 'es' : 'en';
+  lg.textContent = t('other'); lg.setAttribute('aria-label', t('otherLabel')); lg.setAttribute('hreflang', ot); lg.setAttribute('lang', ot);
+  lg.setAttribute('href', PATHS ? otherUrl() : '#');
+}
+function otherUrl() {
+  const { proj } = where(), ot = LANG === 'en' ? 'es' : 'en';
+  if (proj) return (ot === 'en' ? '/projects/' : '/proyectos/') + proj.slug;
+  return (ot === 'en' ? '/' : '/es') + location.hash;
+}
+function setLang(l) {
+  if (l === LANG) return;
+  LANG = l; P = DATAS[LANG].projects; lsSet('lang', l);
+  const y = scrollY; cur = null; target = null;
+  const { proj } = where();
+  draw(proj ? proj.slug : 'home', proj, null);
+  if (!proj) requestAnimationFrame(() => { if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo(0, y); });
+}
+document.getElementById('lang').addEventListener('click', e => {
+  e.preventDefault(); e.stopPropagation();
+  const ot = LANG === 'en' ? 'es' : 'en';
+  if (PATHS) { const u = otherUrl(); history.pushState(null, '', u); }
+  setLang(ot);
+});
+function where() {
+  if (PATHS) {
+    const m = location.pathname.match(/^\/(?:proyectos|projects)\/([^/]+?)\/?$/), proj = m ? P.find(p => p.slug === m[1]) : null;
+    return { proj, anchor: !proj && location.hash.length > 1 ? location.hash.slice(1) : null };
+  }
+  const h = location.hash.slice(1), proj = h.startsWith('p-') ? P.find(p => p.slug === h.slice(2)) : null;
+  return { proj, anchor: !proj && h ? h : null };
+}
+function route() {
+  const { proj, anchor } = where(), h = anchor;
+  const key = proj ? proj.slug : 'home';
+  if (key === target && key !== cur) return;   // ya hay una transición en curso hacia esta página
+  if (key === cur) { if (anchor) { const el = document.getElementById(anchor); if (el) goTo(el); } else if (!h) goTo(document.body); return; }
+  target = key;
+  if (cur === null || !hasG || reduce) { draw(key, proj, anchor); return; }
+  veilT.textContent = proj ? short(proj.name) : t('home');
+  gsap.killTweensOf(veil);
+  gsap.fromTo(veil, { y: 0, yPercent: 100 }, { yPercent: 0, duration: .7, ease: 'expo.inOut', onComplete: () => {
+    draw(key, proj, anchor);
+    gsap.fromTo(veil, { y: 0, yPercent: 0 }, { yPercent: -100, duration: .8, ease: 'expo.inOut', delay: .12 });
+  } });
+}
+if (PATHS) {
+  // navegación sin recargar entre las páginas de la web
+  addEventListener('popstate', () => { const l = langOf(location.pathname); if (l !== LANG) setLang(l); else route(); });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="/"]'); if (!a || a.target || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const href = a.getAttribute('href');
+    if (href === HOME() && location.pathname === HOME() && !location.hash) { goTo(document.body); return; }
+    history.pushState(null, '', href); route();
+  });
+} else {
+  addEventListener('hashchange', route);
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const h = a.getAttribute('href'); if (h === '#') { e.preventDefault(); if (location.hash) location.hash = ''; else goTo(document.body); } });
+}
+route();
+const refit = () => { fitText(); if (hasG) ScrollTrigger.refresh(); if (pendingAnchor && performance.now() < pendingUntil) jumpTo(pendingAnchor); };
+// si la página aún crece justo después de llegar, se corrige el salto a la sección
+new ResizeObserver(() => { if (pendingAnchor && performance.now() < pendingUntil) jumpTo(pendingAnchor); }).observe(app);
+addEventListener('wheel', () => { pendingAnchor = null; }, { passive: true });
+addEventListener('touchstart', () => { pendingAnchor = null; }, { passive: true });
+addEventListener('load', refit);
+if (document.fonts) document.fonts.ready.then(refit);
+let rz = 0, lw = innerWidth; addEventListener('resize', () => { if (innerWidth === lw) return; lw = innerWidth; clearTimeout(rz); rz = setTimeout(refit, 150); });
+</script>
+
+</body>
+</html>
