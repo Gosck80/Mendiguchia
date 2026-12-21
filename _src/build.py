@@ -13,12 +13,22 @@ tpl = (HERE / 'lux_tpl.html').read_text()
 def ver(path):
     f = OUT / path.lstrip('/')
     return hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.exists() else 'x'
+def web(n):
+    # WebP cuando existe junto al JPG: mismo encuadre, un tercio menos de peso
+    w = re.sub(r'\.jpe?g$', '.webp', n)
+    return w if w != n and (OUT / 'img' / w).exists() else n
+def web_path(src):
+    d, n = src.lstrip('/').rsplit('/', 1)
+    return d + '/' + (web(n) if d == 'img' else n)
+def asset_url(path):
+    return '%s?v=%s' % (path, ver(path))
 def assets(s):
     # rutas absolutas y versión en cada archivo, porque /img y /models se cachean un año
+    s = re.sub(r"/assets/vendor/([\w.]+\.js)", lambda m: asset_url('/assets/vendor/' + m.group(1)), s)
     s = s.replace("const PATHS = false;", "const PATHS = true;").replace("const IMG = s => 'img/' + s;", "const IMG = s => '/img/' + s;")
-    s = re.sub(r"IMG\('([^']+)'\)", lambda m: "'/img/%s?v=%s'" % (m.group(1), ver('/img/' + m.group(1))), s)
+    s = re.sub(r"IMG\('([^']+)'\)", lambda m: "'%s'" % asset_url('/img/' + web(m.group(1))), s)
     s = re.sub(r"(['\"])(?:/)?models/([\w-]+)\.glb(?:\.wasm)?\1", lambda m: "%s/models/%s.glb?v=%s%s" % (m.group(1), m.group(2), ver('/models/%s.glb' % m.group(2)), m.group(1)), s)
-    s = re.sub(r"(['\"])(?:/)?img/([\w.-]+)\1", lambda m: "%s/img/%s?v=%s%s" % (m.group(1), m.group(2), ver('/img/' + m.group(2)), m.group(1)), s)
+    s = re.sub(r"(['\"])(?:/)?img/([\w.-]+)\1", lambda m: "%s%s%s" % (m.group(1), asset_url('/img/' + web(m.group(2))), m.group(1)), s)
     return s
 data_js = assets(json.dumps(DATAS, ensure_ascii=False))
 body = assets(tpl.replace('/*__DATA__*/', data_js))
@@ -45,7 +55,7 @@ def urls_of(lang, slug=None):
     # inglés por defecto en la raíz; español en /es y /proyectos/<slug>
     if slug: return f"/proyectos/{slug}" if lang == 'es' else f"/projects/{slug}"
     return '/es' if lang == 'es' else '/'
-def head(lang, title, desc, path, alt, image, ld):
+def head(lang, title, desc, path, alt, image, ld, pre=''):
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -73,6 +83,8 @@ def head(lang, title, desc, path, alt, image, ld):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="google-site-verification" content="4uTWSXBqHokK83WS0hxgulw6_TuUM_2P6R0Kl9rAQEQ">
 <link rel="icon" href="/assets/favicon.svg">
+<link rel="modulepreload" href="{asset_url('/assets/vendor/model-viewer.min.js')}">
+{pre}
 <style>.seo{{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}}</style>
 {''.join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False) for x in ld)}
 </head>
@@ -97,7 +109,14 @@ def page(lang, path, alt, title, desc, image, ld, p=None):
                      ('hreflang="es" lang="es" aria-label="Versión en español">ES</a>', 'hreflang="en" lang="en" aria-label="English version">EN</a>'),
                      ('aria-label="Header"', 'aria-label="Cabecera"'), ('<nav aria-label="Main">', '<nav aria-label="Principal">')):
             b = b.replace(x, y, 1)
-    return head(lang, title, desc, path, alt, image, ld) + b + '\n</body>\n</html>\n'
+    pre = ''
+    if p:
+        h = p.get('hero') or p['cover']
+        pre += f'<link rel="preload" as="image" href="{asset_url("/" + web_path(h["src"]))}" fetchpriority="high">\n'
+        if p.get('model'):
+            pre += f'<link rel="preload" as="fetch" type="model/gltf-binary" crossorigin="anonymous" href="{asset_url("/" + p["model"]["src"].lstrip("/"))}">\n'
+            pre += f'<link rel="preload" as="script" href="{asset_url("/assets/vendor/meshopt_decoder.js")}">\n'
+    return head(lang, title, desc, path, alt, image, ld, pre) + b + '\n</body>\n</html>\n'
 DESC = {'es': 'Siete proyectos de producto: bocetos, planos acotados, modelos 3D, prototipos y lo que hubo que cambiar por el camino.',
         'en': 'Seven product projects: sketches, dimensioned drawings, 3D models, prototypes and what had to change along the way.'}
 og = f"{BASE}/og-portada.png?v={ver('/og-portada.png')}"

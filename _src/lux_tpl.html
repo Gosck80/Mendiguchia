@@ -158,12 +158,12 @@ p,h1,h2,h3,figure{margin:0}
 .ph-hero .ficha{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 24px;margin:0;font-size:16px;justify-self:end;max-width:460px;width:100%;border-top:1px solid rgba(11,12,13,.18);padding-top:16px}
 .ph-hero .ficha dt{color:var(--ink-2)}
 .ph-hero .ficha dd{margin:0;font-weight:550}
-.pvis{height:min(86svh,900px);position:relative;overflow:hidden;background:var(--paper-2)}
+.pvis{max-height:min(86svh,900px);position:relative;overflow:hidden;background:var(--paper-2)}
 .pcase{padding-top:120px}
 .pcase h2{font-size:clamp(40px,4.6vw,84px)}
 .pcase .cf{font-size:17px;gap:18px 32px;margin-top:0}
 .pvis .ghost{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:1;pointer-events:none;color:var(--paper-2);font-size:min(14vw,260px)}
-.pvis>img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.pvis>img{display:block;width:100%;height:100%;max-height:min(86svh,900px);object-fit:cover}
 .pvis .hint{position:absolute;left:var(--gut);bottom:24px;font-size:15px;color:var(--ink-2);display:flex;gap:16px;align-items:center;flex-wrap:wrap;z-index:3}
 .viewer{padding-top:120px}
 .viewer .vtop{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap;margin-bottom:32px}
@@ -201,9 +201,9 @@ p,h1,h2,h3,figure{margin:0}
 .specs{display:grid;gap:24px;margin-top:8px}
 .specs b{display:block;font-weight:650}
 .fig{display:flex;flex-direction:column;gap:12px}
-.fig .bx{overflow:hidden;background:var(--paper-2);cursor:zoom-in;will-change:clip-path}
+.fig .bx{overflow:hidden;background:var(--paper-2);cursor:zoom-in}
 .fig .bx.wh{background:var(--white)}
-.fig .bx img{width:100%;will-change:transform}
+.fig .bx img{width:100%}
 .fig figcaption{font-size:15px;color:var(--ink-2)}
 /* imagen a todo el ancho: nunca se recorta; si es muy alta se encaja dentro del alto de pantalla */
 .full .bx img{display:block;width:100%;height:auto;max-height:78svh;object-fit:contain}
@@ -283,7 +283,7 @@ td:not(:first-child),th:not(:first-child){text-align:right}
   .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
   .about{padding-block:120px}
   .blk{padding-block:88px 0}.drawband{margin-top:88px;padding-block:72px}
-  .pvis{height:62svh}
+  .pvis,.pvis>img{max-height:62svh}
   .end{padding-block:110px 32px}.end .big{margin-top:96px}
   .nextp{margin-top:120px;padding-block:88px}
 }
@@ -304,9 +304,10 @@ td:not(:first-child),th:not(:first-child){text-align:right}
 <main id="app"></main>
 <div class="float" id="float" aria-hidden="true"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<script>self.ModelViewerElement = { meshoptDecoderLocation: '/assets/vendor/meshopt_decoder.js' };</script>
+<script src="/assets/vendor/gsap.min.js"></script>
+<script src="/assets/vendor/ScrollTrigger.min.js"></script>
+<script type="module" src="/assets/vendor/model-viewer.min.js"></script>
 <script>
 const DATAS = /*__DATA__*/;
 const PATHS = false;
@@ -530,7 +531,7 @@ function block(b) {
 function project(p) {
   const i = P.indexOf(p), nx = P[(i + 1) % P.length];
   const nm = short(p.name), sub = p.name.split(' · ')[1];
-  const hero = `<div class="pvis"><img class="pimg" src="${esc(p.hero.src)}" alt="${esc(nm)}" data-zoom="${esc(p.hero.src)}"></div>`;
+  const hero = `<div class="pvis"><img class="pimg" src="${esc(p.hero.src)}" alt="${esc(nm)}" width="${p.hero.w}" height="${p.hero.h}" fetchpriority="high" decoding="async" data-zoom="${esc(p.hero.src)}"></div>`;
   const cs = p.caso ? `<section class="wrap pcase" aria-labelledby="cs-h"><div class="tx2"><h2 id="cs-h" class="wide rvh">${t('caseH')}</h2><div class="body">${caseDl(p)}</div></div></section>` : '';
   const anim = p.model && p.model.cycle && p.model.anim;
   const notes = p.band && p.band.notes ? `<ol class="bn">${p.band.notes.map((n, i) => `<li class="${n[2]}" style="left:${n[0]}%;top:${n[1]}%"><b>${i + 1}</b><span>${esc(n[3])}</span></li>`).join('')}</ol>` : '';
@@ -620,11 +621,6 @@ function projectAnim(p) {
   if (hasG && !reduce) {
     gsap.from('.ph-hero h1 .mask>span', { yPercent: 110, duration: 1.3, ease: 'expo.out', stagger: .1, delay: .1 });
     gsap.from('.ph-hero .back, .ph-hero .sub > *', { y: 24, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .07, delay: .4 });
-    const pv = document.querySelector('.pvis');
-    gsap.fromTo(pv, { clipPath: 'inset(8% 6% 0% 6%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: pv, start: 'top bottom', end: 'top 20%', scrub: true } });
-    const pim = document.querySelector('.pimg');
-    if (pim) gsap.fromTo(pim, { yPercent: -6 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: pv, start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.utils.toArray('.fig .bx').forEach(bx => gsap.fromTo(bx, { clipPath: 'inset(5% 4% 5% 4%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: bx, start: 'top bottom', end: 'top 75%', scrub: true } }));
     gsap.utils.toArray('[data-count]').forEach(el => {
       const raw = el.dataset.count, m = raw.match(/[\d.,]+/);
       if (!m || /[A-Za-z]/.test(raw)) return;   // «Crazyflie 2.1» no es una cifra que contar
@@ -657,17 +653,24 @@ function unmountModel(box) {
   if (box.id === 'm3v') { box.parentElement.classList.remove('on'); box.closest('.viewer').classList.remove('on'); }
 }
 app.addEventListener('click', e => { const b = e.target.closest('.m3d .ld'); if (b) mountModel(b.closest('.m3d'), true); });
+/* precarga del modelo al acercar el ratón o el dedo: al pulsar ya está en caché */
+const warm = new Set();
+const warmUp = e => { const box = e.target.closest && e.target.closest('.m3d[data-slug]'); if (!box) return;
+  const p = P.find(q => q.slug === box.dataset.slug); if (!p || !p.model || warm.has(p.model.src)) return;
+  warm.add(p.model.src); fetch(p.model.src, { credentials: 'same-origin' }).catch(() => warm.delete(p.model.src)); };
+['pointerover', 'touchstart', 'focusin'].forEach(ev => app.addEventListener(ev, warmUp, { passive: true }));
 let near = null;
 function autoMount() {
   if (near) near.disconnect();
   const box = document.getElementById('m3v'), band = document.getElementById('band');
-  if (!('IntersectionObserver' in window) || (!box && !band)) return;
+  if (!box && !band) return;
+  if (!('IntersectionObserver' in window)) { if (box) mountModel(box); return; }
   near = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) { if (e.target === band) { const v = band.querySelector('video'); if (v) v.pause(); } return; }
-    if (e.target === box) { mountModel(box); near.unobserve(box); }
     if (e.target === band) mountBand(band);
   }), { rootMargin: '400px 0px' });
-  if (box) near.observe(box); if (band) near.observe(band);
+  if (box) (self.requestIdleCallback || (f => setTimeout(f, 200)))(() => mountModel(box), { timeout: 1200 });
+  if (band) near.observe(band);
 }
 /* Franja de BeluG: vídeo en bucle, cargado al acercarse y en pausa fuera de pantalla */
 function mountBand(band) {
