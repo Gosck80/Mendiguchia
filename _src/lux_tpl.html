@@ -643,6 +643,7 @@ function mountModel(box, focus) {
   v.setAttribute('camera-orbit', m.orbit); v.setAttribute('min-camera-orbit', 'auto 8deg auto'); v.setAttribute('max-camera-orbit', p.slug === 'zaiclop' ? 'auto 172deg 6m' : 'auto 172deg auto');
   v.setAttribute('environment-image', 'neutral'); v.setAttribute('exposure', '0.95'); v.setAttribute('shadow-intensity', '0.8'); v.setAttribute('shadow-softness', '0.9');
   v.setAttribute('interaction-prompt', 'auto'); v.setAttribute('loading', 'eager');
+  if (!inPage && p.slug === 'zaiclop') v.setAttribute('zoom-sensitivity', '0.3');   // en la portada, la rueda no debe acercar de golpe
   box.appendChild(v); box.classList.add('on');
   if (inPage) { box.parentElement.classList.add('on'); box.closest('.viewer').classList.add('on'); viewer(m); }
   if (focus) setTimeout(() => v.focus(), 50);
