@@ -26,6 +26,12 @@ Después de editar, regenera las páginas desde la raíz del repo:
 python3 _src/build.py .
 ```
 
+Necesita Node.js instalado: `_src/ssr.js` renderiza el HTML de cada página con las mismas funciones que el navegador, para que el contenido se lea sin JavaScript.
+
+## Casos
+
+Los proyectos con campo `caso` en `_src/data.json` salen como casos completos en la portada (problema, restricciones, decisión clave, alternativa descartada, iteración, validación, aprendizaje); los demás, como fichas breves. Los campos vacíos no se muestran.
+
 El generador añade `?v=<hash>` a cada imagen y modelo, porque `/img` y `/models` se cachean un año.
 
 ## Redirecciones
