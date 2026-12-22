@@ -117,8 +117,8 @@ def page(lang, path, alt, title, desc, image, ld, p=None):
             pre += f'<link rel="preload" as="fetch" type="model/gltf-binary" crossorigin="anonymous" href="{asset_url("/" + p["model"]["src"].lstrip("/"))}">\n'
             pre += f'<link rel="preload" as="script" href="{asset_url("/assets/vendor/meshopt_decoder.js")}">\n'
     return head(lang, title, desc, path, alt, image, ld, pre) + b + '\n</body>\n</html>\n'
-DESC = {'es': 'Siete proyectos de producto: bocetos, planos acotados, modelos 3D, prototipos y lo que hubo que cambiar por el camino.',
-        'en': 'Seven product projects: sketches, dimensioned drawings, 3D models, prototypes and what had to change along the way.'}
+DESC = {'es': 'Ocho proyectos de producto: bocetos, planos acotados, modelos 3D, prototipos y lo que hubo que cambiar por el camino.',
+        'en': 'Eight product projects: sketches, dimensioned drawings, 3D models, prototypes and what had to change along the way.'}
 og = f"{BASE}/og-portada.png?v={ver('/og-portada.png')}"
 urls = []
 (OUT / 'proyectos').mkdir(exist_ok=True); (OUT / 'projects').mkdir(exist_ok=True); (OUT / 'es').mkdir(exist_ok=True)

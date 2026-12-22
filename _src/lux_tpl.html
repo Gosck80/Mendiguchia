@@ -30,8 +30,8 @@ p,h1,h2,h3,figure{margin:0}
 .fit,.fill{white-space:nowrap}
 
 /* Cabecera */
-.hd{position:fixed;left:0;right:0;top:0;z-index:30;mix-blend-mode:difference;color:#fff;pointer-events:none}
-.hd .in{display:flex;align-items:center;justify-content:space-between;height:84px;padding-top:env(safe-area-inset-top,0px)}
+.hd{position:fixed;left:0;right:0;top:0;z-index:30;background:var(--paper);color:var(--ink);pointer-events:none}
+.hd .in{display:flex;align-items:center;justify-content:space-between;height:68px;padding-top:env(safe-area-inset-top,0px)}
 .hd a{pointer-events:auto;text-decoration:none}
 .hd .wm{font-weight:700;font-size:17px;letter-spacing:-.01em}
 .hd nav{display:flex;gap:28px;align-items:center}
@@ -326,7 +326,7 @@ const UI = {
     load3d: 'Ver en 3D', bandL: 'Flujo alrededor del perfil de BeluG-04', bandP: 'Esquema del flujo alrededor del perfil lateral. Ilustrativo: no es una simulación.', anim: 'Ver animación', caseH: 'El caso',
     f_problema: 'Problema', f_restriccion: 'Restricciones', f_decision: 'Decisión clave', f_descartado: 'Alternativa descartada', f_iteracion: 'Iteración', f_validacion: 'Validación', f_aprendizaje: 'Aprendizaje',
     say: 'Diseño cruzando disciplinas: mecánica, fabricación, materiales, electrónica y uso. Mi trabajo es que encajen entre sí para llegar al mejor resultado: tolerancias, montaje, material y coste se deciden junto con la forma, y cada proyecto termina en una pieza que se puede montar, probar y medir.',
-    ab1h: 'Proyectos con proyección física', ab1: 'Pensados para usarse, no solo para enseñarse:', ab1l: [['zaiclop', 'un cuadrúpedo que reutiliza la electrónica de un robot educativo'], ['mecanismo-dosificador', 'una dosis fija por giro, validada con pesaje'], ['ingenieria-inversa', 'una pieza descatalogada rehecha desde el calibre']],
+    ab1h: 'Proyectos con proyección física', ab1: 'Pensados para usarse, no solo para enseñarse:', ab1l: [['zaiclop', 'un cuadrúpedo que reutiliza la electrónica de un robot educativo'], ['dron-generativo', 'un chasis de dron de 28,2 g impreso en ASA'], ['ingenieria-inversa', 'una pieza descatalogada rehecha desde el calibre']],
     ab2h: 'Lo que traigo de fuera de la carrera', ab2: 'Sintetizo lo que aprendo en campos distintos y lo llevo a los proyectos: el diagnóstico y la mecánica de mi propio taller, la constancia como atleta nacional y el prototipado propio, de la impresora 3D a la pieza probada.',
     ab3h: 'Prácticas internacionales', ab3: 'Entre el Q1 y el Q2 de 2027 hago prácticas en Ciudad de México, en el sector de la construcción civil y la energía. Es un campo muy distinto al diseño de producto, y por eso lo elegí: para superarme y mejorar como ingeniero aprendiendo de campos distintos.', abT: 'Herramientas', abS: 'Métodos', skills: ['FEA', 'DFM', 'DFA', 'GD&T', 'Optimización topológica', 'Ingeniería inversa', 'Prototipado'],
     fdm: 'FDM y SLA', silicone: 'Moldeo en silicona', yt: 'Fuera del estudio, diagnostico y reparo coches en mi canal', li: 'Escribir por LinkedIn', made: 'Valladolid · Diseñado y construido por Mendi',
@@ -340,7 +340,7 @@ const UI = {
     load3d: 'View in 3D', bandL: 'Flow around the BeluG-04 profile', bandP: 'Sketch of the flow around the side profile. Illustrative, not a simulation.', anim: 'Play animation', caseH: 'The case',
     f_problema: 'Problem', f_restriccion: 'Constraints', f_decision: 'Key decision', f_descartado: 'Rejected alternative', f_iteracion: 'Iteration', f_validacion: 'Validation', f_aprendizaje: 'Learning',
     say: 'I design across disciplines: mechanics, manufacturing, materials, electronics and use. My job is to make them fit together for the best result: tolerances, assembly, material and cost are decided together with the form, and every project ends in a part that can be assembled, tested and measured.',
-    ab1h: 'Projects with a physical outcome', ab1: 'Made to be used, not just shown:', ab1l: [['zaiclop', 'a quadruped that reuses the electronics of an educational robot'], ['mecanismo-dosificador', 'a fixed dose per turn, validated by weighing'], ['ingenieria-inversa', 'a discontinued part remade from calliper measurements']],
+    ab1h: 'Projects with a physical outcome', ab1: 'Made to be used, not just shown:', ab1l: [['zaiclop', 'a quadruped that reuses the electronics of an educational robot'], ['dron-generativo', 'a 28.2 g drone frame printed in ASA'], ['ingenieria-inversa', 'a discontinued part remade from calliper measurements']],
     ab2h: 'What I bring from outside the degree', ab2: 'I pull together what I learn in different fields and bring it into my projects: diagnosis and mechanics from my own workshop, consistency as a national-level athlete, and in-house prototyping, from the 3D printer to the tested part.',
     ab3h: 'International internship', ab3: 'From Q1 to Q2 2027 I am interning in Mexico City, in the civil construction and energy sector. It is a very different field from product design, and that is why I chose it: to push myself and grow as an engineer by learning from different fields.', abT: 'Tools', abS: 'Methods', skills: ['FEA', 'DFM', 'DFA', 'GD&T', 'Topology optimisation', 'Reverse engineering', 'Prototyping'],
     fdm: 'FDM & SLA', silicone: 'Silicone moulding', yt: 'Outside the studio, I diagnose and repair cars on my channel', li: 'Message me on LinkedIn', made: 'Valladolid · Designed and built by Mendi',
