@@ -3,7 +3,7 @@
 import json, sys, numpy as np
 O = np.array(json.load(open(sys.argv[1] if len(sys.argv) > 1 else 'outline.json')))
 k9 = np.ones(9) / 9; O = np.stack([np.convolve(np.r_[O[-4:, i], O[:, i], O[:4, i]], k9, 'valid') for i in (0, 1)], 1)
-W, H, LEN, CX, CY = 1600, 640, 540, 640, 320
+W, H, LEN, CX, CY = 1600, 640, 540, 640, 308
 X = CX + LEN * O[:, 0]; Y = CY - LEN * O[:, 1]
 iN, iT = X.argmin(), X.argmax()
 NX, NY = X[iN], Y[iN]; TX, TY = X[iT], Y[iT]
@@ -28,18 +28,18 @@ def envelope(a, sf, sb):
     return out
 g = np.exp(-(np.arange(-20, 21) * 4 / 30.0) ** 2); g /= g.sum()
 du, dl = [np.convolve(np.pad(envelope(a, 46, 210), 20, mode='edge'), g, 'valid') for a in (up, lo)]
-offs = [6, 40, 84, 140]
+offs = [12, 44, 86, 140]
 paths = []
 for side, d in ((-1, du), (1, dl)):
     surf = C0 + side * (up if side < 0 else lo)
     for j, o in enumerate(offs):
-        y = C0 + side * (o + 1.06 * d * np.exp(-(o - 6) / 170))
+        y = C0 + side * (o + 1.1 * d * np.exp(-(o - 6) / 170))
         gap = side * (y - surf); body = (up + lo) > 0
         assert gap[body].min() > 6, (side, o, gap[body].min())
         paths.append((j, ' '.join(f'{x:.0f},{v:.1f}' for x, v in zip(xs[::2], y[::2]))))
 # estela: zona separada detrás de la cola, se cierra aguas abajo
 sx, L = TX - 50, 330
-yl0u = C0 - (offs[0] + 1.06 * du); yl0l = C0 + (offs[0] + 1.06 * dl)
+yl0u = C0 - (offs[0] + 1.1 * du); yl0l = C0 + (offs[0] + 1.1 * dl)
 ww = (xs >= sx) & (xs <= sx + L); t = (xs[ww] - sx) / L
 tap = np.where(t < 0.25, 1, np.cos((t - 0.25) / 0.75 * np.pi / 2) ** 1.4)
 mid = (yl0u[ww] + yl0l[ww]) / 2

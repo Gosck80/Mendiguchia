@@ -207,6 +207,7 @@ p,h1,h2,h3,figure{margin:0}
 .fig .bx img{width:100%}
 .prov{position:absolute;left:16px;top:16px;z-index:3;background:var(--signal);color:var(--ink);font-size:14px;font-weight:650;line-height:1.3;padding:7px 12px;pointer-events:none}
 .fig .bx{position:relative}
+.vid{display:block;width:100%;height:auto;background:var(--night)}
 .pend{aspect-ratio:16/9;border:2px dashed rgba(11,12,13,.35);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:24px;font-size:17px;line-height:1.4}
 .full .pend{aspect-ratio:21/9}
 .pend b{color:var(--ink);font-weight:700}
@@ -534,6 +535,7 @@ function block(b) {
     return draw ? `<section class="drawband"><div class="wrap">${inner}</div></section>` : `<section class="wrap blk">${inner}</section>`;
   }
   if (b.type === 'table') return `<section class="wrap blk"><div class="tx2"><h2 class="wide rvh">${esc(b.title)}</h2><div class="body rv"><div class="tblw"><table><thead><tr>${b.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${b.note ? `<p style="font-size:15px;color:var(--ink-2)">${esc(b.note)}</p>` : ''}</div></div></section>`;
+  if (b.type === 'video') return `<section class="wrap blk"><figure class="fig full"><video class="vid" controls playsinline preload="none" width="${b.w}" height="${b.h}" poster="${esc(b.poster)}" src="${esc(b.src)}" aria-label="${esc(b.cap)}"></video><figcaption>${esc(b.cap)}</figcaption></figure></section>`;
   if (b.type === 'steps') return `<section class="wrap blk"><div class="steps"><div style="display:flex;flex-direction:column;gap:32px"><h2 class="wide rvh" style="font-size:clamp(40px,4.6vw,84px)">${esc(b.title)}</h2><ol class="rv">${b.items.map(t => `<li><span>${esc(t)}</span></li>`).join('')}</ol></div>${fig(b.image)}</div></section>`;
   return '';
 }
