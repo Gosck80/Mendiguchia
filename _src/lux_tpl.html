@@ -244,6 +244,7 @@ td:not(:first-child),th:not(:first-child){text-align:right}
 /* Despiece señalado */
 .co .cbx{position:relative;overflow:hidden;cursor:zoom-in;background:var(--night-2)}
 .co .cbx img{width:100%;display:block}
+.co .cin{position:relative}
 .co svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .co svg line{stroke:var(--on-night);stroke-width:.12;vector-effect:non-scaling-stroke;stroke-width:1px}
 .co svg circle{fill:var(--signal)}
@@ -255,6 +256,8 @@ td:not(:first-child),th:not(:first-child){text-align:right}
 @media(max-width:899px){
   .co svg,.co .cl{display:none}
   .co .cd{display:grid;place-items:center;position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:var(--signal);color:var(--ink);font-size:12px;font-weight:700}
+  .co .zm{aspect-ratio:4/3;background:#0B0C0D}.co .zm .cin{position:absolute;width:160%;left:-30%;top:50%;transform:translateY(-50%)}
+  .co .zm .cd{width:17px;height:17px;font-size:10px}
   .co .clist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px;margin:8px 0 0;padding-left:22px;font-size:15px}
 }
 
@@ -517,9 +520,9 @@ function callouts(b) {
   const lines = b.points.map(([x, y, , sd, ly], k) => `<line x1="${x}" y1="${y * ar / 100}" x2="${lx[sd]}" y2="${ly * ar / 100}"/><circle cx="${x}" cy="${y * ar / 100}" r=".45"/>`).join('');
   const labs = b.points.map(([x, y, l, sd, ly], k) => `<span class="cl ${sd}" style="top:${ly}%"><b>${k + 1}</b>${esc(l)}</span>`).join('');
   const dots = b.points.map(([x, y], k) => `<span class="cd" style="left:${x}%;top:${y}%">${k + 1}</span>`).join('');
-  return `<section class="wrap blk"><figure class="fig co"><div class="cbx" data-zoom="${esc(it.src)}" data-cap="${esc(it.cap || '')}" role="button" tabindex="0" aria-label="${t('enlarge')}: ${esc(it.cap || t('image'))}">
+  return `<section class="wrap blk"><figure class="fig co"><div class="cbx${b.zoomMobile ? ' zm' : ''}" data-zoom="${esc(it.src)}" data-cap="${esc(it.cap || '')}" role="button" tabindex="0" aria-label="${t('enlarge')}: ${esc(it.cap || t('image'))}"><div class="cin">
     <img src="${esc(it.src)}" alt="${esc(it.cap || '')}" width="${it.w}" height="${it.h}" loading="lazy" decoding="async">
-    <svg viewBox="0 0 100 ${ar}" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>${labs}${dots}</div>
+    <svg viewBox="0 0 100 ${ar}" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>${labs}${dots}</div></div>
     <ol class="clist">${b.points.map(p => `<li>${esc(p[2])}</li>`).join('')}</ol>${it.cap ? `<figcaption>${esc(it.cap)}</figcaption>` : ''}</figure></section>`;
 }
 function block(b) {
@@ -734,7 +737,11 @@ function viewer(m) {
   const an = document.querySelector('.vanim button');
   if (an && m.cycle && m.anim) an.addEventListener('click', () => {
     const go = () => { if (!(v.availableAnimations || []).includes(m.anim)) return; v.animationName = m.anim; v.currentTime = 0; an.setAttribute('aria-pressed', 'true');
-      v.addEventListener('finished', () => an.setAttribute('aria-pressed', 'false'), { once: true }); v.play({ repetitions: 1 }); };
+      // en pantallas estrechas la cámara se aleja mientras el despiece está abierto
+      const far = m.pull && innerWidth < 900 && !v.dataset.far;
+      if (far) { const c = v.getCameraOrbit(); v.dataset.far = 1; v.maxCameraOrbit = 'auto 172deg 4m'; v.cameraOrbit = `${c.theta}rad ${c.phi}rad ${c.radius * m.pull}m`; }
+      v.addEventListener('finished', () => { an.setAttribute('aria-pressed', 'false');
+        if (far) { const c = v.getCameraOrbit(); delete v.dataset.far; v.cameraOrbit = `${c.theta}rad ${c.phi}rad ${c.radius / m.pull}m`; } }, { once: true }); v.play({ repetitions: 1 }); };
     document.querySelectorAll('.vcomp:not(.vctl):not(.vanim) button').forEach(x => x.setAttribute('aria-pressed', 'false'));
     if (v.src.split('?')[0].endsWith(m.cycle.split('?')[0].replace(/^\//, ''))) go();
     else { v.addEventListener('load', go, { once: true }); v.src = m.cycle; }
