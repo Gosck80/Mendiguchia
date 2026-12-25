@@ -738,17 +738,28 @@ function viewer(m) {
   // despiece con dos estados: el botón lo abre y lo deja abierto; al volver a pulsar se ensambla, también a medio camino
   if (an && m.open) {
     const [t0, t1] = m.open; let now = t0, dir = -1, raf = 0;
-    const far = () => m.pull && innerWidth < 900;
-    an.addEventListener('click', () => {
+    const far = () => m.pull && (m.wide || innerWidth < 900);
+    const mods = [...document.querySelectorAll('.vcomp:not(.vctl):not(.vanim) button')], dentro = () => v.src.split('?')[0].endsWith(m.cycle.split('?')[0].replace(/^\//, ''));
+    // al elegir una composición, el botón vuelve a su estado inicial
+    mods.forEach(x => x.addEventListener('click', () => { if (x.getAttribute('aria-pressed') === 'true') return; cancelAnimationFrame(raf); dir = -1; now = t0; v.dataset.open = ''; an.setAttribute('aria-pressed', 'false'); an.textContent = t('exOpen'); }));
+    const go = () => {
       if (!(v.availableAnimations || []).includes(m.anim)) return;
       dir = -dir; const op = dir > 0; v.dataset.open = op ? 1 : '';
       an.setAttribute('aria-pressed', op); an.textContent = t(op ? 'exClose' : 'exOpen');
       v.animationName = m.anim; v.pause();
-      if (far()) { const c = v.getCameraOrbit(); v.maxCameraOrbit = 'auto 172deg 4m'; v.cameraOrbit = `${c.theta}rad ${c.phi}rad ${op ? c.radius * m.pull + 'm' : m.orbit.split(' ')[2]}`; }
+      if (far()) { const c = v.getCameraOrbit(); v.maxCameraOrbit = 'auto 172deg 14m'; v.cameraOrbit = `${c.theta}rad ${c.phi}rad ${op ? c.radius * m.pull + 'm' : m.orbit.split(' ')[2]}`; }
       cancelAnimationFrame(raf); let last = performance.now();
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) { now = op ? t1 : t0; v.currentTime = now; return; }
       const paso = q => { now = Math.min(t1, Math.max(t0, now + dir * (q - last) / 1000)); last = q; v.currentTime = now; if (now > t0 && now < t1) raf = requestAnimationFrame(paso); };
       raf = requestAnimationFrame(q => { last = q - 16; paso(q); });
+    };
+    an.addEventListener('click', () => {
+      if (dentro()) return go();
+      if (mods.length && mods[0].getAttribute('aria-pressed') !== 'true') {
+        mods.forEach((x, k) => x.setAttribute('aria-pressed', k ? 'false' : 'true'));
+        v.maxCameraOrbit = 'auto 172deg auto'; v.cameraOrbit = m.orbit; v.cameraTarget = 'auto auto auto'; v.fieldOfView = 'auto';
+      }
+      v.addEventListener('load', go, { once: true }); v.src = m.cycle;
     });
   } else if (an && m.cycle && m.anim) an.addEventListener('click', () => {
     const go = () => { if (!(v.availableAnimations || []).includes(m.anim)) return; v.animationName = m.anim; v.currentTime = 0; an.setAttribute('aria-pressed', 'true');
@@ -779,7 +790,7 @@ function viewer(m) {
     const z = +b.dataset.z;
     if (!z) {
       if (cb.length && cb[0].getAttribute('aria-pressed') !== 'true') { v.cameraOrbit = compOrbit(); v.cameraTarget = '0m 1.05m 0m'; v.fieldOfView = '30deg'; }
-      else { v.cameraOrbit = v.dataset.or || (v.dataset.open && innerWidth < 900 ? m.orbit.replace(/[\d.]+%$/, x => parseFloat(x) * m.pull + '%') : m.orbit); v.cameraTarget = v.dataset.tg || 'auto auto auto'; v.fieldOfView = v.dataset.or ? v.getFieldOfView() + 'deg' : 'auto'; }
+      else { v.cameraOrbit = v.dataset.or || (v.dataset.open && m.pull && (m.wide || innerWidth < 900) ? m.orbit.replace(/[\d.]+%$/, x => parseFloat(x) * m.pull + '%') : m.orbit); v.cameraTarget = v.dataset.tg || 'auto auto auto'; v.fieldOfView = v.dataset.or ? v.getFieldOfView() + 'deg' : 'auto'; }
       return;
     }
     const c = v.getCameraOrbit(); v.cameraOrbit = `${c.theta}rad ${c.phi}rad ${c.radius * (z > 0 ? .78 : 1.28)}m`;

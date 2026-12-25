@@ -6,7 +6,7 @@ import sys, pickle, json, struct, pathlib, numpy as np, trimesh
 import helice_y_camaras as hc
 D, OUT = pathlib.Path(sys.argv[1]), sys.argv[2]
 MAT = {'blanco': ([.80, .80, .78, 1], 0, .42), 'grafito': ([.035, .038, .045, 1], 0, .5), 'opal': ([1, .86, .66, 1], 0, .5), 'negro': ([.012, .012, .014, 1], .4, .35),
-       'acero': ([.45, .45, .47, 1], 1, .35), 'goma': ([.01, .01, .01, 1], 0, .9), 'bateria': ([.05, .05, .07, 1], 0, .6), 'placa': ([.02, .13, .07, 1], .1, .5), 'asiento': ([.75, .2, .04, 1], 0, .5),
+       'acero': ([.45, .45, .47, 1], 1, .35), 'goma': ([.01, .01, .01, 1], 0, .9), 'bateria': ([.05, .05, .07, 1], 0, .6), 'placa': ([.02, .13, .07, 1], .1, .5), 'asiento': ([.012, .012, .014, 1], 0, .5),
        'helice': ([.02, .021, .024, 1], 0, .38), 'lente': ([.012, .018, .04, 1], .3, .04), 'cristal': ([.55, .65, .75, .16], 0, .03)}
 C = np.array([-9., 0, 0])                                   # centro de la base
 parts = []                                                  # nombre, material, V, F, desplazamiento del despiece
