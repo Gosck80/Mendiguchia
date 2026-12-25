@@ -100,6 +100,7 @@ p,h1,h2,h3,figure{margin:0}
 
 /* Fichas breves */
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px}
+@media(min-width:900px){.cards:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
 .card{text-decoration:none;display:flex;flex-direction:column;gap:12px}
 .card .im{aspect-ratio:4/3;overflow:hidden;background:var(--paper-2)}
 .card .im img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--e-out)}
@@ -204,6 +205,12 @@ p,h1,h2,h3,figure{margin:0}
 .fig .bx{overflow:hidden;background:var(--paper-2);cursor:zoom-in}
 .fig .bx.wh{background:var(--white)}
 .fig .bx img{width:100%}
+.prov{position:absolute;left:16px;top:16px;z-index:3;background:var(--signal);color:var(--ink);font-size:14px;font-weight:650;line-height:1.3;padding:7px 12px;pointer-events:none}
+.fig .bx{position:relative}
+.pend{aspect-ratio:16/9;border:2px dashed rgba(11,12,13,.35);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:24px;font-size:17px;line-height:1.4}
+.full .pend{aspect-ratio:21/9}
+.pend b{color:var(--ink);font-weight:700}
+@media(max-width:899px){.full .pend{aspect-ratio:16/9}.pend{padding:16px;font-size:16px}}
 .fig figcaption{font-size:15px;color:var(--ink-2)}
 /* imagen a todo el ancho: nunca se recorta; si es muy alta se encaja dentro del alto de pantalla */
 .full .bx img{display:block;width:100%;height:auto;max-height:78svh;object-fit:contain}
@@ -287,7 +294,7 @@ td:not(:first-child),th:not(:first-child){text-align:right}
   .end{padding-block:110px 32px}.end .big{margin-top:96px}
   .nextp{margin-top:120px;padding-block:88px}
 }
-@media(max-width:520px){.g2,.g3,.cards{grid-template-columns:minmax(0,1fr)}.cf{grid-template-columns:minmax(0,1fr);gap:4px}.cf dd{margin-bottom:12px}}
+@media(max-width:520px){th,td{padding:12px 7px;font-size:15px}.tblw{padding:6px}.g2,.g3,.cards{grid-template-columns:minmax(0,1fr)}.cf{grid-template-columns:minmax(0,1fr);gap:4px}.cf dd{margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){
   .about .say .w{opacity:1}
   .btn::before,.card .im img{transition:none}
@@ -323,7 +330,7 @@ const UI = {
     see: 'Ver proyecto', workP: 'Siete proyectos. Los tres primeros, contados como casos: problema, restricciones, decisiones y lo que se validó.',
     lede: 'Estudiante de 4.º de Ingeniería en Diseño Industrial y Desarrollo de Producto (UVa). Diseño paramétrico, GD&T, DFM/DFA y prototipado propio en FDM y SLA.',
     seeWork: 'Ver proyectos', colP: 'Proyecto', colR: 'Reto', colD: 'Resultado', caseTag: 'Caso', cases: 'Casos', more: 'Más proyectos', readCase: 'Leer el caso completo',
-    load3d: 'Ver en 3D', bandL: 'Flujo alrededor del perfil de BeluG-04', bandP: 'Esquema del flujo alrededor del perfil lateral. Ilustrativo: no es una simulación.', anim: 'Ver animación', caseH: 'El caso',
+    pending: 'Pendiente', load3d: 'Ver en 3D', bandL: 'Flujo alrededor del perfil de BeluG-04', bandP: 'Esquema del flujo alrededor del perfil lateral. Ilustrativo: no es una simulación.', anim: 'Ver animación', caseH: 'El caso',
     f_problema: 'Problema', f_restriccion: 'Restricciones', f_decision: 'Decisión clave', f_descartado: 'Alternativa descartada', f_iteracion: 'Iteración', f_validacion: 'Validación', f_aprendizaje: 'Aprendizaje',
     say: 'Diseño cruzando disciplinas: mecánica, fabricación, materiales, electrónica y uso. Mi trabajo es que encajen entre sí para llegar al mejor resultado: tolerancias, montaje, material y coste se deciden junto con la forma, y cada proyecto termina en una pieza que se puede montar, probar y medir.',
     ab1h: 'Proyectos con proyección física', ab1: 'Pensados para usarse, no solo para enseñarse:', ab1l: [['zaiclop', 'un cuadrúpedo que reutiliza la electrónica de un robot educativo'], ['dron-generativo', 'un chasis de dron de 28,2 g impreso en ASA'], ['ingenieria-inversa', 'una pieza descatalogada rehecha desde el calibre']],
@@ -337,7 +344,7 @@ const UI = {
     see: 'View project', workP: 'Seven projects. The first three are told as case studies: problem, constraints, decisions and what was validated.',
     lede: 'Fourth-year student of Industrial Design and Product Development Engineering (University of Valladolid). Parametric design, GD&T, DFM/DFA and in-house prototyping in FDM and SLA.',
     seeWork: 'See projects', colP: 'Project', colR: 'Challenge', colD: 'Outcome', caseTag: 'Case', cases: 'Case studies', more: 'More projects', readCase: 'Read the full case',
-    load3d: 'View in 3D', bandL: 'Flow around the BeluG-04 profile', bandP: 'Sketch of the flow around the side profile. Illustrative, not a simulation.', anim: 'Play animation', caseH: 'The case',
+    pending: 'Pending', load3d: 'View in 3D', bandL: 'Flow around the BeluG-04 profile', bandP: 'Sketch of the flow around the side profile. Illustrative, not a simulation.', anim: 'Play animation', caseH: 'The case',
     f_problema: 'Problem', f_restriccion: 'Constraints', f_decision: 'Key decision', f_descartado: 'Rejected alternative', f_iteracion: 'Iteration', f_validacion: 'Validation', f_aprendizaje: 'Learning',
     say: 'I design across disciplines: mechanics, manufacturing, materials, electronics and use. My job is to make them fit together for the best result: tolerances, assembly, material and cost are decided together with the form, and every project ends in a part that can be assembled, tested and measured.',
     ab1h: 'Projects with a physical outcome', ab1: 'Made to be used, not just shown:', ab1l: [['zaiclop', 'a quadruped that reuses the electronics of an educational robot'], ['dron-generativo', 'a 28.2 g drone frame printed in ASA'], ['ingenieria-inversa', 'a discontinued part remade from calliper measurements']],
@@ -424,7 +431,7 @@ const caseDl = (p, keys = CASE_KEYS) => p.caso ? `<dl class="cf">${keys.filter(k
 const modelDesc = p => [p.tagline, p.caso && p.caso.decision].filter(Boolean).join(' ');
 /* Póster estático; el modelo solo se descarga al pulsar */
 function m3d(p, id) {
-  return `<div class="m3d ${p.coverKind !== 'photo' ? 'wh' : ''}" id="${id}" data-slug="${esc(p.slug)}"><img src="${esc(p.cover.src)}" alt="${esc(short(p.name))}" loading="lazy" decoding="async">${p.model && id !== 'm3v' ? `<button type="button" class="ld" aria-describedby="${id}-d">${t('load3d')}</button>` : ''}</div>`;
+  return `<div class="m3d ${p.coverKind !== 'photo' ? 'wh' : ''}" id="${id}" data-slug="${esc(p.slug)}"><img src="${esc(p.cover.src)}" alt="${esc(short(p.name))}" loading="lazy" decoding="async">${prov(p.prov)}${p.model && id !== 'm3v' ? `<button type="button" class="ld" aria-describedby="${id}-d">${t('load3d')}</button>` : ''}</div>`;
 }
 const FLAG = () => P.filter(p => p.caso), REST = () => P.filter(p => !p.caso);
 function home() {
@@ -497,8 +504,10 @@ function endBlock() {
 }
 
 /* ---------- Proyecto ---------- */
+const prov = x => x ? `<span class="prov">${esc(x)}</span>` : '';
 function fig(it, cls = '') {
-  return `<figure class="fig ${cls}"><div class="bx ${it.kind === 'cutout' ? 'cut' : it.kind && it.kind !== 'photo' ? 'wh' : ''}" data-zoom="${esc(it.src)}" data-cap="${esc(it.cap || '')}" role="button" tabindex="0" aria-label="${t('enlarge')}: ${esc(it.cap || t('image'))}"><img class="par" src="${esc(it.src)}" alt="${esc(it.cap || '')}" width="${it.w}" height="${it.h}" loading="lazy" decoding="async"></div>${it.cap ? `<figcaption>${esc(it.cap)}</figcaption>` : ''}</figure>`;
+  if (it.kind === 'pending') return `<figure class="fig ${cls}"><div class="pend"><b>${t('pending')}</b><span>${esc(it.cap)}</span></div></figure>`;
+  return `<figure class="fig ${cls}"><div class="bx ${it.kind === 'cutout' ? 'cut' : it.kind && it.kind !== 'photo' ? 'wh' : ''}" data-zoom="${esc(it.src)}" data-cap="${esc(it.cap || '')}" role="button" tabindex="0" aria-label="${t('enlarge')}: ${esc(it.cap || t('image'))}"><img class="par" src="${esc(it.src)}" alt="${esc(it.cap || '')}" width="${it.w}" height="${it.h}" loading="lazy" decoding="async">${prov(it.prov)}</div>${it.cap ? `<figcaption>${esc(it.cap)}</figcaption>` : ''}</figure>`;
 }
 /* Despiece señalado: líneas desde cada componente hasta su nombre; en móvil, números y leyenda */
 function callouts(b) {
@@ -518,7 +527,7 @@ function block(b) {
     return `<section class="wrap blk"><div class="tx2"><h2 class="wide rvh">${esc(b.title)}</h2><div class="body rv">${body}</div></div></section>`;
   }
   if (b.type === 'images') {
-    const draw = b.items.every(it => it.kind !== 'photo');
+    const draw = b.items.every(it => it.kind !== 'photo' && it.kind !== 'pending');
     const cols = { pair: 'g2', 'pair-tall': 'g2', trio: 'g3', quad: 'g2' }[b.layout] || 'g2';
     if (b.layout === 'callouts') return callouts(b);
     const inner = b.layout === 'full' ? fig(b.items[0], 'full') : `<div class="grid ${cols}">${b.items.map(it => fig(it)).join('')}</div>`;
@@ -531,11 +540,11 @@ function block(b) {
 function project(p) {
   const i = P.indexOf(p), nx = P[(i + 1) % P.length];
   const nm = short(p.name), sub = p.name.split(' · ')[1];
-  const hero = `<div class="pvis"><img class="pimg" src="${esc(p.hero.src)}" alt="${esc(nm)}" width="${p.hero.w}" height="${p.hero.h}" fetchpriority="high" decoding="async" data-zoom="${esc(p.hero.src)}"></div>`;
+  const hero = `<div class="pvis"><img class="pimg" src="${esc(p.hero.src)}" alt="${esc(nm)}" width="${p.hero.w}" height="${p.hero.h}" fetchpriority="high" decoding="async" data-zoom="${esc(p.hero.src)}">${prov(p.prov)}</div>`;
   const cs = p.caso ? `<section class="wrap pcase" aria-labelledby="cs-h"><div class="tx2"><h2 id="cs-h" class="wide rvh">${t('caseH')}</h2><div class="body">${caseDl(p)}</div></div></section>` : '';
   const anim = p.model && p.model.cycle && p.model.anim;
   const notes = p.band && p.band.notes ? `<ol class="bn">${p.band.notes.map((n, i) => `<li class="${n[2]}" style="left:${n[0]}%;top:${n[1]}%"><b>${i + 1}</b><span>${esc(n[3])}</span></li>`).join('')}</ol>` : '';
-  const band = p.band ? `<section class="band${p.band.svg ? ' sk' : ''}" id="band" aria-label="${esc(t('bandL'))}">${p.band.svg ? `<div class="bimg"><img src="${esc(p.band.svg)}" alt="" loading="lazy"></div>${notes}` : `<video muted loop playsinline preload="none" poster="${esc(p.band.poster)}" data-src="${esc(p.band.video)}" aria-hidden="true"></video>`}<p>${esc(t('bandP'))}</p></section>` : '';
+  const band = p.band ? `<section class="band${p.band.svg ? ' sk' : ''}" id="band" aria-label="${esc(t('bandL'))}">${p.band.svg ? `<div class="bimg"><img src="${esc(p.band.svg)}" alt="" loading="lazy">${prov(p.prov)}</div>${notes}` : `<video muted loop playsinline preload="none" poster="${esc(p.band.poster)}" data-src="${esc(p.band.video)}" aria-hidden="true"></video>`}<p>${esc(t('bandP'))}</p></section>` : '';
   const vis = p.model ? `
      <section class="viewer" id="visor" aria-labelledby="vw-h">
        <div class="wrap vtop"><h2 id="vw-h" class="wide rvh">${t('explore')}</h2><p>${t('exploreP')}</p></div>
