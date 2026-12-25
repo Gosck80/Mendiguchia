@@ -1,4 +1,4 @@
-"""Monta models/belug.glb a partir de las mallas del STEP (listas [nombre, color, V, F] en mm, eje z hacia arriba).
+"""Monta models/belug.glb a partir de las mallas del STEP (listas [nombre, color, V, F, N] en mm, eje z hacia arriba).
 Uso: python3 modelo.py <carpeta con conj.pkl, superior.pkl, inferior.pkl, anillo.pkl, lente.pkl> <salida.glb>
 Fuera del modelo a propósito: controladora, regulador y emisor (sin decidir), insertos y tuercas.
 Las hélices y las cámaras no vienen en el STEP: salen de helice_y_camaras.py."""
@@ -10,37 +10,39 @@ MAT = {'blanco': ([.80, .80, .78, 1], 0, .42), 'grafito': ([.035, .038, .045, 1]
        'helice': ([.02, .021, .024, 1], 0, .38), 'lente': ([.012, .018, .04, 1], .3, .04), 'cristal': ([.55, .65, .75, .16], 0, .03)}
 C = np.array([-9., 0, 0])                                   # centro de la base
 parts = []                                                  # nombre, material, V, F, desplazamiento del despiece
-def add(n, m, V, F, off, keep=1.):
+def add(n, m, V, F, off, keep=1., N=None):
+    if N is not None and keep == 1: parts.append((n, m, V, F, N, np.array(off, float))); return
     t = trimesh.Trimesh(V, F, process=False); t.merge_vertices(merge_tex=True, merge_norm=True); t.update_faces(t.nondegenerate_faces())
     if keep < 1: t = t.simplify_quadric_decimation(percent=1 - keep)
     s = trimesh.graph.smooth_shade(t, angle=np.radians(32))
     parts.append((n, m, np.asarray(s.vertices), np.asarray(s.faces), np.asarray(s.vertex_normals), np.array(off, float)))
 for f, m, z in (('superior', 'blanco', 157), ('anillo', 'opal', 122), ('lente', 'opal', 122), ('inferior', 'grafito', 60)):
-    for _, _, V, F in pickle.load(open(D / f'{f}.pkl', 'rb')): add(f, m, V, F, (0, 0, z))
+    for _, _, V, F, N in pickle.load(open(D / f'{f}.pkl', 'rb')): add(f, m, V, F, (0, 0, z), N=N)
 SKIP = ('Cabezal', 'Controladora', 'Regulador', 'Emisor', 'Inserto', 'Tuerca', 'Tornillo_frontal')
-for path, _, V, F in pickle.load(open(D / 'conj.pkl', 'rb')):
+for path, _, V, F, N in pickle.load(open(D / 'conj.pkl', 'rb')):
     n = path.split('/')[-1].split('|')[0]
     if n.startswith(SKIP): continue
+    if n.startswith('Tornillo'): (V, F), N = hc.tornillo(V), None
     c = (V.min(0) + V.max(0)) / 2 - C; rad = np.array([np.sign(c[0]) * .632, np.sign(c[1]) * .775, 0])
     side = np.array([-rad[1], rad[0], 0]); o = rad * 45
-    if n.startswith('Tornillo_camara'): add(n, 'acero', V, F, [0, 0, 28], .25)
-    elif n.startswith('Brazo_mitad'): add(n, 'blanco', V, F, o + side * 13 * np.sign(np.dot(c, side)))
-    elif n.startswith('Soporte_motor'): add(n, 'negro', V, F, o + [0, 0, 22])
+    if n.startswith('Tornillo_camara'): add(n, 'acero', V, F, [0, 0, 28])
+    elif n.startswith('Brazo_mitad'): add(n, 'blanco', V, F, o + side * 13 * np.sign(np.dot(c, side)), N=N)
+    elif n.startswith('Soporte_motor'): add(n, 'negro', V, F, o + [0, 0, 22], N=N)
     elif n.startswith('Motor'):
-        add(n, 'negro', V, F, o + [0, 0, 48])
+        add(n, 'negro', V, F, o + [0, 0, 48], N=N)
         eje = np.array([*(V.min(0) + V.max(0))[:2] / 2, V[:, 2].min() + 13.8]); (hv, hf), (tv, tf) = hc.helice(np.sign(eje[0] * eje[1]))
         add('Helice' + n[5:], 'helice', hv + eje, hf, o + [0, 0, 70]); add('Tornillos_helice' + n[5:], 'acero', tv + eje, tf, o + [0, 0, 70])
-    elif n.startswith('Tornillo_motor'): add(n, 'acero', V, F, o + [0, 0, 35], .25)
-    elif n.startswith('Taco'): add(n, 'goma', V, F, o + [0, 0, -14])
-    elif n.startswith(('Tornillo_pata', 'Tornillo_soporte')): add(n, 'acero', V, F, o + side * 30 * np.sign(np.dot(c, side)), .25)
-    elif n.startswith('Tornillo_raiz'): add(n, 'acero', V, F, [0, 0, -28], .25)
-    elif n.startswith(('Tornillo_base', 'Pasador')): add(n, 'acero', V, F, [0, 0, 46], .25)
-    elif n.startswith('Magnet'): add(n, 'placa', V, F, o, .4)
-    elif n == 'Base': add(n, 'grafito', V, F, [0, 0, 0])
-    elif n.startswith('Placa_asiento'): add(n, 'asiento', V, F, [0, 0, 36])
-    elif n.startswith('Capsula'): add(n, 'grafito', V, F, [-46, 0, -24])
-    elif n == 'Bateria': add(n, 'bateria', V, F, [0, 0, 88])
-    elif n == 'ESC' or n.startswith('=>'): add(n if n == 'ESC' else 'GNSS', 'placa', V, F, [0, 0, 88], .5 if n != 'ESC' else 1.)
+    elif n.startswith('Tornillo_motor'): add(n, 'acero', V, F, o + [0, 0, 35])
+    elif n.startswith('Taco'): add(n, 'goma', V, F, o + [0, 0, -14], N=N)
+    elif n.startswith(('Tornillo_pata', 'Tornillo_soporte')): add(n, 'acero', V, F, o + side * 30 * np.sign(np.dot(c, side)))
+    elif n.startswith('Tornillo_raiz'): add(n, 'acero', V, F, [0, 0, -28])
+    elif n.startswith(('Tornillo_base', 'Pasador')): add(n, 'acero', V, F, [0, 0, 46], N=N)
+    elif n.startswith('Magnet'): add(n, 'placa', V, F, o, .4, N=N)
+    elif n == 'Base': add(n, 'grafito', V, F, [0, 0, 0], N=N)
+    elif n.startswith('Placa_asiento'): add(n, 'asiento', V, F, [0, 0, 36], N=N)
+    elif n.startswith('Capsula'): add(n, 'grafito', V, F, [-46, 0, -24], N=N)
+    elif n == 'Bateria': add(n, 'bateria', V, F, [0, 0, 88], N=N)
+    elif n == 'ESC' or n.startswith('=>'): add(n if n == 'ESC' else 'GNSS', 'placa', V, F, [0, 0, 88], .5 if n != 'ESC' else 1., N=N)
     else: print('sin clasificar', n)
 for m, (V, F) in hc.camara_mapeo().items(): add('Camara_mapeo_' + m, 'negro' if m == 'asiento' else m, V, F, [0, 0, 20])
 add('Ventana_camara', 'cristal', *hc.cristal(), [0, 0, -16])

@@ -334,7 +334,7 @@ const UI = {
     see: 'Ver proyecto', workP: 'Siete proyectos. Los tres primeros, contados como casos: problema, restricciones, decisiones y lo que se validó.',
     lede: 'Estudiante de 4.º de Ingeniería en Diseño Industrial y Desarrollo de Producto (UVa). Diseño paramétrico, GD&T, DFM/DFA y prototipado propio en FDM y SLA.',
     seeWork: 'Ver proyectos', colP: 'Proyecto', colR: 'Reto', colD: 'Resultado', caseTag: 'Caso', cases: 'Casos', more: 'Más proyectos', readCase: 'Leer el caso completo',
-    pending: 'Pendiente', load3d: 'Ver en 3D', bandL: 'Flujo alrededor del perfil de BeluG-04', bandP: 'Esquema del flujo alrededor del perfil lateral. Ilustrativo: no es una simulación.', anim: 'Ver animación', caseH: 'El caso',
+    pending: 'Pendiente', exOpen: 'Ver explosionado', exClose: 'Ensamblar', load3d: 'Ver en 3D', bandL: 'Flujo alrededor del perfil de BeluG-04', bandP: 'Esquema del flujo alrededor del perfil lateral. Ilustrativo: no es una simulación.', anim: 'Ver animación', caseH: 'El caso',
     f_problema: 'Problema', f_restriccion: 'Restricciones', f_decision: 'Decisión clave', f_descartado: 'Alternativa descartada', f_iteracion: 'Iteración', f_validacion: 'Validación', f_aprendizaje: 'Aprendizaje',
     say: 'Diseño cruzando disciplinas: mecánica, fabricación, materiales, electrónica y uso. Mi trabajo es que encajen entre sí para llegar al mejor resultado: tolerancias, montaje, material y coste se deciden junto con la forma, y cada proyecto termina en una pieza que se puede montar, probar y medir.',
     ab1h: 'Proyectos con proyección física', ab1: 'Pensados para usarse, no solo para enseñarse:', ab1l: [['zaiclop', 'un cuadrúpedo que reutiliza la electrónica de un robot educativo'], ['dron-generativo', 'un chasis de dron de 28,2 g impreso en ASA'], ['ingenieria-inversa', 'una pieza descatalogada rehecha desde el calibre']],
@@ -348,7 +348,7 @@ const UI = {
     see: 'View project', workP: 'Seven projects. The first three are told as case studies: problem, constraints, decisions and what was validated.',
     lede: 'Fourth-year student of Industrial Design and Product Development Engineering (University of Valladolid). Parametric design, GD&T, DFM/DFA and in-house prototyping in FDM and SLA.',
     seeWork: 'See projects', colP: 'Project', colR: 'Challenge', colD: 'Outcome', caseTag: 'Case', cases: 'Case studies', more: 'More projects', readCase: 'Read the full case',
-    pending: 'Pending', load3d: 'View in 3D', bandL: 'Flow around the BeluG-04 profile', bandP: 'Sketch of the flow around the side profile. Illustrative, not a simulation.', anim: 'Play animation', caseH: 'The case',
+    pending: 'Pending', exOpen: 'Exploded view', exClose: 'Assemble', load3d: 'View in 3D', bandL: 'Flow around the BeluG-04 profile', bandP: 'Sketch of the flow around the side profile. Illustrative, not a simulation.', anim: 'Play animation', caseH: 'The case',
     f_problema: 'Problem', f_restriccion: 'Constraints', f_decision: 'Key decision', f_descartado: 'Rejected alternative', f_iteracion: 'Iteration', f_validacion: 'Validation', f_aprendizaje: 'Learning',
     say: 'I design across disciplines: mechanics, manufacturing, materials, electronics and use. My job is to make them fit together for the best result: tolerances, assembly, material and cost are decided together with the form, and every project ends in a part that can be assembled, tested and measured.',
     ab1h: 'Projects with a physical outcome', ab1: 'Made to be used, not just shown:', ab1l: [['zaiclop', 'a quadruped that reuses the electronics of an educational robot'], ['dron-generativo', 'a 28.2 g drone frame printed in ASA'], ['ingenieria-inversa', 'a discontinued part remade from calliper measurements']],
@@ -555,7 +555,7 @@ function project(p) {
        <div class="wrap vtop"><h2 id="vw-h" class="wide rvh">${t('explore')}</h2><p>${t('exploreP')}</p></div>
        <div class="vbox">${m3d(p, 'm3v')}
        <div class="vtools">
-       ${anim ? `<div class="vcomp vanim"><button type="button" data-anim="1" aria-pressed="false">${t('anim')}</button></div>` : ''}
+       ${anim ? `<div class="vcomp vanim"><button type="button" data-anim="1" aria-pressed="false">${t(p.model.open ? 'exOpen' : 'anim')}</button></div>` : ''}
        ${p.model.comps ? `<div class="vcomp" role="group" aria-label="${t('comps')}">${p.model.comps.map(([t, f, r], k) => `<button type="button" data-src="${esc(f)}" data-r="${r}" aria-pressed="${k ? 'false' : 'true'}">${esc(t)}</button>`).join('')}</div>` : ''}
        ${p.model.ctl ? `<div class="vcomp vctl" role="group" aria-label="${t('ctl')}">${p.model.ctl.map(([k, l]) => `<button type="button" data-act="${esc(k)}" aria-pressed="false">${esc(l)}</button>`).join('')}</div>` : ''}
        </div>
@@ -735,13 +735,24 @@ function viewer(m) {
   }
   // animación del modelo (montaje, ciclo de dosificación, plegado...): se reproduce una vez
   const an = document.querySelector('.vanim button');
-  if (an && m.cycle && m.anim) an.addEventListener('click', () => {
+  // despiece con dos estados: el botón lo abre y lo deja abierto; al volver a pulsar se ensambla, también a medio camino
+  if (an && m.open) {
+    const [t0, t1] = m.open; let now = t0, dir = -1, raf = 0;
+    const far = () => m.pull && innerWidth < 900;
+    an.addEventListener('click', () => {
+      if (!(v.availableAnimations || []).includes(m.anim)) return;
+      dir = -dir; const op = dir > 0; v.dataset.open = op ? 1 : '';
+      an.setAttribute('aria-pressed', op); an.textContent = t(op ? 'exClose' : 'exOpen');
+      v.animationName = m.anim; v.pause();
+      if (far()) { const c = v.getCameraOrbit(); v.maxCameraOrbit = 'auto 172deg 4m'; v.cameraOrbit = `${c.theta}rad ${c.phi}rad ${op ? c.radius * m.pull + 'm' : m.orbit.split(' ')[2]}`; }
+      cancelAnimationFrame(raf); let last = performance.now();
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { now = op ? t1 : t0; v.currentTime = now; return; }
+      const paso = q => { now = Math.min(t1, Math.max(t0, now + dir * (q - last) / 1000)); last = q; v.currentTime = now; if (now > t0 && now < t1) raf = requestAnimationFrame(paso); };
+      raf = requestAnimationFrame(q => { last = q - 16; paso(q); });
+    });
+  } else if (an && m.cycle && m.anim) an.addEventListener('click', () => {
     const go = () => { if (!(v.availableAnimations || []).includes(m.anim)) return; v.animationName = m.anim; v.currentTime = 0; an.setAttribute('aria-pressed', 'true');
-      // en pantallas estrechas la cámara se aleja mientras el despiece está abierto
-      const far = m.pull && innerWidth < 900 && !v.dataset.far;
-      if (far) { const c = v.getCameraOrbit(); v.dataset.far = 1; v.maxCameraOrbit = 'auto 172deg 4m'; v.cameraOrbit = `${c.theta}rad ${c.phi}rad ${c.radius * m.pull}m`; }
-      v.addEventListener('finished', () => { an.setAttribute('aria-pressed', 'false');
-        if (far) { const c = v.getCameraOrbit(); delete v.dataset.far; v.cameraOrbit = `${c.theta}rad ${c.phi}rad ${c.radius / m.pull}m`; } }, { once: true }); v.play({ repetitions: 1 }); };
+      v.addEventListener('finished', () => an.setAttribute('aria-pressed', 'false'), { once: true }); v.play({ repetitions: 1 }); };
     document.querySelectorAll('.vcomp:not(.vctl):not(.vanim) button').forEach(x => x.setAttribute('aria-pressed', 'false'));
     if (v.src.split('?')[0].endsWith(m.cycle.split('?')[0].replace(/^\//, ''))) go();
     else { v.addEventListener('load', go, { once: true }); v.src = m.cycle; }
@@ -768,7 +779,7 @@ function viewer(m) {
     const z = +b.dataset.z;
     if (!z) {
       if (cb.length && cb[0].getAttribute('aria-pressed') !== 'true') { v.cameraOrbit = compOrbit(); v.cameraTarget = '0m 1.05m 0m'; v.fieldOfView = '30deg'; }
-      else { v.cameraOrbit = v.dataset.or || m.orbit; v.cameraTarget = v.dataset.tg || 'auto auto auto'; v.fieldOfView = v.dataset.or ? v.getFieldOfView() + 'deg' : 'auto'; }
+      else { v.cameraOrbit = v.dataset.or || (v.dataset.open && innerWidth < 900 ? m.orbit.replace(/[\d.]+%$/, x => parseFloat(x) * m.pull + '%') : m.orbit); v.cameraTarget = v.dataset.tg || 'auto auto auto'; v.fieldOfView = v.dataset.or ? v.getFieldOfView() + 'deg' : 'auto'; }
       return;
     }
     const c = v.getCameraOrbit(); v.cameraOrbit = `${c.theta}rad ${c.phi}rad ${c.radius * (z > 0 ? .78 : 1.28)}m`;

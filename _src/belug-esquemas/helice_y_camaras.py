@@ -50,7 +50,7 @@ def helice(s):
     v, f = pala(); a = np.linspace(0, np.pi / 2, 5)
     sup = [(5.5 + 1.1 * math.cos(t), HB - 1.1 + 1.1 * math.sin(t)) for t in a]
     V, F = junta((v, f), (v * [-1, -1, 1], f), giro([(.85, 0), (6.3, 0), (6.6, .3)] + sup + [(.85, HB)], 56))
-    T = junta(*[giro([(.55, HB - .3), (1.05, HB - .3), (1.05, HB + .12), (.55, HB + .12)], 16, x, y) for x, y in ((2.5, 0), (-2.5, 0), (0, 3), (0, -3))])
+    T = junta(*[giro([(.55, HB - .3), (1.05, HB - .3), (1.05, HB + .12), (.55, HB + .12)], 32, x, y) for x, y in ((2.5, 0), (-2.5, 0), (0, 3), (0, -3))])
     return ((V, F), T) if s > 0 else ((V * [1, -1, 1], F[:, ::-1]), (T[0] * [1, -1, 1], T[1][:, ::-1]))
 def optica(R, Rb):
     """Barril y lentes en ejes locales, mirando a -z."""
@@ -70,3 +70,16 @@ def camara_frontal():
     r = lambda m: (np.c_[m[0][:, 2], m[0][:, 1], -m[0][:, 0]] + d, m[1])                       # giro de +90 grados en y
     # el aro del render (r 6,9) invade la cápsula del STEP: aquí se deja solo el cuerpo que cabe en el hueco de 14,4 mm
     return {'negro': junta(r(b), r(giro([(3.2, 4), (4.7, 4), (4.7, 8), (3.2, 8)])), caja((-51, -7, -17), (-40.8, 7, -3))), 'lente': r(l)}
+def tornillo(V, n=48):
+    """Tornillo ISO 4762 limpio en el sitio del que trae el STEP (V son sus vértices): eje, sentido y largo salen de la malla."""
+    c = V.mean(0); ax = np.linalg.svd(V - c, full_matrices=False)[2][0]; h = (V - c) @ ax; r = np.linalg.norm(V - c - h[:, None] * ax, axis=1)
+    if r[h > h.max() - .3].max() < r[h < h.min() + .3].max(): ax, h = -ax, -h                   # la cabeza, hacia +eje
+    L = np.ptp(h); m3 = r.max() > 2.3; d, dk, k, s, t = (3, 5.5, 3, 2.5, 1.3) if m3 else (2, 3.8, 2, 1.5, 1.)
+    lado = np.cross(ax, [.3, .5, .8]); lado /= np.linalg.norm(lado); otro = np.cross(ax, lado)
+    cab = h > h.max() - k * .9; q = V[cab] - c; cu = [(np.max(q @ e) + np.min(q @ e)) / 2 for e in (lado, otro)]      # centro real de la cabeza
+    a = np.linspace(0, 2 * np.pi, n, endpoint=False); hexa = s / 2 / np.cos((a + np.pi / 6) % (np.pi / 3) - np.pi / 6)
+    u = np.ones(n); f, T = .12 * d, h.max()
+    anillos = [(u * .01, T - L), (u * (d / 2 - f), T - L), (u * d / 2, T - L + f), (u * d / 2, T - k), (u * dk / 2, T - k), (u * dk / 2, T - f), (u * (dk / 2 - f), T), (hexa, T), (hexa, T - t), (u * .01, T - t - s * .25)]
+    P = np.vstack([c + np.outer(R * np.cos(a) + cu[0], lado) + np.outer(R * np.sin(a) + cu[1], otro) + z * ax for R, z in anillos]); i = np.arange(n); j = (i + 1) % n; F = []
+    for g in range(len(anillos) - 1): F += [np.c_[g * n + i, g * n + j, (g + 1) * n + j], np.c_[g * n + i, (g + 1) * n + j, (g + 1) * n + i]]
+    F = np.vstack(F); return P, fuera(P - P.mean(0), F)
