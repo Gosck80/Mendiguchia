@@ -158,6 +158,7 @@ p,h1,h2,h3,figure{margin:0}
 .ph-hero .ficha{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 24px;margin:0;font-size:16px;justify-self:end;max-width:460px;width:100%;border-top:1px solid rgba(11,12,13,.18);padding-top:16px}
 .ph-hero .ficha dt{color:var(--ink-2)}
 .ph-hero .ficha dd{margin:0;font-weight:550}
+.ph-hero .ficha .grp{color:var(--ink-2);white-space:nowrap}
 .pvis{max-height:min(86svh,900px);position:relative;overflow:hidden;background:var(--paper-2)}
 .pcase{padding-top:120px}
 .pcase h2{font-size:clamp(40px,4.6vw,84px)}
@@ -332,7 +333,7 @@ const UI = {
     fdm: 'FDM y SLA', silicone: 'Moldeo en silicona', yt: 'Fuera del estudio, diagnostico y reparo coches en mi canal', li: 'Escribir por LinkedIn', made: 'Valladolid · Diseñado y construido por Mendi',
     enlarge: 'Ampliar', image: 'imagen', explore: 'Explóralo', exploreP: 'Arrastra para girar · pellizca o usa + y − para acercar',
     comps: 'Composiciones', zin: 'Acercar', zout: 'Alejar', center: 'Centrar', ctl: 'Controles del robot', modelOf: 'Modelo 3D de', interactive: 'interactivo', back: 'Todos los proyectos',
-    resp: 'Responsable', date: 'Fecha', tools: 'Herramientas', next: 'Siguiente proyecto', close: 'Cerrar', home: 'Inicio', header: 'Cabecera', main: 'Principal' },
+    resp: 'Responsable', group: n => `Grupo de ${n} personas`, date: 'Fecha', tools: 'Herramientas', next: 'Siguiente proyecto', close: 'Cerrar', home: 'Inicio', header: 'Cabecera', main: 'Principal' },
   en: { projects: 'Projects', about: 'About', contact: 'Contact', other: 'ES', otherLabel: 'Versión en español', hero1: 'Product', hero2: 'engineer', role: 'Product engineer',
     see: 'View project', workP: 'Seven projects. The first three are told as case studies: problem, constraints, decisions and what was validated.',
     lede: 'Fourth-year student of Industrial Design and Product Development Engineering (University of Valladolid). Parametric design, GD&T, DFM/DFA and in-house prototyping in FDM and SLA.',
@@ -346,7 +347,7 @@ const UI = {
     fdm: 'FDM & SLA', silicone: 'Silicone moulding', yt: 'Outside the studio, I diagnose and repair cars on my channel', li: 'Message me on LinkedIn', made: 'Valladolid · Designed and built by Mendi',
     enlarge: 'Enlarge', image: 'image', explore: 'Explore it', exploreP: 'Drag to rotate · pinch or use + and − to zoom',
     comps: 'Compositions', zin: 'Zoom in', zout: 'Zoom out', center: 'Reset', ctl: 'Robot controls', modelOf: '3D model of', interactive: 'interactive', back: 'All projects',
-    resp: 'Responsible for', date: 'Date', tools: 'Tools', next: 'Next project', close: 'Close', home: 'Home', header: 'Header', main: 'Main' },
+    resp: 'Responsible for', group: n => `Team of ${n} people`, date: 'Date', tools: 'Tools', next: 'Next project', close: 'Close', home: 'Home', header: 'Header', main: 'Main' },
 };
 const t = k => UI[LANG][k];
 const pname = slug => P.find(p => p.slug === slug).name.split(' · ')[0];
@@ -553,7 +554,7 @@ function project(p) {
 <section class="wrap ph-hero">
   <a class="back" href="${AH('proyectos')}"><span aria-hidden="true">←</span> ${t('back')}</a>
   <h1 class="wide" aria-label="${esc(nm)}">${masked(lines(nm, nm.split(' ').length > 1 ? 2 : 1), 'fit')}</h1>
-  <div class="sub"><p class="lead rv">${esc(p.tagline)}</p>${p.ficha ? `<dl class="ficha rv"><dt>${t('resp')}</dt><dd>${esc(p.ficha[0])}</dd><dt>${t('date')}</dt><dd>${esc(p.ficha[1])}</dd><dt>${t('tools')}</dt><dd>${esc(p.ficha[2])}</dd></dl>` : ''}</div>
+  <div class="sub"><p class="lead rv">${esc(p.tagline)}</p>${p.ficha ? `<dl class="ficha rv"><dt>${t('resp')}</dt><dd>${esc(p.ficha[0])}${p.grupo ? `<span class="grp">&nbsp;·</span> <span class="grp">${esc(t('group')(p.grupo))}</span>` : ''}</dd><dt>${t('date')}</dt><dd>${esc(p.ficha[1])}</dd><dt>${t('tools')}</dt><dd>${esc(p.ficha[2])}</dd></dl>` : ''}</div>
 </section>
 ${hero}
 ${figs}
@@ -721,9 +722,25 @@ function viewer(m) {
   }
   // animación del modelo (montaje, ciclo de dosificación, plegado...): se reproduce una vez
   const an = document.querySelector('.vanim button');
+  // encuadre propio de la animación: m.cam = [[segundo, órbita, centro], ...]; null = vista general.
+  // Si el usuario mueve la cámara, deja de guiarse.
+  let camRun = 0;
+  const camStop = () => { camRun++; };
+  const camPlay = () => {
+    const id = ++camRun, far = v.clientWidth < v.clientHeight ? 1.4 : 1; let k = 0;   // en vertical, más lejos para que quepa a lo ancho
+    const set = ([, o, c]) => { v.cameraOrbit = o ? o.replace(/([\d.]+)m$/, (_, r) => r * far + 'm') : m.orbit; v.cameraTarget = c || 'auto auto auto'; };
+    const tick = () => {
+      if (id !== camRun || !v.isConnected) return;
+      while (k < m.cam.length && v.currentTime >= m.cam[k][0]) set(m.cam[k++]);
+      if (k < m.cam.length) requestAnimationFrame(tick);
+    };
+    v.setAttribute('interaction-prompt', 'none');            // el aviso de arrastrar balancea la cámara
+    set(m.cam[k++]); v.updateComplete.then(() => { if (id === camRun) v.jumpCameraToGoal(); }); requestAnimationFrame(tick);
+  };
+  v.addEventListener('camera-change', e => { if (e.detail.source === 'user-interaction') camStop(); });
   if (an && m.cycle && m.anim) an.addEventListener('click', () => {
     const go = () => { if (!(v.availableAnimations || []).includes(m.anim)) return; v.animationName = m.anim; v.currentTime = 0; an.setAttribute('aria-pressed', 'true');
-      v.addEventListener('finished', () => an.setAttribute('aria-pressed', 'false'), { once: true }); v.play({ repetitions: 1 }); };
+      v.addEventListener('finished', () => an.setAttribute('aria-pressed', 'false'), { once: true }); v.play({ repetitions: 1 }); if (m.cam) camPlay(); };
     document.querySelectorAll('.vcomp:not(.vctl):not(.vanim) button').forEach(x => x.setAttribute('aria-pressed', 'false'));
     if (v.src.split('?')[0].endsWith(m.cycle.split('?')[0].replace(/^\//, ''))) go();
     else { v.addEventListener('load', go, { once: true }); v.src = m.cycle; }
@@ -747,7 +764,7 @@ function viewer(m) {
     v.src = b.dataset.src;
   }));
   v.closest('.vbox').querySelectorAll('.vbtn button').forEach(b => b.addEventListener('click', () => {
-    const z = +b.dataset.z;
+    const z = +b.dataset.z; camStop();
     if (!z) {
       if (cb.length && cb[0].getAttribute('aria-pressed') !== 'true') { v.cameraOrbit = compOrbit(); v.cameraTarget = '0m 1.05m 0m'; v.fieldOfView = '30deg'; }
       else { v.cameraOrbit = v.dataset.or || m.orbit; v.cameraTarget = v.dataset.tg || 'auto auto auto'; v.fieldOfView = v.dataset.or ? v.getFieldOfView() + 'deg' : 'auto'; }
