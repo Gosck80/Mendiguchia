@@ -18,9 +18,9 @@ for n, (f, w, h, enc) in L.items():
         ch = min(H, round(W * h / w)); cw = min(W, round(H * w / h)); im = im.crop(((W - cw) // 2, (H - ch) // 2, (W + cw) // 2, (H + ch) // 2))
     im.resize((w, h), Image.LANCZOS).save(IMG / f'belug-{n}.jpg', quality=88, optimize=True)
 
-# Capturas de proceso con el árbol: python3 imagenes.py <TIFF> <carpeta con las PNG 108 a 141>. Se quita el margen derecho vacío; el árbol queda a su tamaño.
+# Capturas de proceso con el árbol: python3 imagenes.py <TIFF> <carpeta con las PNG 108 a 151>. Se quita el margen derecho vacío; el árbol queda a su tamaño.
 if len(sys.argv) > 2:
-    for n in (108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 127, 128, 129, 130, 132, 133, 134, 135, 136, 137):
+    for n in (108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 127, 128, 129, 130, 132, 133, 134, 135, 136, *range(142, 152)):
         im = Image.open(next(pathlib.Path(sys.argv[2]).rglob(f'{n}_*.png'))).convert('RGB')
-        if n not in (123, 124): im = im.crop((0, 0, 1500, im.height))                  # la hélice ocupa todo el ancho
+        if n < 142 and n not in (123, 124): im = im.crop((0, 0, 1500, im.height))                  # la hélice y las del v7 ocupan todo el ancho
         im.save(IMG / f'belug-catia-{n}.jpg', quality=90, subsampling=0, optimize=True)
