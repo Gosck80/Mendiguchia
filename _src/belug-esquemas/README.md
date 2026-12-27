@@ -4,8 +4,10 @@
 e `img/belug-alturas.svg` (altura y huella de foto a 15 y 120 m, a la misma escala: 5 px = 1 m, campo de 66 x 52°; el dron no está a escala).
 Las etiquetas están en data.json, en los `points` de cada bloque.
 
-`img/belug-envergadura.svg`: planta simplificada y a escala con 300, 360 y 450 mm entre motores opuestos y hélices de 153 mm. La dirección de los brazos sale del STEP.
+`img/belug-envergadura.svg`: planta simplificada y a escala con 300, 360 y 450 mm entre motores opuestos y hélices de 178 mm (7″). La dirección de los brazos sale del STEP.
 
-`mallas.py` saca las mallas y normales del STEP (una por pieza, con los nombres que espera `modelo.py`). Los tornillos se sustituyen por ISO 4762 limpios en su sitio, con `tornillo()`.
+`mallas.py <conjunto v7.stp> v7.pkl` saca las mallas y normales del STEP, separadas por sólido y color.
 
-`modelo.py` monta `models/belug.glb` con la animación `despiece` a partir del STEP del proyecto BeluG, y después se comprime con `gltf-transform meshopt`. No lleva los componentes sin decidir. Las hélices y las cámaras no vienen en el STEP: las genera `helice_y_camaras.py` con la geometría de la escena de renders de BeluG.
+`modelo.py <carpeta con v7.pkl> belug.glb` monta `models/belug.glb` con la animación `despiece`, y después se comprime con `gltf-transform meshopt`. Las palas se rehacen por secciones y los tornillos ISO 4762 se regeneran, para que se vean limpios. `helice_y_camaras.py` queda solo por `tornillo()` y utilidades: hélices y cámaras ya vienen en el STEP v7. La cámara de mapeo del STEP es una Camera Module 3 que hace de sustituta de la AI Camera propuesta (mismos taladros).
+
+`imagenes.py <carpeta con los TIFF> ` recorta las capturas de CATIA y las guarda en `img/`.

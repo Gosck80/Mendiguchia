@@ -6,11 +6,11 @@ def save(name, body):
     (IMG / name).write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><rect width="{W}" height="{H}" fill="{NIGHT}"/>{body}</svg>\n')
 
 # Solape del anillo opal con la carcasa, a escala: 150 px = 1 mm.
-# Pared 1,2 = 0,55 (carcasa) + 0,15 (juego) + 0,5 (anillo); solape de 1,5 mm
+# Pared 1,2 = 0,55 (carcasa) + 0,15 (juego) + 0,5 (anillo); solape de 1 mm, medido en el STEP v7
 M = 150
 x0, y0 = 710, 300                      # cara exterior de la pared y arranque del solape
 x1, x2, x3 = x0 + .55 * M, x0 + .70 * M, x0 + 1.2 * M
-y1 = y0 + 1.5 * M
+y1 = y0 + 1.0 * M
 ju = .15 * M
 sol = f'''<path d="M{x0} 60 H{x3} V{y1} H{x2} V{y0} H{x0}Z" fill="#FFB27A"/>
 <path d="M{x0} {y0+3} H{x1} V{y1+ju} H{x3} V690 H{x0}Z" fill="{WHITE}"/>
@@ -33,7 +33,7 @@ def planta(d, col, w, dash='', fill='none'):
     for sx in (-1, 1):
         for sy in (-1, 1):
             x, y = CX + sx * rx, CY + sy * ry
-            o += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{153 / 2 * K:.1f}" fill="{fill}" fill-opacity=".07" stroke="{col}" stroke-width="{w}"{dash}/><circle cx="{x:.1f}" cy="{y:.1f}" r="7" fill="{col}"/>'
+            o += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{178 / 2 * K:.1f}" fill="{fill}" fill-opacity=".07" stroke="{col}" stroke-width="{w}"{dash}/><circle cx="{x:.1f}" cy="{y:.1f}" r="7" fill="{col}"/>'
     return o
 def brazos(d):
     rx, ry = d / 2 * .775 * K, d / 2 * .632 * K
