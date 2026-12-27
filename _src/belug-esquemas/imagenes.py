@@ -6,7 +6,7 @@ D = pathlib.Path(sys.argv[1]); IMG = pathlib.Path(__file__).resolve().parents[2]
 L = {'cebra-morro': ('01_cebra_morro_tres_cuartos_H', 1600, 1000, 1), 'cebra-cola': ('04_cebra_cola_tres_cuartos_V', 1600, 1000, 1),
      'carcasa': ('12_carcasa_dos_mitades', 1600, 1000, 1), 'abajo': ('14_conjunto_vista_inferior', 1600, 1000, 1), 'opticas': ('15_opticas_y_tornillos_base', 2100, 1181, 0), 'puertos': ('17_trasera_usb_boton_carga', 1600, 900, 0),
      'puertos-tapa': ('16_trasera_puertos_con_tapa', 1600, 900, 0), 'abierta': ('18_carcasa_abierta_68', 1600, 1000, 1), 'bateria': ('19_carcasa_abierta_bateria_fuera', 1600, 1000, 0), 'bisagra': ('20_detalle_bisagra', 1600, 900, 0), 'interior-izq': ('21_interior_izquierda', 1600, 900, 0), 'interior-der': ('22_interior_derecha', 1600, 900, 0),
-     'brazos': ('23_brazos_separados', 1600, 1000, 1), 'conector': ('25_brazo_conector_y_espiga', 1600, 900, 0), 'tornilleria': ('32_brazo_tornilleria', 1600, 1000, 1), 'union': ('33_corte_union_longitudinal', 2100, 1181, 0),
+     'brazos': ('23_brazos_separados', 1600, 1000, 1), 'conector': ('25_brazo_conector_y_espiga', 1600, 900, 0), 'union-transversal': ('34_corte_union_transversal', 1600, 1000, 0), 'union': ('33_corte_union_longitudinal', 2100, 1181, 0),
      'soporte': ('35_corte_soporte_motor', 1600, 1000, 1), 'corte-anillo': ('36_corte_anillo_costado', 1600, 1000, 0)}
 for n, (f, w, h, enc) in L.items():
     im = Image.open(next(D.rglob(f + '.tif'))).convert('RGB'); W, H = im.size
@@ -20,7 +20,7 @@ for n, (f, w, h, enc) in L.items():
 
 # Capturas de proceso con el árbol: python3 imagenes.py <TIFF> <carpeta con las PNG 108 a 151>. Se quita el margen derecho vacío; el árbol queda a su tamaño.
 if len(sys.argv) > 2:
-    for n in (108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 127, 128, 129, 130, 132, 133, 134, 135, 136, *range(142, 152)):
+    for n in (*range(108, 118), 127, 142, 147, 149):
         im = Image.open(next(pathlib.Path(sys.argv[2]).rglob(f'{n}_*.png'))).convert('RGB')
-        if n < 142 and n not in (123, 124): im = im.crop((0, 0, 1500, im.height))                  # la hélice y las del v7 ocupan todo el ancho
+        if n < 142: im = im.crop((0, 0, 1500, im.height))
         im.save(IMG / f'belug-catia-{n}.jpg', quality=90, subsampling=0, optimize=True)
