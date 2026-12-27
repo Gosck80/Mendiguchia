@@ -155,7 +155,7 @@ mats = list(MAT); G = {'asset': {'version': '2.0'}, 'scene': 0, 'nodes': [], 'me
 # Una sola animación con tres tramos que empiezan montados: despiece 0,3-2 (y cierre 3,4-5), carcasa 6-7,4 y electrónica 8-10
 K = np.array([0, .3, .8, 1.3, 2, 3.4, 3.9, 4.4, 5, *np.linspace(6, 7.4, 15), 8, 8.3, 8.6, 9.1, 9.6, 10, 10.2], '<f4'); suave = lambda u: u * u * (3 - 2 * u)
 E_ = np.r_[[0, 0, .2, .75, 1, 1, .75, .2, 0], np.zeros(22)]; EL = np.r_[np.zeros(24), [0, 0, 0, .35, .85, 1, 1]]; AB = np.r_[np.zeros(9), suave(np.linspace(0, 1, 15)), np.zeros(7)]; VE = np.r_[np.ones(24), [1, .5, .001, .001, .001, .001, .001]]
-EJE, OREJA = np.array([-62.4, 0, 28.]), np.array([-60.6, 0, 20.])        # ejes de la biela: en el bastidor y en la carcasa
+EJE, CAR = np.array([-62.4, 0, 28.]), np.array([-69., 0, 16.])           # eje de la biela en el bastidor y eje equivalente de la carcasa (datos del proyecto BeluG)
 def giro(V, c, a): co, se = np.cos(a), np.sin(a); d = V - c; return c + np.stack([d[..., 0] * co - d[..., 2] * se, d[..., 1], d[..., 0] * se + d[..., 2] * co], -1)
 tk = put(K, 'SCALAR', 5126, mm=True); sam, ch = [], []
 def canal(i, path, a): sam.append({'input': tk, 'output': put(a.astype('<f4'), 'VEC4' if path == 'rotation' else 'VEC3', 5126), 'interpolation': 'LINEAR'}); ch.append({'sampler': len(sam) - 1, 'target': {'node': i, 'path': path}})
@@ -163,9 +163,9 @@ for i, (n, m, V, F, N, o, e, mv) in enumerate(parts):
     p = put(conv(V * .001).astype('<f4'), 'VEC3', 5126, 34962, True); q = put(conv(N).astype('<f4'), 'VEC3', 5126, 34962); f = put(F.astype('<u4').ravel(), 'SCALAR', 5125, 34963)
     G['meshes'].append({'name': n, 'primitives': [{'attributes': {'POSITION': p, 'NORMAL': q}, 'indices': f, 'material': mats.index(m)}]}); G['nodes'].append({'name': n, 'mesh': i})
     T = np.outer(E_, o) + (np.outer(EL, e) if e is not None else 0)
-    if mv:                                                  # la biela gira 85° sobre el bastidor y la carcasa 68° sobre la biela
-        ang, bi = (np.radians(68) * AB if mv == 'tapa' else np.radians(-85) * AB), np.radians(-85) * AB
-        T = T + np.array([giro(OREJA, EJE, w) - giro(np.zeros(3), np.zeros(3), 0) - giro(OREJA, np.zeros(3), a) if mv == 'tapa' else EJE - giro(EJE, np.zeros(3), a) for w, a in zip(bi, ang)])
+    if mv:                                                  # la biela gira 85,3°; la carcasa, 68° y un desplazamiento de -1 y 0,15 mm, porque su eje va en una ranura
+        ang, c = (np.radians(68) * AB, CAR) if mv == 'tapa' else (np.radians(-85.3) * AB, EJE)
+        T = T + np.array([c - giro(c, np.zeros(3), a) for a in ang]) + (np.outer(AB, [-1, 0, .15]) if mv == 'tapa' else 0)
         canal(i, 'rotation', np.stack([0 * ang, 0 * ang, np.sin(ang / 2), np.cos(ang / 2)], 1))
     if np.any(T): canal(i, 'translation', conv(T * .001))
     if e is None: canal(i, 'scale', np.repeat(VE[:, None], 3, 1))

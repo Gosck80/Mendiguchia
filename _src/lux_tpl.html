@@ -224,6 +224,7 @@ p,h1,h2,h3,figure{margin:0}
 .fig figcaption{font-size:15px;color:var(--ink-2)}
 /* imagen a todo el ancho: nunca se recorta; si es muy alta se encaja dentro del alto de pantalla */
 .full .bx img{display:block;width:100%;height:auto;max-height:78svh;object-fit:contain}
+.full .bx.fill img{object-fit:cover}.full .bx.fill.top img{object-position:50% 0}
 .fig .bx.cut{background:transparent}
 .grid{display:grid;gap:24px;align-items:start}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -528,7 +529,7 @@ function endBlock() {
 const prov = x => x ? `<span class="prov">${esc(x)}</span>` : '';
 function fig(it, cls = '') {
   if (it.kind === 'pending') return `<figure class="fig ${cls}"><div class="pend"><b>${t('pending')}</b><span>${esc(it.cap)}</span></div></figure>`;
-  return `<figure class="fig ${cls}"><div class="bx ${it.kind === 'cutout' ? 'cut' : it.kind && it.kind !== 'photo' ? 'wh' : ''}" data-zoom="${esc(it.src)}" data-cap="${esc(it.cap || '')}" role="button" tabindex="0" aria-label="${t('enlarge')}: ${esc(it.cap || t('image'))}"><img class="par" src="${esc(it.src)}" alt="${esc(it.cap || '')}" width="${it.w}" height="${it.h}" loading="lazy" decoding="async">${prov(it.prov)}</div>${it.cap ? `<figcaption>${esc(it.cap)}</figcaption>` : ''}</figure>`;
+  return `<figure class="fig ${cls}"><div class="bx ${it.fill ? `fill ${it.fill === 'top' ? 'top ' : ''}` : ''}${it.kind === 'cutout' ? 'cut' : it.kind && it.kind !== 'photo' ? 'wh' : ''}" data-zoom="${esc(it.src)}" data-cap="${esc(it.cap || '')}" role="button" tabindex="0" aria-label="${t('enlarge')}: ${esc(it.cap || t('image'))}"><img class="par" src="${esc(it.src)}" alt="${esc(it.cap || '')}" width="${it.w}" height="${it.h}" loading="lazy" decoding="async">${prov(it.prov)}</div>${it.cap ? `<figcaption>${esc(it.cap)}</figcaption>` : ''}</figure>`;
 }
 /* Despiece señalado: líneas desde cada componente hasta su nombre; en móvil, números y leyenda */
 function callouts(b) {
