@@ -735,6 +735,7 @@ function viewer(m) {
       if (k < m.cam.length) requestAnimationFrame(tick);
     };
     v.setAttribute('interaction-prompt', 'none');            // el aviso de arrastrar balancea la cámara
+    v.setAttribute('shadow-intensity', '0');                 // el plano de sombra taparía lo transparente que baja de él
     set(m.cam[k++]); v.updateComplete.then(() => { if (id === camRun) v.jumpCameraToGoal(); }); requestAnimationFrame(tick);
   };
   v.addEventListener('camera-change', e => { if (e.detail.source === 'user-interaction') camStop(); });
