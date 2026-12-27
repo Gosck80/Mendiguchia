@@ -107,6 +107,7 @@ p,h1,h2,h3,figure{margin:0}
 .ix .n{font-stretch:118%;font-weight:750;letter-spacing:-.03em;text-transform:uppercase;font-size:clamp(24px,2.4vw,40px);line-height:1;transition:color .3s ease}
 .ix .r{font-size:15px;font-weight:650;color:var(--signal)}
 .ix .d{font-size:16px;color:var(--ink-2)}
+.ix .im{display:none}   /* con ratón, la imagen es la que sigue al cursor (.float) */
 
 /* Casos: el caso de ingeniería es el argumento; el modelo 3D, una prueba que se carga al pedirla */
 .cases{padding-block:40px 0}
@@ -318,6 +319,18 @@ td:not(:first-child),th:not(:first-child){text-align:right}
   .end{padding-block:110px 32px}.end .big{margin-top:96px}
   .nextp{margin-top:120px;padding-block:88px}
 }
+/* sin ratón, cada proyecto lleva su imagen en la lista */
+@media(hover:none),(max-width:899px){
+  .ix a{grid-template-columns:36px minmax(0,1fr) minmax(0,38%);grid-template-rows:auto auto auto 1fr;padding:24px 0}
+  .ix .n,.ix .r,.ix .d{grid-column:2}
+  .ix .im{display:block;grid-column:3;grid-row:1/span 4;align-self:start;aspect-ratio:4/3;overflow:hidden;background:var(--paper-2)}
+  .ix .im img{display:block;width:100%;height:100%;object-fit:cover}
+  .ix .im.wh{background:#fff}.ix .im.wh img{object-fit:contain;padding:6%}
+}
+@media(max-width:520px){
+  .ix a{grid-template-columns:36px minmax(0,1fr);grid-template-rows:none;padding:20px 0 28px}
+  .ix .im{grid-column:1/-1;grid-row:auto;aspect-ratio:3/2;margin-bottom:10px}
+}
 @media(max-width:520px){.g2,.g3,.cards{grid-template-columns:minmax(0,1fr)}.cf{grid-template-columns:minmax(0,1fr);gap:4px}.cf dd{margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){
   .about .say .w{opacity:1}
@@ -341,14 +354,14 @@ td:not(:first-child),th:not(:first-child){text-align:right}
 <section class="wrap work" id="proyectos" aria-labelledby="work-h">
   <div class="top"><h2 id="work-h" class="wide rvh">Proyectos</h2></div>
   <ol class="ix" id="plist">
-    <li><a href="/proyectos/dron-generativo" data-i="0"><span class="no">01</span><span class="n">Mako G28</span><span class="r">Estructura · rigidez con diseño generativo</span><span class="d">Chasis de dron FPV de 3″ sub-250 g: diseño generativo en Fusion 360, simulación por elementos finitos e impreso en ASA.</span></a></li>
-    <li><a href="/proyectos/zaiclop" data-i="1"><span class="no">02</span><span class="n">Zaiclop</span><span class="r">Robótica · reutilizar electrónica</span><span class="d">Robot cuadrúpedo didáctico, impreso entero en 3D y construido con la placa, la batería y los sensores de un BQ Zowi.</span></a></li>
-    <li><a href="/proyectos/mecanismo-dosificador" data-i="2"><span class="no">03</span><span class="n">Mecanismo dosificador</span><span class="r">Mecanismo · tolerancias y FDM</span><span class="d">Un tapón que dosifica especias por giros de 120°, sin agitar el bote.</span></a></li>
-    <li><a href="/proyectos/ovum-g1" data-i="3"><span class="no">04</span><span class="n">OVUM G-1</span><span class="r">Material · optimización topológica</span><span class="d">Monturas ultraligeras de biomaterial basado en la cáscara de huevo.</span></a></li>
-    <li><a href="/proyectos/belug-04" data-i="4"><span class="no">05</span><span class="n">BeluG-04</span><span class="r">Concepto · forma y propulsión</span><span class="d">Dron conceptual con hélices toroidales y carcasa de cuerpo continuo.</span></a></li>
-    <li><a href="/proyectos/bmw-m6-concept" data-i="5"><span class="no">06</span><span class="n">BMW M6 concept</span><span class="r">Superficies · CATIA V5</span><span class="d">Investigación de marca y modelo 3D de un nuevo M6 en CATIA V5, superficie a superficie.</span></a></li>
-    <li><a href="/proyectos/mies" data-i="6"><span class="no">07</span><span class="n">MIES</span><span class="r">Mobiliario modular · ensamblaje</span><span class="d">Mobiliario modular: la espiga de cereal convertida en pilar de aluminio.</span></a></li>
-    <li><a href="/proyectos/ingenieria-inversa" data-i="7"><span class="no">08</span><span class="n">Ingeniería inversa</span><span class="r">Ingeniería inversa · recambio</span><span class="d">Una pieza descatalogada del calefactor de un Peugeot 205, medida, modelada e instalada en horas.</span></a></li></ol>
+    <li><a href="/proyectos/dron-generativo" data-i="0"><span class="im"><img src="/img/dron-01.webp?v=cb72949d" alt="" loading="lazy" decoding="async"></span><span class="no">01</span><span class="n">Mako G28</span><span class="r">Estructura · rigidez con diseño generativo</span><span class="d">Chasis de dron FPV de 3″ sub-250 g: diseño generativo en Fusion 360, simulación por elementos finitos e impreso en ASA.</span></a></li>
+    <li><a href="/proyectos/zaiclop" data-i="1"><span class="im"><img src="/img/zaiclop-01.webp?v=d2e45ec5" alt="" loading="lazy" decoding="async"></span><span class="no">02</span><span class="n">Zaiclop</span><span class="r">Robótica · reutilizar electrónica</span><span class="d">Robot cuadrúpedo didáctico, impreso entero en 3D y construido con la placa, la batería y los sensores de un BQ Zowi.</span></a></li>
+    <li><a href="/proyectos/mecanismo-dosificador" data-i="2"><span class="im"><img src="/img/qiub-01.webp?v=0a2e8518" alt="" loading="lazy" decoding="async"></span><span class="no">03</span><span class="n">Mecanismo dosificador</span><span class="r">Mecanismo · tolerancias y FDM</span><span class="d">Un tapón que dosifica especias por giros de 120°, sin agitar el bote.</span></a></li>
+    <li><a href="/proyectos/ovum-g1" data-i="3"><span class="im"><img src="/img/ovum-g1-02.webp?v=03dfed15" alt="" loading="lazy" decoding="async"></span><span class="no">04</span><span class="n">OVUM G-1</span><span class="r">Material · optimización topológica</span><span class="d">Monturas ultraligeras de biomaterial basado en la cáscara de huevo.</span></a></li>
+    <li><a href="/proyectos/belug-04" data-i="4"><span class="im"><img src="/img/belug-04-02.webp?v=3b2305e3" alt="" loading="lazy" decoding="async"></span><span class="no">05</span><span class="n">BeluG-04</span><span class="r">Concepto · forma y propulsión</span><span class="d">Dron conceptual con hélices toroidales y carcasa de cuerpo continuo.</span></a></li>
+    <li><a href="/proyectos/bmw-m6-concept" data-i="5"><span class="im"><img src="/img/bmw-m6-concept-02.webp?v=da80ae3f" alt="" loading="lazy" decoding="async"></span><span class="no">06</span><span class="n">BMW M6 concept</span><span class="r">Superficies · CATIA V5</span><span class="d">Investigación de marca y modelo 3D de un nuevo M6 en CATIA V5, superficie a superficie.</span></a></li>
+    <li><a href="/proyectos/mies" data-i="6"><span class="im wh"><img src="/img/mies-02.webp?v=49a76eb4" alt="" loading="lazy" decoding="async"></span><span class="no">07</span><span class="n">MIES</span><span class="r">Mobiliario modular · ensamblaje</span><span class="d">Mobiliario modular: la espiga de cereal convertida en pilar de aluminio.</span></a></li>
+    <li><a href="/proyectos/ingenieria-inversa" data-i="7"><span class="im"><img src="/img/ingenieria-inversa-01.webp?v=15115191" alt="" loading="lazy" decoding="async"></span><span class="no">08</span><span class="n">Ingeniería inversa</span><span class="r">Ingeniería inversa · recambio</span><span class="d">Una pieza descatalogada del calefactor de un Peugeot 205, medida, modelada e instalada en horas.</span></a></li></ol>
 </section>
 
 <section class="wrap cases" id="casos" aria-labelledby="cases-h">
@@ -559,7 +572,7 @@ const FLAG = () => P.filter(p => p.caso), REST = () => P.filter(p => !p.caso);
 function home() {
   const ord = [...FLAG(), ...REST()];
   const ix = ord.map((p, i) => `
-    <li><a href="${PH(p.slug)}" data-i="${P.indexOf(p)}"><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="n">${esc(short(p.name))}</span><span class="r">${esc(p.reto || '')}</span><span class="d">${esc(p.tagline)}</span></a></li>`).join('');
+    <li><a href="${PH(p.slug)}" data-i="${P.indexOf(p)}"><span class="im${p.coverKind !== 'photo' ? ' wh' : ''}"><img src="${esc(p.cover.src)}" alt="" loading="lazy" decoding="async"></span><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="n">${esc(short(p.name))}</span><span class="r">${esc(p.reto || '')}</span><span class="d">${esc(p.tagline)}</span></a></li>`).join('');
   const cases = FLAG().map((p, i) => `
     <article class="case" id="caso-${esc(p.slug)}" aria-labelledby="ch-${esc(p.slug)}">
       <div>

@@ -110,6 +110,7 @@ p,h1,h2,h3,figure{margin:0}
 .ix .n{font-stretch:118%;font-weight:750;letter-spacing:-.03em;text-transform:uppercase;font-size:clamp(24px,2.4vw,40px);line-height:1;transition:color .3s ease}
 .ix .r{font-size:15px;font-weight:650;color:var(--signal)}
 .ix .d{font-size:16px;color:var(--ink-2)}
+.ix .im{display:none}   /* con ratón, la imagen es la que sigue al cursor (.float) */
 
 /* Casos: el caso de ingeniería es el argumento; el modelo 3D, una prueba que se carga al pedirla */
 .cases{padding-block:40px 0}
@@ -321,6 +322,18 @@ td:not(:first-child),th:not(:first-child){text-align:right}
   .end{padding-block:110px 32px}.end .big{margin-top:96px}
   .nextp{margin-top:120px;padding-block:88px}
 }
+/* sin ratón, cada proyecto lleva su imagen en la lista */
+@media(hover:none),(max-width:899px){
+  .ix a{grid-template-columns:36px minmax(0,1fr) minmax(0,38%);grid-template-rows:auto auto auto 1fr;padding:24px 0}
+  .ix .n,.ix .r,.ix .d{grid-column:2}
+  .ix .im{display:block;grid-column:3;grid-row:1/span 4;align-self:start;aspect-ratio:4/3;overflow:hidden;background:var(--paper-2)}
+  .ix .im img{display:block;width:100%;height:100%;object-fit:cover}
+  .ix .im.wh{background:#fff}.ix .im.wh img{object-fit:contain;padding:6%}
+}
+@media(max-width:520px){
+  .ix a{grid-template-columns:36px minmax(0,1fr);grid-template-rows:none;padding:20px 0 28px}
+  .ix .im{grid-column:1/-1;grid-row:auto;aspect-ratio:3/2;margin-bottom:10px}
+}
 @media(max-width:520px){.g2,.g3,.cards{grid-template-columns:minmax(0,1fr)}.cf{grid-template-columns:minmax(0,1fr);gap:4px}.cf dd{margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){
   .about .say .w{opacity:1}
@@ -496,7 +509,7 @@ const FLAG = () => P.filter(p => p.caso), REST = () => P.filter(p => !p.caso);
 function home() {
   const ord = [...FLAG(), ...REST()];
   const ix = ord.map((p, i) => `
-    <li><a href="${PH(p.slug)}" data-i="${P.indexOf(p)}"><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="n">${esc(short(p.name))}</span><span class="r">${esc(p.reto || '')}</span><span class="d">${esc(p.tagline)}</span></a></li>`).join('');
+    <li><a href="${PH(p.slug)}" data-i="${P.indexOf(p)}"><span class="im${p.coverKind !== 'photo' ? ' wh' : ''}"><img src="${esc(p.cover.src)}" alt="" loading="lazy" decoding="async"></span><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="n">${esc(short(p.name))}</span><span class="r">${esc(p.reto || '')}</span><span class="d">${esc(p.tagline)}</span></a></li>`).join('');
   const cases = FLAG().map((p, i) => `
     <article class="case" id="caso-${esc(p.slug)}" aria-labelledby="ch-${esc(p.slug)}">
       <div>
