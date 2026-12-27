@@ -282,9 +282,15 @@ td:not(:first-child),th:not(:first-child){text-align:right}
 
 /* Visor */
 .lb{position:fixed;inset:0;z-index:70;background:rgba(11,12,13,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));cursor:zoom-out}
-.lb img{max-height:84vh;width:auto;max-width:100%;object-fit:contain}
+.lb img{max-height:84vh;width:auto;max-width:100%;object-fit:contain;display:block}
+.lbv{max-width:100%;min-height:0;display:flex;justify-content:center}
+.lb.can img{cursor:zoom-in}
+.lb.real .lbv{display:block;overflow:auto;width:100%;flex:1 1 auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.lb.real{padding-top:max(76px,calc(env(safe-area-inset-top,0px) + 76px))}
+.lb.real img{max-width:none;max-height:none;margin:auto;cursor:zoom-out}
 .lb p{color:var(--on-night-2);font-size:15px;text-align:center}
-.lb button{position:absolute;top:max(18px,env(safe-area-inset-top,0px));right:max(18px,env(safe-area-inset-right,0px))}
+.lbt [hidden]{display:none}
+.lbt{position:absolute;z-index:1;top:max(18px,env(safe-area-inset-top,0px));right:max(18px,env(safe-area-inset-right,0px));display:flex;gap:10px}
 
 @media(max-width:899px){
   .about .abc{grid-template-columns:minmax(0,1fr)}
@@ -346,7 +352,7 @@ const UI = {
     fdm: 'FDM y SLA', silicone: 'Moldeo en silicona', yt: 'Fuera del estudio, diagnostico y reparo coches en mi canal', li: 'Escribir por LinkedIn', made: 'Valladolid · Diseñado y construido por Mendi',
     enlarge: 'Ampliar', image: 'imagen', explore: 'Explóralo', exploreP: 'Arrastra para girar · pellizca o usa + y − para acercar',
     comps: 'Composiciones', zin: 'Acercar', zout: 'Alejar', center: 'Centrar', ctl: 'Controles del robot', modelOf: 'Modelo 3D de', interactive: 'interactivo', back: 'Todos los proyectos',
-    resp: 'Responsable', date: 'Fecha', tools: 'Herramientas', next: 'Siguiente proyecto', close: 'Cerrar', home: 'Inicio', header: 'Cabecera', main: 'Principal' },
+    resp: 'Responsable', date: 'Fecha', tools: 'Herramientas', next: 'Siguiente proyecto', close: 'Cerrar', real: 'Tamaño real', fit: 'Ajustar', home: 'Inicio', header: 'Cabecera', main: 'Principal' },
   en: { projects: 'Projects', about: 'About', contact: 'Contact', other: 'ES', otherLabel: 'Versión en español', hero1: 'Product', hero2: 'engineer', role: 'Product engineer',
     see: 'View project', workP: 'Seven projects. The first three are told as case studies: problem, constraints, decisions and what was validated.',
     lede: 'Fourth-year student of Industrial Design and Product Development Engineering (University of Valladolid). Parametric design, GD&T, DFM/DFA and in-house prototyping in FDM and SLA.',
@@ -360,7 +366,7 @@ const UI = {
     fdm: 'FDM & SLA', silicone: 'Silicone moulding', yt: 'Outside the studio, I diagnose and repair cars on my channel', li: 'Message me on LinkedIn', made: 'Valladolid · Designed and built by Mendi',
     enlarge: 'Enlarge', image: 'image', explore: 'Explore it', exploreP: 'Drag to rotate · pinch or use + and − to zoom',
     comps: 'Compositions', zin: 'Zoom in', zout: 'Zoom out', center: 'Reset', ctl: 'Robot controls', modelOf: '3D model of', interactive: 'interactive', back: 'All projects',
-    resp: 'Responsible for', date: 'Date', tools: 'Tools', next: 'Next project', close: 'Close', home: 'Home', header: 'Header', main: 'Main' },
+    resp: 'Responsible for', date: 'Date', tools: 'Tools', next: 'Next project', close: 'Close', real: 'Full size', fit: 'Fit', home: 'Home', header: 'Header', main: 'Main' },
 };
 const t = k => UI[LANG][k];
 const pname = slug => P.find(p => p.slug === slug).name.split(' · ')[0];
@@ -803,10 +809,26 @@ function viewer(m) {
 /* ---------- Visor ---------- */
 function lb(src, cap) {
   const d = document.createElement('div'); d.className = 'lb'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', cap || t('image'));
-  d.innerHTML = `<button class="btn inv" type="button">${t('close')}</button><img src="${esc(src)}" alt="${esc(cap)}">${cap ? `<p>${esc(cap)}</p>` : ''}`;
-  const close = () => { d.remove(); removeEventListener('keydown', key); if (lenis) lenis.start(); };
-  const key = e => { if (e.key === 'Escape') close(); };
-  d.addEventListener('click', close); addEventListener('keydown', key); document.body.appendChild(d); d.querySelector('button').focus(); if (lenis) lenis.stop();
+  d.innerHTML = `<div class="lbt"><button class="btn inv" type="button" data-real aria-pressed="false" hidden>${t('real')}</button><button class="btn inv" type="button" data-close>${t('close')}</button></div><div class="lbv" data-lenis-prevent tabindex="-1"><img src="${esc(src)}" alt="${esc(cap)}"></div>${cap ? `<p>${esc(cap)}</p>` : ''}`;
+  const im = d.querySelector('img'), vw = d.querySelector('.lbv'), rb = d.querySelector('[data-real]');
+  const close = () => { d.remove(); removeEventListener('keydown', key); removeEventListener('resize', chk); if (lenis) lenis.start(); };
+  const key = e => {
+    if (e.key === 'Escape') close();
+    if (e.key === 'Tab') { const f = [...d.querySelectorAll('button:not([hidden])')], i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus(); }
+  };
+  /* A tamaño real la imagen se desplaza dentro del visor: así se lee el árbol de CATIA también en móvil */
+  const real = (on, x = 0, y = .5) => {
+    d.classList.toggle('real', on); rb.setAttribute('aria-pressed', on); rb.textContent = t(on ? 'fit' : 'real');
+    if (on) { im.style.width = im.naturalWidth + 'px'; vw.scrollLeft = x * im.offsetWidth - vw.clientWidth / 2; vw.scrollTop = y * im.offsetHeight - vw.clientHeight / 2; } else im.style.width = '';
+  };
+  const chk = () => { rb.hidden = !d.classList.contains('real') && im.naturalWidth < im.offsetWidth * 1.05; d.classList.toggle('can', !rb.hidden); };
+  im.addEventListener('load', chk); addEventListener('resize', chk);
+  d.addEventListener('click', e => {
+    if (e.target === rb) return real(!d.classList.contains('real'));
+    if (e.target === im && !rb.hidden) { const r = im.getBoundingClientRect(); return real(!d.classList.contains('real'), (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); }
+    close();
+  });
+  addEventListener('keydown', key); document.body.appendChild(d); if (im.complete && im.naturalWidth) chk(); d.querySelector('[data-close]').focus(); if (lenis) lenis.stop();
 }
 app.addEventListener('click', e => { const z = e.target.closest('[data-zoom]'); if (z) lb(z.dataset.zoom, z.dataset.cap || z.getAttribute('alt') || ''); });
 app.addEventListener('keydown', e => { const z = e.target.closest('[data-zoom]'); if (z && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); lb(z.dataset.zoom, z.dataset.cap || ''); } });
