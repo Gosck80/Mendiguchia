@@ -183,6 +183,16 @@ p,h1,h2,h3,figure{margin:0}
 .vbox .vbtn{display:none}.vbox.on .vbtn{display:flex}
 .vcomp,.vctl,.vanim{display:none}.viewer.on .vcomp,.viewer.on .vanim{display:flex}
 .vbox model-viewer:active{cursor:grabbing}
+.hs{pointer-events:none;display:none;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--signal);color:var(--ink);font:600 11px/1 var(--f)}
+.el .hs{display:grid}.hs.act{background:var(--ink);color:var(--paper);transform:scale(1.5)}
+.vnum{list-style:none;margin:0;padding:0;counter-reset:n}.vnum li{counter-increment:n;display:flex;gap:10px}.vnum li::before{content:counter(n);font-weight:700;min-width:20px}
+.vleg{padding-top:24px}.vleg .vnum{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px 24px;font-size:16px}
+@media(max-width:899px){.hs{width:16px;height:16px;font-size:9px}}
+.vside{position:absolute;left:max(20px,env(safe-area-inset-left,0px));top:78px;z-index:3;font-size:14px;line-height:22px;display:none}
+.vside li:hover{text-decoration:underline;text-underline-offset:3px}
+@media(min-width:1100px) and (min-height:700px){.vleg .vnum{display:none}.vside:not([hidden]){display:block}}
+@media(min-width:1100px) and (min-height:700px){.vleg:not(:has(p)){display:none}}   /* sin nota, la lista ya está junto al modelo */
+.vleg p{margin-top:16px;font-size:15px;color:var(--ink-2);max-width:760px}
 .vbtn{position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:20px;display:flex;gap:8px}
 .vbtn button{min-width:48px;height:48px;padding:0 14px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);font:600 20px/1 var(--f);cursor:pointer;transition:background-color .3s ease,color .3s ease}
 .vbtn button.txt{font-size:15px;padding:0 20px}
@@ -337,7 +347,7 @@ const UI = {
     see: 'Ver proyecto', workP: 'Siete proyectos. Los tres primeros, contados como casos: problema, restricciones, decisiones y lo que se validó.',
     lede: 'Estudiante de 4.º de Ingeniería en Diseño Industrial y Desarrollo de Producto (UVa). Diseño paramétrico, GD&T, DFM/DFA y prototipado propio en FDM y SLA.',
     seeWork: 'Ver proyectos', colP: 'Proyecto', colR: 'Reto', colD: 'Resultado', caseTag: 'Caso', cases: 'Casos', more: 'Más proyectos', readCase: 'Leer el caso completo',
-    load3d: 'Ver en 3D', bandL: 'Flujo alrededor del perfil de BeluG-04', bandP: 'Esquema del flujo alrededor del perfil lateral. Ilustrativo: no es una simulación.', anim: 'Ver animación', caseH: 'El caso',
+    exOpen: 'Ver explosionado', exClose: 'Ensamblar', load3d: 'Ver en 3D', bandL: 'Flujo alrededor del perfil de BeluG-04', bandP: 'Esquema del flujo alrededor del perfil lateral. Ilustrativo: no es una simulación.', anim: 'Ver animación', caseH: 'El caso',
     f_problema: 'Problema', f_restriccion: 'Restricciones', f_decision: 'Decisión clave', f_descartado: 'Alternativa descartada', f_iteracion: 'Iteración', f_validacion: 'Validación', f_aprendizaje: 'Aprendizaje',
     say: 'Diseño cruzando disciplinas: mecánica, fabricación, materiales, electrónica y uso. Mi trabajo es que encajen entre sí para llegar al mejor resultado: tolerancias, montaje, material y coste se deciden junto con la forma, y cada proyecto termina en una pieza que se puede montar, probar y medir.',
     ab1h: 'Proyectos con proyección física', ab1: 'Pensados para usarse, no solo para enseñarse:', ab1l: [['zaiclop', 'un cuadrúpedo que reutiliza la electrónica de un robot educativo'], ['dron-generativo', 'un chasis de dron de 28,2 g impreso en ASA'], ['ingenieria-inversa', 'una pieza descatalogada rehecha desde el calibre']],
@@ -351,7 +361,7 @@ const UI = {
     see: 'View project', workP: 'Seven projects. The first three are told as case studies: problem, constraints, decisions and what was validated.',
     lede: 'Fourth-year student of Industrial Design and Product Development Engineering (University of Valladolid). Parametric design, GD&T, DFM/DFA and in-house prototyping in FDM and SLA.',
     seeWork: 'See projects', colP: 'Project', colR: 'Challenge', colD: 'Outcome', caseTag: 'Case', cases: 'Case studies', more: 'More projects', readCase: 'Read the full case',
-    load3d: 'View in 3D', bandL: 'Flow around the BeluG-04 profile', bandP: 'Sketch of the flow around the side profile. Illustrative, not a simulation.', anim: 'Play animation', caseH: 'The case',
+    exOpen: 'Exploded view', exClose: 'Assemble', load3d: 'View in 3D', bandL: 'Flow around the BeluG-04 profile', bandP: 'Sketch of the flow around the side profile. Illustrative, not a simulation.', anim: 'Play animation', caseH: 'The case',
     f_problema: 'Problem', f_restriccion: 'Constraints', f_decision: 'Key decision', f_descartado: 'Rejected alternative', f_iteracion: 'Iteration', f_validacion: 'Validation', f_aprendizaje: 'Learning',
     say: 'I design across disciplines: mechanics, manufacturing, materials, electronics and use. My job is to make them fit together for the best result: tolerances, assembly, material and cost are decided together with the form, and every project ends in a part that can be assembled, tested and measured.',
     ab1h: 'Projects with a physical outcome', ab1: 'Made to be used, not just shown:', ab1l: [['zaiclop', 'a quadruped that reuses the electronics of an educational robot'], ['dron-generativo', 'a 28.2 g drone frame printed in ASA'], ['ingenieria-inversa', 'a discontinued part remade from calliper measurements']],
@@ -555,11 +565,12 @@ function project(p) {
        <div class="wrap vtop"><h2 id="vw-h" class="wide rvh">${t('explore')}</h2><p>${t('exploreP')}</p></div>
        <div class="vbox">${m3d(p, 'm3v')}
        <div class="vtools">
-       ${anim ? `<div class="vcomp vanim"><button type="button" data-anim="1" aria-pressed="false">${t('anim')}</button></div>` : ''}
+       ${anim ? `<div class="vcomp vanim"><button type="button" data-anim="1" aria-pressed="false">${t(p.model.open ? 'exOpen' : 'anim')}</button></div>` : ''}
        ${p.model.comps ? `<div class="vcomp" role="group" aria-label="${t('comps')}">${p.model.comps.map(([t, f, r], k) => `<button type="button" data-src="${esc(f)}" data-r="${r}" aria-pressed="${k ? 'false' : 'true'}">${esc(t)}</button>`).join('')}</div>` : ''}
        ${p.model.ctl ? `<div class="vcomp vctl" role="group" aria-label="${t('ctl')}">${p.model.ctl.map(([k, l]) => `<button type="button" data-act="${esc(k)}" aria-pressed="false">${esc(l)}</button>`).join('')}</div>` : ''}
        </div>
-         <div class="vbtn"><button type="button" data-z="1" aria-label="${t('zin')}">+</button><button type="button" data-z="-1" aria-label="${t('zout')}">−</button><button type="button" data-z="0" class="txt">${t('center')}</button></div></div>
+         ${p.model.labels ? `<ol class="vnum vside" aria-hidden="true" hidden>${p.model.labels.map(l => `<li>${esc(l[0])}</li>`).join('')}</ol>` : ''}<div class="vbtn"><button type="button" data-z="1" aria-label="${t('zin')}">+</button><button type="button" data-z="-1" aria-label="${t('zout')}">−</button><button type="button" data-z="0" class="txt">${t('center')}</button></div></div>
+       ${p.model.labels ? `<div class="wrap vleg" hidden><ol class="vnum">${p.model.labels.map(l => `<li>${esc(l[0])}</li>`).join('')}</ol>${p.model.labelNote ? `<p>${esc(p.model.labelNote)}</p>` : ''}</div>` : ''}
        <p class="wrap mdesc" id="m3v-d">${esc(t('modelOf'))} ${esc(nm)}: ${esc(modelDesc(p))}</p>
      </section>` : '';
   const figs = p.figures && p.figures.length ? `<section class="wrap figs">${p.figures.map(([n, l]) => `<div class="rv"><span class="n" data-count="${esc(n)}">${esc(n)}</span><span class="l">${esc(l)}</span></div>`).join('')}</section>` : '';
@@ -658,6 +669,7 @@ function mountModel(box, focus) {
   v.setAttribute('environment-image', 'neutral'); v.setAttribute('exposure', '0.95'); v.setAttribute('shadow-intensity', '0.8'); v.setAttribute('shadow-softness', '0.9');
   v.setAttribute('interaction-prompt', 'auto'); v.setAttribute('loading', 'eager');
   if (!inPage && p.slug === 'zaiclop') v.setAttribute('zoom-sensitivity', '0.3');   // en la portada, la rueda no debe acercar de golpe
+  if (inPage && m.labels) v.innerHTML = m.labels.map((l, i) => `<div class="hs" slot="hotspot-${i}" data-position="${l[1]}m ${l[2]}m ${l[3]}m">${i + 1}</div>`).join('');
   box.appendChild(v); box.classList.add('on');
   if (inPage) { box.parentElement.classList.add('on'); box.closest('.viewer').classList.add('on'); viewer(m); }
   if (focus) setTimeout(() => v.focus(), 50);
@@ -752,7 +764,36 @@ function viewer(m) {
     set(m.cam[k++]); v.updateComplete.then(() => { if (id === camRun) v.jumpCameraToGoal(); }); requestAnimationFrame(tick);
   };
   v.addEventListener('camera-change', e => { if (e.detail.source === 'user-interaction') camStop(); });
-  if (an && m.cycle && m.anim) an.addEventListener('click', () => {
+  // despiece con dos estados: el botón lo abre y lo deja abierto; al volver a pulsar se ensambla, también a medio camino
+  if (an && m.open) {
+    const [t0, t1] = m.open; let now = t0, dir = -1, raf = 0;
+    // con m.labels, los nombres aparecen al terminar de abrirse y se ocultan al ensamblar
+    const nombres = on => { v.classList.toggle('el', on); document.querySelectorAll('.vleg,.vside').forEach(x => x.hidden = !on); };
+    document.querySelectorAll('.vside li').forEach((li, i) => ['mouseenter', 'mouseleave'].forEach(e => li.addEventListener(e, () => v.querySelectorAll('.hs')[i].classList.toggle('act', e === 'mouseenter'))));
+    const far = () => m.pull && (m.wide || innerWidth < 900);
+    const mods = [...document.querySelectorAll('.vcomp:not(.vctl):not(.vanim) button')], dentro = () => v.src.split('?')[0].endsWith(m.cycle.split('?')[0].replace(/^\//, ''));
+    // al elegir una composición, el botón vuelve a su estado inicial
+    mods.forEach(x => x.addEventListener('click', () => { if (x.getAttribute('aria-pressed') === 'true') return; cancelAnimationFrame(raf); dir = -1; now = t0; v.dataset.open = ''; an.setAttribute('aria-pressed', 'false'); an.textContent = t('exOpen'); }));
+    const go = () => {
+      if (!(v.availableAnimations || []).includes(m.anim)) return;
+      dir = -dir; const op = dir > 0; v.dataset.open = op ? 1 : '';
+      an.setAttribute('aria-pressed', op); an.textContent = t(op ? 'exClose' : 'exOpen');
+      v.animationName = m.anim; v.pause(); if (m.labels) nombres(false);
+      if (far()) { const c = v.getCameraOrbit(); v.maxCameraOrbit = 'auto 172deg 14m'; v.cameraOrbit = `${c.theta}rad ${c.phi}rad ${op ? c.radius * m.pull + 'm' : m.orbit.split(' ')[2]}`; }
+      cancelAnimationFrame(raf); let last = performance.now();
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { now = op ? t1 : t0; v.currentTime = now; if (op && m.labels) nombres(true); return; }
+      const paso = q => { now = Math.min(t1, Math.max(t0, now + dir * (q - last) / 1000)); last = q; v.currentTime = now; if (now > t0 && now < t1) raf = requestAnimationFrame(paso); else if (now >= t1 && m.labels) nombres(true); };
+      raf = requestAnimationFrame(q => { last = q - 16; paso(q); });
+    };
+    an.addEventListener('click', () => {
+      if (dentro()) return go();
+      if (mods.length && mods[0].getAttribute('aria-pressed') !== 'true') {
+        mods.forEach((x, k) => x.setAttribute('aria-pressed', k ? 'false' : 'true'));
+        v.maxCameraOrbit = 'auto 172deg auto'; v.cameraOrbit = m.orbit; v.cameraTarget = 'auto auto auto'; v.fieldOfView = 'auto';
+      }
+      v.addEventListener('load', go, { once: true }); v.src = m.cycle;
+    });
+  } else if (an && m.cycle && m.anim) an.addEventListener('click', () => {
     const go = () => { if (!(v.availableAnimations || []).includes(m.anim)) return; v.animationName = m.anim; v.currentTime = 0; an.setAttribute('aria-pressed', 'true');
       v.addEventListener('finished', () => an.setAttribute('aria-pressed', 'false'), { once: true }); v.play({ repetitions: 1 }); if (m.cam) camPlay(); };
     document.querySelectorAll('.vcomp:not(.vctl):not(.vanim) button').forEach(x => x.setAttribute('aria-pressed', 'false'));
@@ -781,7 +822,7 @@ function viewer(m) {
     const z = +b.dataset.z; camStop();
     if (!z) {
       if (cb.length && cb[0].getAttribute('aria-pressed') !== 'true') { v.cameraOrbit = compOrbit(); v.cameraTarget = '0m 1.05m 0m'; v.fieldOfView = '30deg'; }
-      else { v.cameraOrbit = v.dataset.or || m.orbit; v.cameraTarget = v.dataset.tg || 'auto auto auto'; v.fieldOfView = v.dataset.or ? v.getFieldOfView() + 'deg' : 'auto'; }
+      else { v.cameraOrbit = v.dataset.or || (v.dataset.open && m.pull && (m.wide || innerWidth < 900) ? m.orbit.replace(/[\d.]+%$/, x => parseFloat(x) * m.pull + '%') : m.orbit); v.cameraTarget = v.dataset.tg || 'auto auto auto'; v.fieldOfView = v.dataset.or ? v.getFieldOfView() + 'deg' : 'auto'; }
       return;
     }
     const c = v.getCameraOrbit(); v.cameraOrbit = `${c.theta}rad ${c.phi}rad ${c.radius * (z > 0 ? .78 : 1.28)}m`;

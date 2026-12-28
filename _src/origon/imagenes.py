@@ -1,7 +1,7 @@
 """Prepara img/origon-*.jpg y .webp.
 
 Uso: python3 imagenes.py <renders finales> <renders explosionados> <planos a 220 ppp> <capturas del gemelo> <F05_anclaje_secuencia.png>
-Los planos se recortan sin cajetín (lleva nombres de compañeros).
+Los planos van completos, con su cajetín, por decisión de Óscar (28 dic 2026).
 """
 import os, sys
 from PIL import Image, ImageOps
@@ -33,10 +33,9 @@ guarda('base', abre(f'{R}/P06_sillon_suelo.png'), 1800)
 s = abre(F05)
 for i, x in enumerate((0, 615, 1230), 1):
     guarda(f'anclaje-{i}', s.crop((x, 0, x + 575, 700)), 575, 90)
-for n, h, c, w in (('plano-base', '106', (440, 190, 3535, 2137), 2000), ('plano-anclaje', '126', (300, 230, 3540, 2137), 1800),
-                   ('plano-columna', '133', (290, 270, 3535, 2137), 1800),
-                   ('plano-suelo', '040', (880, 170, 2890, 1590), 1500), ('plano-almacen', '061', (880, 170, 2890, 1590), 1500)):
-    guarda(n, abre(f'{P}/hp-{h}.png').crop(c), w, 88)
+for n, h in (('vag-001', '004'), ('vag-014', '017'), ('mon-001', '025'), ('mon-110', '040'),
+             ('bas-001', '106'), ('bas-003', '126'), ('sil-100', '133')):
+    guarda(f'plano-{n}', abre(f'{P}/hp-{h}.png'), 2400, 88)
 guarda('explosion-coche', abre(f'{X}/_3000px/E00_coche_explosionado_fases_v2.png'), 2000)
 guarda('explosion-suelo', abre(f'{X}/E01_suelo_capas_S1-S7_v3.png'), 1500)
 guarda('explosion-carril', abre(f'{X}/E02_carril_calzos_omega_tornilleria.png'), 1500)
