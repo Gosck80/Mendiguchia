@@ -545,7 +545,7 @@ function callouts(b) {
 }
 function block(b) {
   if (b.type === 'text') {
-    const body = b.body.map(t => `<p>${esc(t)}</p>`).join('') + (b.specs && b.specs.length ? `<div class="specs">${b.specs.map(([k, v]) => `<p><b>${esc(k)}</b>${esc(v)}</p>`).join('')}</div>` : '') + (b.aside ? fig(b.aside) : '');
+    const body = b.body.map(t => `<p>${esc(t)}</p>`).join('') + (b.specs && b.specs.length ? `<div class="specs">${b.specs.map(([k, v]) => `<p><b>${esc(k)}</b>${esc(v)}</p>`).join('')}</div>` : '') + (b.aside ? fig(b.aside) : '') + (b.link ? `<p class="go"><a class="btn" href="${PH(b.link[0])}">${esc(b.link[1])} <span class="ar" aria-hidden="true">→</span></a></p>` : '');
     return `<section class="wrap blk"><div class="tx2"><h2 class="wide rvh">${esc(b.title)}</h2><div class="body rv">${body}</div></div></section>`;
   }
   if (b.type === 'images') {
