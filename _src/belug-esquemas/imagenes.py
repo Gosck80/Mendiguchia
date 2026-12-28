@@ -4,11 +4,14 @@ from PIL import Image
 D = pathlib.Path(sys.argv[1]); IMG = pathlib.Path(__file__).resolve().parents[2] / 'img'
 # destino: (captura, ancho, alto, encuadrar la pieza)
 L = {'cebra-morro': ('01_cebra_morro_tres_cuartos_H', 1600, 1000, 1), 'cebra-cola': ('04_cebra_cola_tres_cuartos_V', 1600, 1000, 1),
+     'cebra-planta': ('05_cebra_planta_V', 1600, 1000, 1), 'cebra-frontal': ('02_cebra_frontal_H', 1600, 1000, 1),
      'carcasa': ('12_carcasa_dos_mitades', 1600, 1000, 1),      'bateria': ('19_carcasa_abierta_bateria_fuera', 1600, 1000, 0), 'bisagra': ('20_detalle_bisagra', 1600, 900, 0), 'interior-izq': ('21_interior_izquierda', 1600, 900, 0), 'interior-der': ('22_interior_derecha', 1600, 900, 0),
      'union-transversal': ('34_corte_union_transversal', 1600, 1000, 0), 'union': ('33_corte_union_longitudinal', 2100, 1181, 0),
      'soporte': ('35_corte_soporte_motor', 1600, 1000, 1), 'corte-anillo': ('36_corte_anillo_costado', 1600, 1000, 0)}
 for n, (f, w, h, enc) in L.items():
-    im = Image.open(next(D.rglob(f + '.tif'))).convert('RGB'); W, H = im.size
+    im = Image.open(next(D.rglob(f + '.tif'))).convert('RGB')
+    if n == 'cebra-planta': im = im.transpose(Image.ROTATE_90)      # morro a la izquierda
+    W, H = im.size
     if enc:
         g = np.asarray(im.convert('L')) < 250; ys, xs = np.where(g.any(1))[0], np.where(g.any(0))[0]; x0, x1, y0, y1 = xs[0], xs[-1], ys[0], ys[-1]
         cw = max((x1 - x0) * 1.12, (y1 - y0) * 1.12 * w / h); ch = cw * h / w; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; box = [round(v) for v in (cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2)]
