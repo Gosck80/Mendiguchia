@@ -77,6 +77,7 @@ p,h1,h2,h3,figure{margin:0}
 .ix .n{font-stretch:118%;font-weight:750;letter-spacing:-.03em;text-transform:uppercase;font-size:clamp(24px,2.4vw,40px);line-height:1;transition:color .3s ease}
 .ix .r{font-size:15px;font-weight:650;color:var(--signal)}
 .ix .d{font-size:16px;color:var(--ink-2)}
+.ix .im{display:none}   /* con ratón, la imagen es la que sigue al cursor (.float) */
 
 /* Casos: el caso de ingeniería es el argumento; el modelo 3D, una prueba que se carga al pedirla */
 .cases{padding-block:40px 0}
@@ -159,6 +160,7 @@ p,h1,h2,h3,figure{margin:0}
 .ph-hero .ficha{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 24px;margin:0;font-size:16px;justify-self:end;max-width:460px;width:100%;border-top:1px solid rgba(11,12,13,.18);padding-top:16px}
 .ph-hero .ficha dt{color:var(--ink-2)}
 .ph-hero .ficha dd{margin:0;font-weight:550}
+.ph-hero .ficha .grp{color:var(--ink-2);white-space:nowrap}
 .pvis{max-height:min(86svh,900px);position:relative;overflow:hidden;background:var(--paper-2)}
 .pcase{padding-top:120px}
 .pcase h2{font-size:clamp(40px,4.6vw,84px)}
@@ -186,9 +188,11 @@ p,h1,h2,h3,figure{margin:0}
 .el .hs{display:grid}.hs.act{background:var(--ink);color:var(--paper);transform:scale(1.5)}
 .vnum{list-style:none;margin:0;padding:0;counter-reset:n}.vnum li{counter-increment:n;display:flex;gap:10px}.vnum li::before{content:counter(n);font-weight:700;min-width:20px}
 .vleg{padding-top:24px}.vleg .vnum{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px 24px;font-size:16px}
+@media(max-width:899px){.hs{width:16px;height:16px;font-size:9px}}
 .vside{position:absolute;left:max(20px,env(safe-area-inset-left,0px));top:78px;z-index:3;font-size:14px;line-height:22px;display:none}
 .vside li:hover{text-decoration:underline;text-underline-offset:3px}
 @media(min-width:1100px) and (min-height:700px){.vleg .vnum{display:none}.vside:not([hidden]){display:block}}
+@media(min-width:1100px) and (min-height:700px){.vleg:not(:has(p)){display:none}}   /* sin nota, la lista ya está junto al modelo */
 .vleg p{margin-top:16px;font-size:15px;color:var(--ink-2);max-width:760px}
 .vbtn{position:absolute;right:max(20px,env(safe-area-inset-right,0px));bottom:20px;display:flex;gap:8px}
 .vbtn button{min-width:48px;height:48px;padding:0 14px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);font:600 20px/1 var(--f);cursor:pointer;transition:background-color .3s ease,color .3s ease}
@@ -316,6 +320,18 @@ td:not(:first-child),th:not(:first-child){text-align:right}
   .end{padding-block:110px 32px}.end .big{margin-top:96px}
   .nextp{margin-top:120px;padding-block:88px}
 }
+/* sin ratón, cada proyecto lleva su imagen en la lista */
+@media(hover:none),(max-width:899px){
+  .ix a{grid-template-columns:36px minmax(0,1fr) minmax(0,38%);grid-template-rows:auto auto auto 1fr;padding:24px 0}
+  .ix .n,.ix .r,.ix .d{grid-column:2}
+  .ix .im{display:block;grid-column:3;grid-row:1/span 4;align-self:start;aspect-ratio:4/3;overflow:hidden;background:var(--paper-2)}
+  .ix .im img{display:block;width:100%;height:100%;object-fit:cover}
+  .ix .im.wh{background:#fff}.ix .im.wh img{object-fit:contain;padding:6%}
+}
+@media(max-width:520px){
+  .ix a{grid-template-columns:36px minmax(0,1fr);grid-template-rows:none;padding:20px 0 28px}
+  .ix .im{grid-column:1/-1;grid-row:auto;aspect-ratio:3/2;margin-bottom:10px}
+}
 @media(max-width:520px){th,td{padding:12px 7px;font-size:15px}.tblw{padding:6px}.g2,.g3,.cards{grid-template-columns:minmax(0,1fr)}.cf{grid-template-columns:minmax(0,1fr);gap:4px}.cf dd{margin-bottom:12px}}
 @media(prefers-reduced-motion:reduce){
   .about .say .w{opacity:1}
@@ -361,7 +377,7 @@ const UI = {
     fdm: 'FDM y SLA', silicone: 'Moldeo en silicona', yt: 'Fuera del estudio, diagnostico y reparo coches en mi canal', li: 'Escribir por LinkedIn', made: 'Valladolid · Diseñado y construido por Mendi',
     enlarge: 'Ampliar', image: 'imagen', explore: 'Explóralo', exploreP: 'Arrastra para girar · pellizca o usa + y − para acercar',
     comps: 'Composiciones', zin: 'Acercar', zout: 'Alejar', center: 'Centrar', ctl: 'Controles del robot', modelOf: 'Modelo 3D de', interactive: 'interactivo', back: 'Todos los proyectos',
-    resp: 'Responsable', date: 'Fecha', tools: 'Herramientas', next: 'Siguiente proyecto', close: 'Cerrar', real: 'Tamaño real', fit: 'Ajustar', home: 'Inicio', header: 'Cabecera', main: 'Principal' },
+    resp: 'Responsable', group: n => `Grupo de ${n} personas`, date: 'Fecha', tools: 'Herramientas', next: 'Siguiente proyecto', close: 'Cerrar', real: 'Tamaño real', fit: 'Ajustar', home: 'Inicio', header: 'Cabecera', main: 'Principal' },
   en: { projects: 'Projects', about: 'About', contact: 'Contact', other: 'ES', otherLabel: 'Versión en español', hero1: 'Product', hero2: 'engineer', role: 'Product engineer',
     see: 'View project', workP: 'Seven projects. The first three are told as case studies: problem, constraints, decisions and what was validated.',
     lede: 'Fourth-year student of Industrial Design and Product Development Engineering (University of Valladolid). Parametric design, GD&T, DFM/DFA and in-house prototyping in FDM and SLA.',
@@ -375,7 +391,7 @@ const UI = {
     fdm: 'FDM & SLA', silicone: 'Silicone moulding', yt: 'Outside the studio, I diagnose and repair cars on my channel', li: 'Message me on LinkedIn', made: 'Valladolid · Designed and built by Mendi',
     enlarge: 'Enlarge', image: 'image', explore: 'Explore it', exploreP: 'Drag to rotate · pinch or use + and − to zoom',
     comps: 'Compositions', zin: 'Zoom in', zout: 'Zoom out', center: 'Reset', ctl: 'Robot controls', modelOf: '3D model of', interactive: 'interactive', back: 'All projects',
-    resp: 'Responsible for', date: 'Date', tools: 'Tools', next: 'Next project', close: 'Close', real: 'Full size', fit: 'Fit', home: 'Home', header: 'Header', main: 'Main' },
+    resp: 'Responsible for', group: n => `Team of ${n} people`, date: 'Date', tools: 'Tools', next: 'Next project', close: 'Close', real: 'Full size', fit: 'Fit', home: 'Home', header: 'Header', main: 'Main' },
 };
 const t = k => UI[LANG][k];
 const pname = slug => P.find(p => p.slug === slug).name.split(' · ')[0];
@@ -450,7 +466,7 @@ const CASE_KEYS = ['problema', 'restriccion', 'decision', 'descartado', 'iteraci
 /* Campos del caso con contenido; los vacíos no se muestran */
 const caseDl = (p, keys = CASE_KEYS) => p.caso ? `<dl class="cf">${keys.filter(k => p.caso[k]).map(k => `<dt>${t('f_' + k)}</dt><dd>${esc(p.caso[k])}</dd>`).join('')}</dl>` : '';
 /* Descripción textual de cada modelo 3D: qué es y qué resuelve, legible sin tocar el visor */
-const modelDesc = p => [p.tagline, p.caso && p.caso.decision].filter(Boolean).join(' ');
+const modelDesc = p => (p.model && p.model.desc) || [p.tagline, p.caso && p.caso.decision].filter(Boolean).join(' ');
 /* Póster estático; el modelo solo se descarga al pulsar */
 function m3d(p, id) {
   return `<div class="m3d ${p.coverKind !== 'photo' ? 'wh' : ''}" id="${id}" data-slug="${esc(p.slug)}"><img src="${esc(p.cover.src)}" alt="${esc(short(p.name))}" loading="lazy" decoding="async">${prov(p.prov)}${p.model && id !== 'm3v' ? `<button type="button" class="ld" aria-describedby="${id}-d">${t('load3d')}</button>` : ''}</div>`;
@@ -459,7 +475,7 @@ const FLAG = () => P.filter(p => p.caso), REST = () => P.filter(p => !p.caso);
 function home() {
   const ord = [...FLAG(), ...REST()];
   const ix = ord.map((p, i) => `
-    <li><a href="${PH(p.slug)}" data-i="${P.indexOf(p)}"><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="n">${esc(short(p.name))}</span><span class="r">${esc(p.reto || '')}</span><span class="d">${esc(p.tagline)}</span></a></li>`).join('');
+    <li><a href="${PH(p.slug)}" data-i="${P.indexOf(p)}"><span class="im${p.coverKind !== 'photo' ? ' wh' : ''}"><img src="${esc(p.cover.src)}" alt="" loading="lazy" decoding="async"></span><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="n">${esc(short(p.name))}</span><span class="r">${esc(p.reto || '')}</span><span class="d">${esc(p.tagline)}</span></a></li>`).join('');
   const cases = FLAG().map((p, i) => `
     <article class="case" id="caso-${esc(p.slug)}" aria-labelledby="ch-${esc(p.slug)}">
       <div>
@@ -578,7 +594,7 @@ function project(p) {
        ${p.model.ctl ? `<div class="vcomp vctl" role="group" aria-label="${t('ctl')}">${p.model.ctl.map(([k, l]) => `<button type="button" data-act="${esc(k)}" aria-pressed="false">${esc(l)}</button>`).join('')}</div>` : ''}
        </div>
          ${p.model.labels ? `<ol class="vnum vside" aria-hidden="true" hidden>${p.model.labels.map(l => `<li>${esc(l[0])}</li>`).join('')}</ol>` : ''}<div class="vbtn"><button type="button" data-z="1" aria-label="${t('zin')}">+</button><button type="button" data-z="-1" aria-label="${t('zout')}">−</button><button type="button" data-z="0" class="txt">${t('center')}</button></div></div>
-       ${p.model.labels ? `<div class="wrap vleg" hidden><ol class="vnum">${p.model.labels.map(l => `<li>${esc(l[0])}</li>`).join('')}</ol><p>${esc(p.model.labelNote)}</p></div>` : ''}
+       ${p.model.labels ? `<div class="wrap vleg" hidden><ol class="vnum">${p.model.labels.map(l => `<li>${esc(l[0])}</li>`).join('')}</ol>${p.model.labelNote ? `<p>${esc(p.model.labelNote)}</p>` : ''}</div>` : ''}
        <p class="wrap mdesc" id="m3v-d">${esc(t('modelOf'))} ${esc(nm)}: ${esc(modelDesc(p))}</p>
      </section>` : '';
   const figs = p.figures && p.figures.length ? `<section class="wrap figs">${p.figures.map(([n, l]) => `<div class="rv"><span class="n" data-count="${esc(n)}">${esc(n)}</span><span class="l">${esc(l)}</span></div>`).join('')}</section>` : '';
@@ -586,7 +602,7 @@ function project(p) {
 <section class="wrap ph-hero">
   <a class="back" href="${AH('proyectos')}"><span aria-hidden="true">←</span> ${t('back')}</a>
   <h1 class="wide" aria-label="${esc(nm)}">${masked(lines(nm, nm.split(' ').length > 1 ? 2 : 1), 'fit')}</h1>
-  <div class="sub"><p class="lead rv">${esc(p.tagline)}</p>${p.ficha ? `<dl class="ficha rv"><dt>${t('resp')}</dt><dd>${esc(p.ficha[0])}</dd><dt>${t('date')}</dt><dd>${esc(p.ficha[1])}</dd><dt>${t('tools')}</dt><dd>${esc(p.ficha[2])}</dd></dl>` : ''}</div>
+  <div class="sub"><p class="lead rv">${esc(p.tagline)}</p>${p.ficha ? `<dl class="ficha rv"><dt>${t('resp')}</dt><dd>${esc(p.ficha[0])}${p.grupo ? `<span class="grp">&nbsp;·</span> <span class="grp">${esc(t('group')(p.grupo))}</span>` : ''}</dd><dt>${t('date')}</dt><dd>${esc(p.ficha[1])}</dd><dt>${t('tools')}</dt><dd>${esc(p.ficha[2])}</dd></dl>` : ''}</div>
 </section>
 ${hero}
 ${figs}
@@ -673,7 +689,7 @@ function mountModel(box, focus) {
   v.setAttribute('alt', `${t('modelOf')} ${short(p.name)}, ${t('interactive')}`);
   v.setAttribute('aria-describedby', box.id + '-d');
   v.setAttribute('camera-controls', ''); v.setAttribute('touch-action', 'pan-y'); v.setAttribute('disable-pan', '');
-  v.setAttribute('camera-orbit', m.orbit); v.setAttribute('min-camera-orbit', 'auto 8deg auto'); v.setAttribute('max-camera-orbit', p.slug === 'zaiclop' ? 'auto 172deg 6m' : 'auto 172deg auto');
+  v.setAttribute('camera-orbit', m.orbit); v.setAttribute('min-camera-orbit', 'auto 8deg auto'); v.setAttribute('max-camera-orbit', p.slug === 'zaiclop' ? 'auto 172deg 6m' : `auto 172deg ${m.max || 'auto'}`);
   v.setAttribute('environment-image', 'neutral'); v.setAttribute('exposure', '0.95'); v.setAttribute('shadow-intensity', '0.8'); v.setAttribute('shadow-softness', '0.9');
   v.setAttribute('interaction-prompt', 'auto'); v.setAttribute('loading', 'eager');
   if (!inPage && p.slug === 'zaiclop') v.setAttribute('zoom-sensitivity', '0.3');   // en la portada, la rueda no debe acercar de golpe
@@ -755,6 +771,23 @@ function viewer(m) {
   }
   // animación del modelo (montaje, ciclo de dosificación, plegado...): se reproduce una vez
   const an = document.querySelector('.vanim button');
+  // encuadre propio de la animación: m.cam = [[segundo, órbita, centro], ...]; null = vista general.
+  // Si el usuario mueve la cámara, deja de guiarse.
+  let camRun = 0;
+  const camStop = () => { camRun++; };
+  const camPlay = () => {
+    const id = ++camRun, far = v.clientWidth < v.clientHeight ? 1.4 : 1; let k = 0;   // en vertical, más lejos para que quepa a lo ancho
+    const set = ([, o, c]) => { v.cameraOrbit = o ? o.replace(/([\d.]+)m$/, (_, r) => r * far + 'm') : m.orbit; v.cameraTarget = c || 'auto auto auto'; };
+    const tick = () => {
+      if (id !== camRun || !v.isConnected) return;
+      while (k < m.cam.length && v.currentTime >= m.cam[k][0]) set(m.cam[k++]);
+      if (k < m.cam.length) requestAnimationFrame(tick);
+    };
+    v.setAttribute('interaction-prompt', 'none');            // el aviso de arrastrar balancea la cámara
+    v.setAttribute('shadow-intensity', '0');                 // el plano de sombra taparía lo transparente que baja de él
+    set(m.cam[k++]); v.updateComplete.then(() => { if (id === camRun) v.jumpCameraToGoal(); }); requestAnimationFrame(tick);
+  };
+  v.addEventListener('camera-change', e => { if (e.detail.source === 'user-interaction') camStop(); });
   /* Varias vistas en una sola animación (despiece, carcasa, electrónica): cada tramo empieza montado, así que al cambiar de vista se cierra una y se abre otra */
   if (an && m.modes) {
     const bs = [...document.querySelectorAll('.vanim button')], leg = document.querySelectorAll('.vleg,.vside'), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -783,6 +816,9 @@ function viewer(m) {
   // despiece con dos estados: el botón lo abre y lo deja abierto; al volver a pulsar se ensambla, también a medio camino
   if (an && m.open) {
     const [t0, t1] = m.open; let now = t0, dir = -1, raf = 0;
+    // con m.labels, los nombres aparecen al terminar de abrirse y se ocultan al ensamblar
+    const nombres = on => { v.classList.toggle('el', on); document.querySelectorAll('.vleg,.vside').forEach(x => x.hidden = !on); };
+    document.querySelectorAll('.vside li').forEach((li, i) => ['mouseenter', 'mouseleave'].forEach(e => li.addEventListener(e, () => v.querySelectorAll('.hs')[i].classList.toggle('act', e === 'mouseenter'))));
     const far = () => m.pull && (m.wide || innerWidth < 900);
     const mods = [...document.querySelectorAll('.vcomp:not(.vctl):not(.vanim) button')], dentro = () => v.src.split('?')[0].endsWith(m.cycle.split('?')[0].replace(/^\//, ''));
     // al elegir una composición, el botón vuelve a su estado inicial
@@ -791,11 +827,11 @@ function viewer(m) {
       if (!(v.availableAnimations || []).includes(m.anim)) return;
       dir = -dir; const op = dir > 0; v.dataset.open = op ? 1 : '';
       an.setAttribute('aria-pressed', op); an.textContent = t(op ? 'exClose' : 'exOpen');
-      v.animationName = m.anim; v.pause();
+      v.animationName = m.anim; v.pause(); if (m.labels) nombres(false);
       if (far()) { const c = v.getCameraOrbit(); v.maxCameraOrbit = 'auto 172deg 14m'; v.cameraOrbit = `${c.theta}rad ${c.phi}rad ${op ? c.radius * m.pull + 'm' : m.orbit.split(' ')[2]}`; }
       cancelAnimationFrame(raf); let last = performance.now();
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { now = op ? t1 : t0; v.currentTime = now; return; }
-      const paso = q => { now = Math.min(t1, Math.max(t0, now + dir * (q - last) / 1000)); last = q; v.currentTime = now; if (now > t0 && now < t1) raf = requestAnimationFrame(paso); };
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { now = op ? t1 : t0; v.currentTime = now; if (op && m.labels) nombres(true); return; }
+      const paso = q => { now = Math.min(t1, Math.max(t0, now + dir * (q - last) / 1000)); last = q; v.currentTime = now; if (now > t0 && now < t1) raf = requestAnimationFrame(paso); else if (now >= t1 && m.labels) nombres(true); };
       raf = requestAnimationFrame(q => { last = q - 16; paso(q); });
     };
     an.addEventListener('click', () => {
@@ -808,7 +844,7 @@ function viewer(m) {
     });
   } else if (an && m.cycle && m.anim) an.addEventListener('click', () => {
     const go = () => { if (!(v.availableAnimations || []).includes(m.anim)) return; v.animationName = m.anim; v.currentTime = 0; an.setAttribute('aria-pressed', 'true');
-      v.addEventListener('finished', () => an.setAttribute('aria-pressed', 'false'), { once: true }); v.play({ repetitions: 1 }); };
+      v.addEventListener('finished', () => an.setAttribute('aria-pressed', 'false'), { once: true }); v.play({ repetitions: 1 }); if (m.cam) camPlay(); };
     document.querySelectorAll('.vcomp:not(.vctl):not(.vanim) button').forEach(x => x.setAttribute('aria-pressed', 'false'));
     if (v.src.split('?')[0].endsWith(m.cycle.split('?')[0].replace(/^\//, ''))) go();
     else { v.addEventListener('load', go, { once: true }); v.src = m.cycle; }
@@ -832,7 +868,7 @@ function viewer(m) {
     v.src = b.dataset.src;
   }));
   v.closest('.vbox').querySelectorAll('.vbtn button').forEach(b => b.addEventListener('click', () => {
-    const z = +b.dataset.z;
+    const z = +b.dataset.z; camStop();
     if (!z) {
       if (cb.length && cb[0].getAttribute('aria-pressed') !== 'true') { v.cameraOrbit = compOrbit(); v.cameraTarget = '0m 1.05m 0m'; v.fieldOfView = '30deg'; }
       else { v.cameraOrbit = v.dataset.or || (v.dataset.open && m.pull && (m.wide || innerWidth < 900) ? m.orbit.replace(/[\d.]+%$/, x => parseFloat(x) * m.pull + '%') : m.orbit); v.cameraTarget = v.dataset.tg || 'auto auto auto'; v.fieldOfView = v.dataset.or && !m.modes ? v.getFieldOfView() + 'deg' : 'auto'; }
