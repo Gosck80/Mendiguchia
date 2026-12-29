@@ -130,7 +130,7 @@ p,h1,h2,h3,figure{margin:0}
 .mdesc{font-size:15px;color:var(--ink-2);margin-top:12px}
 
 /* Fichas breves */
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px}
 @media(min-width:900px){.cards:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
 .card{text-decoration:none;display:flex;flex-direction:column;gap:12px}
 .card .im{aspect-ratio:4/3;overflow:hidden;background:var(--paper-2)}
@@ -449,31 +449,13 @@ td:not(:first-child),th:not(:first-child){text-align:right}
       </div>
       <div><div class="m3d " id="m3-zaiclop" data-slug="zaiclop"><img src="/img/zaiclop-01.webp?v=d2e45ec5" alt="Zaiclop" loading="lazy" decoding="async"><button type="button" class="ld" aria-describedby="m3-zaiclop-d">Ver en 3D</button></div><p class="mdesc" id="m3-zaiclop-d">Modelo 3D de Zaiclop: Robot cuadrúpedo didáctico, impreso entero en 3D y construido con la placa, la batería y los sensores de un BQ Zowi. Ocho MG90S controlados por un PCA9685 por I2C.</p></div>
     </article>
-    <article class="case" id="caso-mecanismo-dosificador" aria-labelledby="ch-mecanismo-dosificador">
-      <div>
-        <p class="k"><b>Caso 05</b><span class="r">Mecanismo · tolerancias y FDM</span><span>2026 Q1</span></p>
-        <h3 class="wide" id="ch-mecanismo-dosificador">Mecanismo dosificador</h3>
-        <p class="tag">Un tapón que dosifica especias por giros de 120°, sin agitar el bote.</p>
-        <dl class="cf"><dt>Problema</dt><dd>Las tapas perforadas obligan a sacudir el envase, sobredosifican y dejan entrar el vapor de la cocción.</dd><dt>Restricciones</dt><dd>Misma rosca y mismo bote de la línea de envasado existente, rPET monomaterial y tolerancia general de ±0,10 mm.</dd><dt>Decisión clave</dt><dd>Tornillo sin fin en el tapón: dosis fija por cada giro de 120° con trinquete, y el paso se cierra al soltarlo.</dd><dt>Alternativa descartada</dt><dd>Compuertas y válvulas por gravedad: atascaban y ocupaban demasiado.</dd></dl>
-        <p class="go"><a class="btn" href="/proyectos/mecanismo-dosificador">Leer el caso completo <span class="ar" aria-hidden="true">→</span></a></p>
-      </div>
-      <div><div class="m3d " id="m3-mecanismo-dosificador" data-slug="mecanismo-dosificador"><img src="/img/qiub-01.webp?v=0a2e8518" alt="Mecanismo dosificador" loading="lazy" decoding="async"><button type="button" class="ld" aria-describedby="m3-mecanismo-dosificador-d">Ver en 3D</button></div><p class="mdesc" id="m3-mecanismo-dosificador-d">Modelo 3D de Mecanismo dosificador: Un tapón que dosifica especias por giros de 120°, sin agitar el bote. Tornillo sin fin en el tapón: dosis fija por cada giro de 120° con trinquete, y el paso se cierra al soltarlo.</p></div>
-    </article>
-    <article class="case" id="caso-ovum-g1" aria-labelledby="ch-ovum-g1">
-      <div>
-        <p class="k"><b>Caso 06</b><span class="r">Material · optimización topológica</span><span>2026 Q2</span></p>
-        <h3 class="wide" id="ch-ovum-g1">OVUM G-1</h3>
-        <p class="tag">Monturas ultraligeras de biomaterial basado en la cáscara de huevo.</p>
-        <dl class="cf"><dt>Problema</dt><dd>Monturas ópticas ultraligeras fabricadas con un residuo: biomaterial basado en la cáscara de huevo.</dd><dt>Restricciones</dt><dd>Un material orgánico que hay que proteger de la carga cíclica en bisagras y patillas.</dd><dt>Decisión clave</dt><dd>Optimización topológica con el diseño generativo de Fusion: se resta material en las zonas de baja carga, con la lógica del hueso trabecular.</dd></dl>
-        <p class="go"><a class="btn" href="/proyectos/ovum-g1">Leer el caso completo <span class="ar" aria-hidden="true">→</span></a></p>
-      </div>
-      <div><div class="m3d " id="m3-ovum-g1" data-slug="ovum-g1"><img src="/img/ovum-g1-02.webp?v=03dfed15" alt="OVUM G-1" loading="lazy" decoding="async"><button type="button" class="ld" aria-describedby="m3-ovum-g1-d">Ver en 3D</button></div><p class="mdesc" id="m3-ovum-g1-d">Modelo 3D de OVUM G-1: Monturas ultraligeras de biomaterial basado en la cáscara de huevo. Optimización topológica con el diseño generativo de Fusion: se resta material en las zonas de baja carga, con la lógica del hueso trabecular.</p></div>
-    </article>
 </section>
 
 <section class="wrap more" id="mas" aria-labelledby="more-h">
   <h2 id="more-h" class="wide rvh">Más proyectos</h2>
   <div class="cards">
+    <a class="card" href="/proyectos/mecanismo-dosificador"><span class="im "><img src="/img/qiub-01.webp?v=0a2e8518" alt="" loading="lazy" decoding="async"></span><span class="n">Mecanismo dosificador</span><span class="r">Mecanismo · tolerancias y FDM</span><span class="d">Un tapón que dosifica especias por giros de 120°, sin agitar el bote.</span></a>
+    <a class="card" href="/proyectos/ovum-g1"><span class="im "><img src="/img/ovum-g1-02.webp?v=03dfed15" alt="" loading="lazy" decoding="async"></span><span class="n">OVUM G-1</span><span class="r">Material · optimización topológica</span><span class="d">Monturas ultraligeras de biomaterial basado en la cáscara de huevo.</span></a>
     <a class="card" href="/proyectos/belug-04-concepto"><span class="im "><img src="/img/belug-04-02.webp?v=3b2305e3" alt="" loading="lazy" decoding="async"></span><span class="n">BeluG-04 (concepto)</span><span class="r">Concepto · forma y propulsión</span><span class="d">Dron conceptual con hélices toroidales y carcasa de cuerpo continuo.</span></a>
     <a class="card" href="/proyectos/bmw-m6-concept"><span class="im "><img src="/img/bmw-m6-concept-02.webp?v=da80ae3f" alt="" loading="lazy" decoding="async"></span><span class="n">BMW M6 concept</span><span class="r">Superficies · CATIA V5</span><span class="d">Investigación de marca y modelo 3D de un nuevo M6 en CATIA V5, superficie a superficie.</span></a>
     <a class="card" href="/proyectos/mies"><span class="im wh"><img src="/img/mies-02.webp?v=49a76eb4" alt="" loading="lazy" decoding="async"></span><span class="n">MIES</span><span class="r">Mobiliario modular · ensamblaje</span><span class="d">Mobiliario modular: la espiga de cereal convertida en pilar de aluminio.</span></a>
@@ -631,7 +613,9 @@ const modelDesc = p => (p.model && p.model.desc) || [p.tagline, p.caso && p.caso
 function m3d(p, id) {
   return `<div class="m3d ${p.coverKind !== 'photo' ? 'wh' : ''}" id="${id}" data-slug="${esc(p.slug)}"><img src="${esc(p.cover.src)}" alt="${esc(short(p.name))}" loading="lazy" decoding="async">${prov(p.prov)}${p.model && id !== 'm3v' ? `<button type="button" class="ld" aria-describedby="${id}-d">${t('load3d')}</button>` : ''}</div>`;
 }
-const FLAG = () => P.filter(p => p.caso), REST = () => P.filter(p => !p.caso);
+// casos principales de la portada, elegidos por Óscar; el resto va en «Más proyectos» y conserva su caso en la página
+const MAIN = ['belug-04', 'origon', 'dron-generativo', 'zaiclop'];
+const FLAG = () => P.filter(p => MAIN.includes(p.slug)), REST = () => P.filter(p => !MAIN.includes(p.slug));
 function home() {
   const ord = [...FLAG(), ...REST()];
   const ix = ord.map((p, i) => `

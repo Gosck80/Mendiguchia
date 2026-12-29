@@ -130,7 +130,7 @@ p,h1,h2,h3,figure{margin:0}
 .mdesc{font-size:15px;color:var(--ink-2);margin-top:12px}
 
 /* Fichas breves */
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px}
 @media(min-width:900px){.cards:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
 .card{text-decoration:none;display:flex;flex-direction:column;gap:12px}
 .card .im{aspect-ratio:4/3;overflow:hidden;background:var(--paper-2)}
@@ -449,31 +449,13 @@ td:not(:first-child),th:not(:first-child){text-align:right}
       </div>
       <div><div class="m3d " id="m3-zaiclop" data-slug="zaiclop"><img src="/img/zaiclop-01.webp?v=d2e45ec5" alt="Zaiclop" loading="lazy" decoding="async"><button type="button" class="ld" aria-describedby="m3-zaiclop-d">View in 3D</button></div><p class="mdesc" id="m3-zaiclop-d">3D model of Zaiclop: An educational quadruped robot, fully 3D-printed and built on the board, battery and sensors of a BQ Zowi. Eight MG90S controlled by a PCA9685 over I2C.</p></div>
     </article>
-    <article class="case" id="caso-mecanismo-dosificador" aria-labelledby="ch-mecanismo-dosificador">
-      <div>
-        <p class="k"><b>Case 05</b><span class="r">Mechanism · tolerances and FDM</span><span>2026 Q1</span></p>
-        <h3 class="wide" id="ch-mecanismo-dosificador">Dosing mechanism</h3>
-        <p class="tag">A cap that doses spices in 120° clicks, no shaking needed.</p>
-        <dl class="cf"><dt>Problem</dt><dd>Perforated lids force you to shake the jar, over-dose and let cooking steam in.</dd><dt>Constraints</dt><dd>Same thread and same jar as the existing packaging line, mono-material rPET and a general tolerance of ±0.10 mm.</dd><dt>Key decision</dt><dd>An Archimedes screw in the cap: a fixed dose for every 120° ratcheted turn, closing when released.</dd><dt>Rejected alternative</dt><dd>Gates and gravity valves: they jammed and took up too much space.</dd></dl>
-        <p class="go"><a class="btn" href="/projects/mecanismo-dosificador">Read the full case <span class="ar" aria-hidden="true">→</span></a></p>
-      </div>
-      <div><div class="m3d " id="m3-mecanismo-dosificador" data-slug="mecanismo-dosificador"><img src="/img/qiub-01.webp?v=0a2e8518" alt="Dosing mechanism" loading="lazy" decoding="async"><button type="button" class="ld" aria-describedby="m3-mecanismo-dosificador-d">View in 3D</button></div><p class="mdesc" id="m3-mecanismo-dosificador-d">3D model of Dosing mechanism: A cap that doses spices in 120° clicks, no shaking needed. An Archimedes screw in the cap: a fixed dose for every 120° ratcheted turn, closing when released.</p></div>
-    </article>
-    <article class="case" id="caso-ovum-g1" aria-labelledby="ch-ovum-g1">
-      <div>
-        <p class="k"><b>Case 06</b><span class="r">Material · topology optimisation</span><span>2026 Q2</span></p>
-        <h3 class="wide" id="ch-ovum-g1">OVUM G-1</h3>
-        <p class="tag">Ultralight frames made from an eggshell-based biomaterial.</p>
-        <dl class="cf"><dt>Problem</dt><dd>Ultralight eyewear frames made from waste: an eggshell-based biomaterial.</dd><dt>Constraints</dt><dd>An organic material that has to be protected from cyclic loads at the hinges and temples.</dd><dt>Key decision</dt><dd>Topology optimisation with Fusion’s generative design: material removed in low-load areas, following the logic of trabecular bone.</dd></dl>
-        <p class="go"><a class="btn" href="/projects/ovum-g1">Read the full case <span class="ar" aria-hidden="true">→</span></a></p>
-      </div>
-      <div><div class="m3d " id="m3-ovum-g1" data-slug="ovum-g1"><img src="/img/ovum-g1-02.webp?v=03dfed15" alt="OVUM G-1" loading="lazy" decoding="async"><button type="button" class="ld" aria-describedby="m3-ovum-g1-d">View in 3D</button></div><p class="mdesc" id="m3-ovum-g1-d">3D model of OVUM G-1: Ultralight frames made from an eggshell-based biomaterial. Topology optimisation with Fusion’s generative design: material removed in low-load areas, following the logic of trabecular bone.</p></div>
-    </article>
 </section>
 
 <section class="wrap more" id="mas" aria-labelledby="more-h">
   <h2 id="more-h" class="wide rvh">More projects</h2>
   <div class="cards">
+    <a class="card" href="/projects/mecanismo-dosificador"><span class="im "><img src="/img/qiub-01.webp?v=0a2e8518" alt="" loading="lazy" decoding="async"></span><span class="n">Dosing mechanism</span><span class="r">Mechanism · tolerances and FDM</span><span class="d">A cap that doses spices in 120° clicks, no shaking needed.</span></a>
+    <a class="card" href="/projects/ovum-g1"><span class="im "><img src="/img/ovum-g1-02.webp?v=03dfed15" alt="" loading="lazy" decoding="async"></span><span class="n">OVUM G-1</span><span class="r">Material · topology optimisation</span><span class="d">Ultralight frames made from an eggshell-based biomaterial.</span></a>
     <a class="card" href="/projects/belug-04-concepto"><span class="im "><img src="/img/belug-04-02.webp?v=3b2305e3" alt="" loading="lazy" decoding="async"></span><span class="n">BeluG-04 (concept)</span><span class="r">Concept · form and propulsion</span><span class="d">Concept drone with toroidal propellers and a continuous-body shell.</span></a>
     <a class="card" href="/projects/bmw-m6-concept"><span class="im "><img src="/img/bmw-m6-concept-02.webp?v=da80ae3f" alt="" loading="lazy" decoding="async"></span><span class="n">BMW M6 concept</span><span class="r">Surfaces · CATIA V5</span><span class="d">Brand research and a 3D model of a new M6 in CATIA V5, surface by surface.</span></a>
     <a class="card" href="/projects/mies"><span class="im wh"><img src="/img/mies-02.webp?v=49a76eb4" alt="" loading="lazy" decoding="async"></span><span class="n">MIES</span><span class="r">Modular furniture · assembly</span><span class="d">Modular furniture: the cereal stalk turned into an aluminium pillar.</span></a>
@@ -631,7 +613,9 @@ const modelDesc = p => (p.model && p.model.desc) || [p.tagline, p.caso && p.caso
 function m3d(p, id) {
   return `<div class="m3d ${p.coverKind !== 'photo' ? 'wh' : ''}" id="${id}" data-slug="${esc(p.slug)}"><img src="${esc(p.cover.src)}" alt="${esc(short(p.name))}" loading="lazy" decoding="async">${prov(p.prov)}${p.model && id !== 'm3v' ? `<button type="button" class="ld" aria-describedby="${id}-d">${t('load3d')}</button>` : ''}</div>`;
 }
-const FLAG = () => P.filter(p => p.caso), REST = () => P.filter(p => !p.caso);
+// casos principales de la portada, elegidos por Óscar; el resto va en «Más proyectos» y conserva su caso en la página
+const MAIN = ['belug-04', 'origon', 'dron-generativo', 'zaiclop'];
+const FLAG = () => P.filter(p => MAIN.includes(p.slug)), REST = () => P.filter(p => !MAIN.includes(p.slug));
 function home() {
   const ord = [...FLAG(), ...REST()];
   const ix = ord.map((p, i) => `

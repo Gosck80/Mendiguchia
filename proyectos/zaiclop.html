@@ -133,7 +133,7 @@ p,h1,h2,h3,figure{margin:0}
 .mdesc{font-size:15px;color:var(--ink-2);margin-top:12px}
 
 /* Fichas breves */
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px}
 @media(min-width:900px){.cards:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
 .card{text-decoration:none;display:flex;flex-direction:column;gap:12px}
 .card .im{aspect-ratio:4/3;overflow:hidden;background:var(--paper-2)}
@@ -550,7 +550,9 @@ const modelDesc = p => (p.model && p.model.desc) || [p.tagline, p.caso && p.caso
 function m3d(p, id) {
   return `<div class="m3d ${p.coverKind !== 'photo' ? 'wh' : ''}" id="${id}" data-slug="${esc(p.slug)}"><img src="${esc(p.cover.src)}" alt="${esc(short(p.name))}" loading="lazy" decoding="async">${prov(p.prov)}${p.model && id !== 'm3v' ? `<button type="button" class="ld" aria-describedby="${id}-d">${t('load3d')}</button>` : ''}</div>`;
 }
-const FLAG = () => P.filter(p => p.caso), REST = () => P.filter(p => !p.caso);
+// casos principales de la portada, elegidos por Óscar; el resto va en «Más proyectos» y conserva su caso en la página
+const MAIN = ['belug-04', 'origon', 'dron-generativo', 'zaiclop'];
+const FLAG = () => P.filter(p => MAIN.includes(p.slug)), REST = () => P.filter(p => !MAIN.includes(p.slug));
 function home() {
   const ord = [...FLAG(), ...REST()];
   const ix = ord.map((p, i) => `
