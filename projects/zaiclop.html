@@ -798,13 +798,16 @@ function mountModel(box, focus) {
   else homeViewer(v, p, box);
   if (focus) setTimeout(() => v.focus(), 50);
 }
+// en la portada solo se puede alejar un 20 % respecto al encuadre de cada vista
+const tope = o => 'auto 172deg ' + o.split(' ')[2].replace(/[\d.]+/, x => +(x * 1.2).toFixed(3));
 function homeViewer(v, p, box) {
+  v.setAttribute('max-camera-orbit', tope(p.model.orbit));
   const row = box.parentElement.querySelector('.hcomp'); if (!row) return;
   // botones nuevos en cada carga: así no quedan órdenes del visor anterior
   const nw = row.cloneNode(true); row.replaceWith(nw);
   const bs = [...nw.querySelectorAll('button')];
   bs.forEach(b => b.addEventListener('click', () => v.setAttribute('interaction-prompt', 'none')));   // el aviso de arrastrar balancea la cámara
-  if (p.model.ctl) robot(v, bs); else modos(v, { ...p.model, modes: homeModes(p) }, bs, [], () => 0);
+  if (p.model.ctl) robot(v, bs); else modos(v, { ...p.model, modes: homeModes(p), tope }, bs, [], () => 0);
 }
 function unmountModel(box) {
   const v = box.querySelector('model-viewer'); if (v) v.remove();
@@ -911,8 +914,9 @@ function modos(v, m, bs, leg, lejos) {
   let cur = null, sig = null, now = 0, dir = 1, raf = 0;
   v.minCameraOrbit = 'auto 8deg .2m';
   const pinta = () => { bs.forEach(b => { const on = !!(sig || (dir > 0 && cur)) && (sig || cur).k === b.dataset.mode; b.setAttribute('aria-pressed', on); b.textContent = t(b.dataset.mode + (on ? 'Close' : 'Open')); }); };
-  const camara = () => { const x = sig || (dir > 0 ? cur : null), far = lejos(); v.maxCameraOrbit = 'auto 172deg 14m';
+  const camara = () => { const x = sig || (dir > 0 ? cur : null), far = lejos(); if (!m.tope) v.maxCameraOrbit = 'auto 172deg 14m';
     v.dataset.or = x && x.orbit ? x.orbit[far] : x && far ? m.orbit.replace(/[\d.]+%$/, q => parseFloat(q) * m.pull + '%') : ''; v.dataset.tg = x && x.target || '';
+    if (m.tope) v.maxCameraOrbit = m.tope(v.dataset.or || m.orbit);
     v.cameraOrbit = v.dataset.or || m.orbit; v.cameraTarget = v.dataset.tg || 'auto auto auto'; v.fieldOfView = 'auto'; };
   const nombres = on => { v.classList.toggle('el', on); leg.forEach(x => x.hidden = !on); };
   document.querySelectorAll('.vside li').forEach((li, i) => ['mouseenter', 'mouseleave'].forEach(e => li.addEventListener(e, () => v.querySelectorAll('.hs')[i].classList.toggle('act', e === 'mouseenter'))));
