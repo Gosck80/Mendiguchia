@@ -2,7 +2,7 @@
 
 Uso: python3 modelo.py <carpeta con ensamblaje.json> <carpeta con los .glb de cada STEP> <salida.glb>
 Los .glb salen de los STEP de Fusion con cascadio (0,15 mm de flecha y 0,35 rad; la silla, 0,6 mm y 0,5 rad).
-La animación «vistas» lleva un tramo por botón del visor (TRAMOS); cada tramo empieza con todo montado.
+La animación «vistas» lleva un tramo por botón del visor (TRAMOS); cada tramo empieza con la base sola montada.
 Después: npx gltf-transform meshopt salida.glb models/origon.glb
 Las cabezas del anclaje están modeladas en posición anclada; la libre se deduce de la
 leva: carro 17 mm arriba, cabezas a -90° y cremallera 6,3 mm atrás.
@@ -121,7 +121,7 @@ for x0, x1, z0, z1 in ((-20, 20, -22, -16), (-20, -14, -16, -8), (14, 20, -16, -
 # ---------- animación (segundos; alturas de despiece en m)
 S = lambda k: k * k * (3 - 2 * k)
 HZ = 20
-TRAMOS = {'despiece': (0, 2), 'carcasa': (3, 3.1), 'anclaje': (4, 9), 'traccion': (10, 10.1), 'silla': (11, 19)}
+TRAMOS = {'despiece': (0, 2), 'carcasa': (3, 3.1), 'anclaje': (4, 8), 'traccion': (10, 10.1), 'silla': (11, 19)}
 t = np.arange(0, 19.5 + 1e-6, 1 / HZ)      # medio segundo de margen: en el final exacto, el visor vuelve a cero
 
 
@@ -147,8 +147,8 @@ def oculta(*nombres):
 
 sube = lambda h: np.where(t < 2.5, tramo([(0, 0), (2, h)]), 0)
 # anclaje: gira las cabezas a libre, sube el carro, lo baja y vuelve a trabar bajo los labios
-libre_g = tramo([(4.8, 0), (5.5, 1), (7.9, 1), (8.7, 0)])        # 1 = cabezas alineadas
-libre_z = tramo([(5.5, 0), (6.3, 1), (7.1, 1), (7.9, 0)])        # 1 = carro arriba
+libre_g = tramo([(4.05, 0), (4.75, 1), (7.15, 1), (7.95, 0)])        # 1 = cabezas alineadas
+libre_z = tramo([(4.75, 0), (5.55, 1), (6.35, 1), (7.15, 0)])        # 1 = carro arriba
 # silla: cinco segundos en uso, después cabecero y asiento
 giro = {'cabecero': tramo([(16, 0), (17.4, np.radians(167))]), 'asiento': tramo([(17.4, 0), (18.8, -np.pi / 2)])}
 MOV = {'ancla': sube(.10), 'traccion': sube(.21), 'chasis': sube(.29), 'aro': sube(.43), 'tapa': sube(.49), 'columna': sube(.53)}
@@ -156,7 +156,7 @@ VIS = {
     'ancla': oculta('traccion'), 'carril': oculta('traccion'), 'traccion': oculta('anclaje'),
     'chasis': oculta('anclaje', 'traccion'), 'columna': oculta('anclaje', 'traccion'),
     'aro': oculta('carcasa', 'anclaje', 'traccion'), 'tapa': oculta('carcasa', 'anclaje', 'traccion'),
-    'silla': oculta('despiece', 'carcasa', 'anclaje', 'traccion'),
+    'silla': 1.0001 - oculta('silla'),                      # solo sale en su tramo
 }
 nodos = ['carril', 'ancla', 'traccion', 'chasis', 'aro', 'tapa', 'columna', 'silla', 'asiento', 'cabecero', 'carro', 'cremallera', 'leva'] + [f'cabeza{i}' for i in range(1, 5)]
 PADRE = {'carro': 'ancla', 'leva': 'ancla', 'cremallera': 'carro', 'asiento': 'silla', 'cabecero': 'silla', **{f'cabeza{i}': 'carro' for i in range(1, 5)}}
@@ -193,7 +193,7 @@ for nodo in nodos:
         prims.append({'attributes': {'POSITION': dato(V, 'VEC3', 5126, True, 34962), 'NORMAL': dato(N, 'VEC3', 5126, target=34962)},
                       'indices': dato(np.vstack(F).astype('<u4').ravel(), 'SCALAR', 5125, target=34963), 'material': mats.index(mat)})
     g['meshes'].append({'name': nodo, 'primitives': prims})
-    g['nodes'].append({'name': nodo, 'mesh': len(g['meshes']) - 1, 'translation': (YUP @ p0).tolist()})
+    g['nodes'].append({'name': nodo, 'mesh': len(g['meshes']) - 1, 'translation': (YUP @ p0).tolist(), **({'scale': [1e-4] * 3} if nodo == 'silla' else {})})
 for h, p in PADRE.items():
     g['nodes'][nodos.index(p)].setdefault('children', []).append(nodos.index(h))
 g['scenes'] = [{'nodes': [i for i, n in enumerate(nodos) if n not in PADRE]}]
