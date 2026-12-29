@@ -34,6 +34,7 @@ s = abre(F05)
 for i, x in enumerate((0, 615, 1230), 1):
     guarda(f'anclaje-{i}', s.crop((x, 0, x + 575, 700)), 575, 90)
 for n, h in (('vag-001', '004'), ('vag-014', '017'), ('mon-001', '025'), ('mon-110', '040'),
+             ('mon-305', '047'), ('mon-404', '055'), ('mon-406', '057'), ('mon-504', '061'),
              ('bas-001', '106'), ('bas-003', '126'), ('sil-100', '133')):
     guarda(f'plano-{n}', abre(f'{P}/hp-{h}.png'), 2400, 88)
 guarda('explosion-coche', abre(f'{X}/_3000px/E00_coche_explosionado_fases_v2.png'), 2000)
