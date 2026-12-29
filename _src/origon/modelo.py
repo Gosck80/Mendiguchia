@@ -1,7 +1,8 @@
-"""Genera models/origon.glb: base robótica, anclaje y columna de la silla de ORIGON.
+"""Genera models/origon.glb: base robótica, anclaje, tracción y columna de ORIGON, con la silla traslúcida.
 
 Uso: python3 modelo.py <carpeta con ensamblaje.json> <carpeta con los .glb de cada STEP> <salida.glb>
-Los .glb salen de los STEP de Fusion con cascadio (0,15 mm de flecha, 0,35 rad).
+Los .glb salen de los STEP de Fusion con cascadio (0,15 mm de flecha y 0,35 rad; la silla, 0,6 mm y 0,5 rad).
+La animación «vistas» lleva un tramo por botón del visor (TRAMOS); cada tramo empieza con todo montado.
 Después: npx gltf-transform meshopt salida.glb models/origon.glb
 Las cabezas del anclaje están modeladas en posición anclada; la libre se deduce de la
 leva: carro 17 mm arriba, cabezas a -90° y cremallera 6,3 mm atrás.
@@ -24,14 +25,15 @@ MAT = {
     'motor':    ((.30, .31, .33), .35, .8),
     'pcb':      ((.03, .16, .12), .5, 0),
     'condensador': ((.07, .14, .26), .45, .1),
+    'silla':    ((.10, .27, .62), .55, 0, .30),
     'carril':   ((.55, .58, .62), .35, .3, .42),
 }
 # prefijo -> (nodo, material)
 GRUPO = {
-    'P01': ('chasis', 'aluminio'), 'P02': ('chasis', 'aluminio'), 'P03': ('chasis', 'aluminio'),
-    'P04': ('chasis', 'acero'), 'P07': ('chasis', 'aluminio'), 'C01': ('chasis', 'poliuretano'),
-    'C02': ('chasis', 'acero'), 'C04': ('chasis', 'aluminio'), 'C05': ('chasis', 'goma'),
-    'C06': ('chasis', 'motor'), 'C07_2': ('chasis', 'poliuretano'), 'C07': ('chasis', 'acero'),
+    'P01': ('chasis', 'aluminio'), 'P02': ('traccion', 'aluminio'), 'P03': ('traccion', 'aluminio'),
+    'P04': ('traccion', 'acero'), 'P07': ('traccion', 'aluminio'), 'C01': ('traccion', 'poliuretano'),
+    'C02': ('traccion', 'acero'), 'C04': ('traccion', 'aluminio'), 'C05': ('traccion', 'goma'),
+    'C06': ('traccion', 'motor'), 'C07_2': ('traccion', 'poliuretano'), 'C07': ('traccion', 'acero'),
     'T01': ('chasis', 'acero'), 'T04': ('chasis', 'acero'), 'E01': ('chasis', 'pcb'),
     'E02': ('chasis', 'pcb'), 'E03': ('chasis', 'pcb'), 'E04': ('chasis', 'condensador'),
     'E06': ('chasis', 'negro'), 'P12': ('chasis', 'aluminio'),
@@ -45,6 +47,9 @@ GRUPO = {
     'A09': ('ancla', 'negro'), 'A15': ('ancla', 'acero'), 'A13': ('ancla', 'acero'),
     'A05': ('carro', 'aluminio'), 'A12': ('carro', 'poliuretano'),
     'A04': ('cremallera', 'acero'), 'A08': ('leva', 'aluminio'),
+    'P05': ('traccion', 'aluminio'), 'P06': ('traccion', 'acero'),
+    'Bas': ('silla', 'silla'), 'Her': ('silla', 'silla'), 'Cub': ('silla', 'silla'), 'Res': ('silla', 'silla'), 'emb': ('silla', 'silla'),
+    'Bis': ('silla', 'silla'), 'Asi': ('asiento', 'silla'), 'FOA': ('silla', 'silla'), 'Cab': ('cabecero', 'silla'),
     'A03': ('cabeza', 'cabezas'), 'A17': ('cabeza', 'acero'),
 }
 YUP = np.array([[1, 0, 0], [0, 0, 1], [0, -1, 0]], float)
@@ -91,7 +96,17 @@ for o in json.load(open(os.path.join(src, 'ensamblaje.json')))['occs']:
         i = int(np.argmin([abs(c[1] - y * MM) for y in (-51, -24, 24, 51)]))
         nodo = f'cabeza{i + 1}'
         pivote[nodo] = np.array([0, (-51, -24, 24, 51)[i] * MM, 0])
+    if clave == 'FOA':                                   # espuma del asiento (gira) y del respaldo (fija)
+        z = v[caras.ravel(), 2].reshape(-1, 3).mean(1)
+        for q, dest in ((z < .5, 'asiento'), (z >= .5, 'silla')):
+            i = caras[q].ravel()
+            mete(dest, mat, v[i], n[i], np.arange(len(i)).reshape(-1, 3))
+        continue
+    if clave == 'Her':                                   # eje de giro del asiento
+        pivote['asiento'] = np.array([0, *((v.min(0) + v.max(0)) / 2)[1:]])
     mete(nodo, mat, v, n, caras)
+pivote['cabecero'] = np.array([0, .2235, 1.036])         # eje de la bisagra oculta
+print('eje del asiento', pivote['asiento'])
 
 # Carril de 40 x 22 (plano ORG-MON-104): boca de 8, alojamiento de 28 x 8 bajo labios de 8 mm
 def caja(x0, x1, z0, z1, L=.3):
@@ -106,8 +121,8 @@ for x0, x1, z0, z1 in ((-20, 20, -22, -16), (-20, -14, -16, -8), (14, 20, -16, -
 # ---------- animación (segundos; alturas de despiece en m)
 S = lambda k: k * k * (3 - 2 * k)
 HZ = 20
-FIN = 9.0
-t = np.arange(0, FIN + 1e-6, 1 / HZ)
+TRAMOS = {'despiece': (0, 2), 'carcasa': (3, 3.1), 'anclaje': (4, 9), 'traccion': (10, 10.1), 'silla': (11, 19)}
+t = np.arange(0, 19.5 + 1e-6, 1 / HZ)      # medio segundo de margen: en el final exacto, el visor vuelve a cero
 
 
 def tramo(pts):
@@ -121,19 +136,30 @@ def tramo(pts):
     return out
 
 
-def sube(h, baja0, baja1):
-    return tramo([(0, 0), (.5, 0), (2.3, h), (baja0, h), (baja1, 0)])
+def oculta(*nombres):
+    """1 visible, casi 0 oculto durante los tramos dados (tras su primer instante)."""
+    out = np.ones_like(t)
+    for q in nombres:
+        a, b = TRAMOS[q]
+        out[(t > a + 1e-6) & (t < b + .5)] = 1e-4
+    return out
 
 
-# Con todo desmontado, el anclaje se posa en el carril, inserta las cabezas y las gira
-libre_z = tramo([(0, 0), (.5, 0), (1.5, 1), (4.0, 1), (4.8, 0)])       # 1 = carro arriba
-libre_g = tramo([(0, 0), (.5, 0), (1.0, 1), (4.8, 1), (5.6, 0)])       # 1 = cabezas alineadas
-MOV = {
-    'ancla': sube(.10, 3.0, 4.0), 'chasis': sube(.21, 5.7, 6.7), 'aro': sube(.35, 6.3, 7.3),
-    'tapa': sube(.41, 6.6, 7.6), 'columna': sube(.45, 7.2, 8.4),
+sube = lambda h: np.where(t < 2.5, tramo([(0, 0), (2, h)]), 0)
+# anclaje: gira las cabezas a libre, sube el carro, lo baja y vuelve a trabar bajo los labios
+libre_g = tramo([(4.8, 0), (5.5, 1), (7.9, 1), (8.7, 0)])        # 1 = cabezas alineadas
+libre_z = tramo([(5.5, 0), (6.3, 1), (7.1, 1), (7.9, 0)])        # 1 = carro arriba
+# silla: cinco segundos en uso, después cabecero y asiento
+giro = {'cabecero': tramo([(16, 0), (17.4, np.radians(167))]), 'asiento': tramo([(17.4, 0), (18.8, -np.pi / 2)])}
+MOV = {'ancla': sube(.10), 'traccion': sube(.21), 'chasis': sube(.29), 'aro': sube(.43), 'tapa': sube(.49), 'columna': sube(.53)}
+VIS = {
+    'ancla': oculta('traccion'), 'carril': oculta('traccion'), 'traccion': oculta('anclaje'),
+    'chasis': oculta('anclaje', 'traccion'), 'columna': oculta('anclaje', 'traccion'),
+    'aro': oculta('carcasa', 'anclaje', 'traccion'), 'tapa': oculta('carcasa', 'anclaje', 'traccion'),
+    'silla': oculta('despiece', 'carcasa', 'anclaje', 'traccion'),
 }
-nodos = ['carril', 'ancla', 'chasis', 'aro', 'tapa', 'columna', 'carro', 'cremallera', 'leva'] + [f'cabeza{i}' for i in range(1, 5)]
-PADRE = {'carro': 'ancla', 'leva': 'ancla', 'cremallera': 'carro', **{f'cabeza{i}': 'carro' for i in range(1, 5)}}
+nodos = ['carril', 'ancla', 'traccion', 'chasis', 'aro', 'tapa', 'columna', 'silla', 'asiento', 'cabecero', 'carro', 'cremallera', 'leva'] + [f'cabeza{i}' for i in range(1, 5)]
+PADRE = {'carro': 'ancla', 'leva': 'ancla', 'cremallera': 'carro', 'asiento': 'silla', 'cabecero': 'silla', **{f'cabeza{i}': 'carro' for i in range(1, 5)}}
 
 # ---------- escritura del GLB
 buf, vistas, acc = bytearray(), [], []
@@ -173,7 +199,7 @@ for h, p in PADRE.items():
 g['scenes'] = [{'nodes': [i for i, n in enumerate(nodos) if n not in PADRE]}]
 
 ti = dato(t.astype('<f4'), 'SCALAR', 5126, True)
-an = {'name': 'despiece', 'samplers': [], 'channels': []}
+an = {'name': 'vistas', 'samplers': [], 'channels': []}
 
 
 def canal(nodo, ruta, a, tipo):
@@ -183,6 +209,8 @@ def canal(nodo, ruta, a, tipo):
 
 O = np.zeros_like(t)
 for n, y in MOV.items(): canal(n, 'translation', np.c_[O, y, O], 'VEC3')
+for n, y in VIS.items(): canal(n, 'scale', np.c_[y, y, y], 'VEC3')
+for n, a in giro.items(): canal(n, 'rotation', np.c_[np.sin(a / 2), O, O, np.cos(a / 2)], 'VEC4')
 canal('carro', 'translation', np.c_[O, .017 * libre_z, O], 'VEC3')
 canal('cremallera', 'translation', np.c_[O, O, -.0063 * libre_g], 'VEC3')
 canal('leva', 'translation', np.c_[O, O, -.017 * libre_z - .0063 * libre_g], 'VEC3')

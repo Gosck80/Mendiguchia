@@ -24,7 +24,7 @@ def asset_url(path):
     return '%s?v=%s' % (path, ver(path))
 def assets(s):
     # rutas absolutas y versión en cada archivo, porque /img y /models se cachean un año
-    s = re.sub(r"/assets/vendor/([\w.]+\.js)", lambda m: asset_url('/assets/vendor/' + m.group(1)), s)
+    s = re.sub(r"/assets/vendor/([\w.]+\.js)(?!\?)", lambda m: asset_url('/assets/vendor/' + m.group(1)), s)
     s = s.replace("const PATHS = false;", "const PATHS = true;").replace("const IMG = s => 'img/' + s;", "const IMG = s => '/img/' + s;")
     s = re.sub(r"IMG\('([^']+)'\)", lambda m: "'%s'" % asset_url('/img/' + web(m.group(1))), s)
     s = re.sub(r"(['\"])(?:/)?models/([\w-]+)\.glb(?:\.wasm)?\1", lambda m: "%s/models/%s.glb?v=%s%s" % (m.group(1), m.group(2), ver('/models/%s.glb' % m.group(2)), m.group(1)), s)

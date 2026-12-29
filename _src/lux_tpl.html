@@ -181,6 +181,15 @@ p,h1,h2,h3,figure{margin:0}
 .vbox model-viewer{display:block;width:100%;height:min(70svh,740px);background:transparent;--poster-color:transparent;cursor:grab}
 .vbox .m3d{aspect-ratio:auto;height:min(70svh,740px)}
 @media(max-width:899px){.vbox model-viewer,.vbox .m3d{height:62svh}.vcomp button{min-height:40px;padding:0 14px;font-size:14px}}
+.tbox{position:relative;background:var(--paper-2);height:min(78svh,820px);overflow:hidden}.tbox>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tbox.on>img{display:none}
+.tbox canvas:focus-visible{outline:3px solid var(--signal);outline-offset:-3px}
+.tbox .ld{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-height:52px;padding:0 28px;border:0;border-radius:999px;background:var(--ink);color:var(--paper);font:600 16px var(--f);cursor:pointer}.tbox .ld:hover{background:var(--signal);color:var(--ink)}.tbox.busy .ld,.tbox.on .ld{display:none}
+.tst{position:absolute;left:max(20px,env(safe-area-inset-left,0px));top:20px;margin:0;padding:8px 16px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:15px}.tst:empty{display:none}
+.tbox .vbtn{display:none}.tbox.on .vbtn{display:flex}.tbox .vbtn button{touch-action:none;user-select:none;-webkit-user-select:none}
+.tcfg{display:flex;gap:8px;flex-wrap:wrap;padding:20px max(20px,env(safe-area-inset-left,0px)) 0}
+.tcfg button{flex:none;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(11,12,13,.25);background:transparent;color:var(--ink);font:600 15px var(--f);cursor:pointer}.tcfg button:hover{border-color:var(--ink)}.tcfg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+@media(max-width:899px){.tbox{height:66svh}.tcfg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.tcfg::-webkit-scrollbar{display:none}}
+@media(max-width:899px){.vbox:has(.many){display:flex;flex-direction:column}.many .vcomp{width:100%;display:none;grid-template-columns:1fr 1fr}.viewer.on .many .vcomp{display:grid}.vtools.many{position:static;order:-1;padding:16px 20px 0}}
 .vbox .vbtn{display:none}.vbox.on .vbtn{display:flex}
 .vcomp,.vctl,.vanim{display:none}.viewer.on .vcomp,.viewer.on .vanim{display:flex}
 .vbox model-viewer:active{cursor:grabbing}
@@ -368,7 +377,7 @@ const UI = {
     see: 'Ver proyecto', workP: 'Siete proyectos. Los tres primeros, contados como casos: problema, restricciones, decisiones y lo que se validó.',
     lede: 'Estudiante de 4.º de Ingeniería en Diseño Industrial y Desarrollo de Producto (UVa). Diseño paramétrico, GD&T, DFM/DFA y prototipado propio en FDM y SLA.',
     seeWork: 'Ver proyectos', colP: 'Proyecto', colR: 'Reto', colD: 'Resultado', caseTag: 'Caso', cases: 'Casos', more: 'Más proyectos', readCase: 'Leer el caso completo',
-    pending: 'Pendiente', exOpen: 'Ver explosionado', exClose: 'Ensamblar', lidOpen: 'Abrir carcasa', lidClose: 'Cerrar carcasa', elOpen: 'Ver electrónica', elClose: 'Ver dron completo', load3d: 'Ver en 3D', bandL: 'Flujo alrededor del cabezal de BeluG-04, en planta', bandP: 'Flujo alrededor del cabezal, en planta. Líneas calculadas con flujo potencial 2D, sin viscosidad ni hélices. La estela es ilustrativa.', anim: 'Ver animación', caseH: 'El caso',
+    pending: 'Pendiente', shOpen: 'Ocultar carcasa', shClose: 'Mostrar carcasa', ancOpen: 'Solo anclaje', ancClose: 'Ver todo', trcOpen: 'Solo tracción', trcClose: 'Ver todo', sitOpen: 'Silla completa', sitClose: 'Desplegar silla', fwd: 'Avanzar', bwd: 'Retroceder', ldM: 'Cargando', mov: 'Las sillas se están recolocando', no3d: 'Este dispositivo no puede mostrar el modelo 3D.', exOpen: 'Ver explosionado', exClose: 'Ensamblar', lidOpen: 'Abrir carcasa', lidClose: 'Cerrar carcasa', elOpen: 'Ver electrónica', elClose: 'Ver dron completo', load3d: 'Ver en 3D', bandL: 'Flujo alrededor del cabezal de BeluG-04, en planta', bandP: 'Flujo alrededor del cabezal, en planta. Líneas calculadas con flujo potencial 2D, sin viscosidad ni hélices. La estela es ilustrativa.', anim: 'Ver animación', caseH: 'El caso',
     f_problema: 'Problema', f_restriccion: 'Restricciones', f_decision: 'Decisión clave', f_descartado: 'Alternativa descartada', f_iteracion: 'Iteración', f_validacion: 'Validación', f_aprendizaje: 'Aprendizaje',
     say: 'Diseño cruzando disciplinas: mecánica, fabricación, materiales, electrónica y uso. Mi trabajo es que encajen entre sí para llegar al mejor resultado: tolerancias, montaje, material y coste se deciden junto con la forma, y cada proyecto termina en una pieza que se puede montar, probar y medir.',
     ab1h: 'Proyectos con proyección física', ab1: 'Pensados para usarse, no solo para enseñarse:', ab1l: [['zaiclop', 'un cuadrúpedo que reutiliza la electrónica de un robot educativo'], ['dron-generativo', 'un chasis de dron de 28,2 g impreso en ASA'], ['ingenieria-inversa', 'una pieza descatalogada rehecha desde el calibre']],
@@ -382,7 +391,7 @@ const UI = {
     see: 'View project', workP: 'Seven projects. The first three are told as case studies: problem, constraints, decisions and what was validated.',
     lede: 'Fourth-year student of Industrial Design and Product Development Engineering (University of Valladolid). Parametric design, GD&T, DFM/DFA and in-house prototyping in FDM and SLA.',
     seeWork: 'See projects', colP: 'Project', colR: 'Challenge', colD: 'Outcome', caseTag: 'Case', cases: 'Case studies', more: 'More projects', readCase: 'Read the full case',
-    pending: 'Pending', exOpen: 'Exploded view', exClose: 'Assemble', lidOpen: 'Open the shell', lidClose: 'Close the shell', elOpen: 'See the electronics', elClose: 'See the whole drone', load3d: 'View in 3D', bandL: 'Flow around the BeluG-04 head, top view', bandP: 'Flow around the head, top view. Streamlines computed with 2D potential flow, without viscosity or propellers. The wake is illustrative.', anim: 'Play animation', caseH: 'The case',
+    pending: 'Pending', shOpen: 'Hide shell', shClose: 'Show shell', ancOpen: 'Anchor only', ancClose: 'Show everything', trcOpen: 'Drive only', trcClose: 'Show everything', sitOpen: 'Full chair', sitClose: 'Unfold chair', fwd: 'Forward', bwd: 'Back', ldM: 'Loading', mov: 'The chairs are moving to their places', no3d: 'This device cannot show the 3D model.', exOpen: 'Exploded view', exClose: 'Assemble', lidOpen: 'Open the shell', lidClose: 'Close the shell', elOpen: 'See the electronics', elClose: 'See the whole drone', load3d: 'View in 3D', bandL: 'Flow around the BeluG-04 head, top view', bandP: 'Flow around the head, top view. Streamlines computed with 2D potential flow, without viscosity or propellers. The wake is illustrative.', anim: 'Play animation', caseH: 'The case',
     f_problema: 'Problem', f_restriccion: 'Constraints', f_decision: 'Key decision', f_descartado: 'Rejected alternative', f_iteracion: 'Iteration', f_validacion: 'Validation', f_aprendizaje: 'Learning',
     say: 'I design across disciplines: mechanics, manufacturing, materials, electronics and use. My job is to make them fit together for the best result: tolerances, assembly, material and cost are decided together with the form, and every project ends in a part that can be assembled, tested and measured.',
     ab1h: 'Projects with a physical outcome', ab1: 'Made to be used, not just shown:', ab1l: [['zaiclop', 'a quadruped that reuses the electronics of an educational robot'], ['dron-generativo', 'a 28.2 g drone frame printed in ASA'], ['ingenieria-inversa', 'a discontinued part remade from calliper measurements']],
@@ -573,6 +582,13 @@ function block(b) {
   }
   if (b.type === 'table') return `<section class="wrap blk"><div class="tx2"><h2 class="wide rvh">${esc(b.title)}</h2><div class="body rv"><div class="tblw"><table><thead><tr>${b.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${b.note ? `<p style="font-size:15px;color:var(--ink-2)">${esc(b.note)}</p>` : ''}</div></div></section>`;
   if (b.type === 'video') return `<section class="wrap blk"><figure class="fig full"><video class="vid" controls playsinline preload="none" width="${b.w}" height="${b.h}" poster="${esc(b.poster)}" src="${esc(b.src)}" aria-label="${esc(b.cap)}"></video><figcaption>${esc(b.cap)}</figcaption></figure></section>`;
+  if (b.type === 'tour') return `<section class="viewer tour" id="${b.id}" aria-labelledby="${b.id}-h" data-tour="${esc(JSON.stringify({ js: b.js, glb: b.glb, tex: b.tex, k: b.modes[0][0] }))}">
+       <div class="wrap vtop"><h2 id="${b.id}-h" class="wide rvh">${esc(b.title)}</h2><p>${esc(b.lead)}</p></div>
+       <div class="tbox"><img src="${esc(b.poster)}" alt="" loading="lazy" decoding="async"><button type="button" class="ld">${esc(b.enter)}</button><p class="tst" role="status"></p>
+         <div class="vbtn"><button type="button" class="txt" data-w="1">${t('fwd')}</button><button type="button" class="txt" data-w="-1">${t('bwd')}</button><button type="button" class="txt" data-w="0">${t('center')}</button></div></div>
+       <div class="tcfg" role="group" aria-label="${esc(b.group)}">${b.modes.map(([k, l], i) => `<button type="button" data-k="${k}" aria-pressed="${i ? 'false' : 'true'}">${esc(l)}</button>`).join('')}</div>
+       <p class="wrap mdesc">${esc(b.desc)}</p>
+     </section>`;
   if (b.type === 'steps') return `<section class="wrap blk"><div class="steps"><div style="display:flex;flex-direction:column;gap:32px"><h2 class="wide rvh" style="font-size:clamp(40px,4.6vw,84px)">${esc(b.title)}</h2><ol class="rv">${b.items.map(t => `<li><span>${esc(t)}</span></li>`).join('')}</ol></div>${fig(b.image)}</div></section>`;
   return '';
 }
@@ -588,7 +604,7 @@ function project(p) {
      <section class="viewer" id="visor" aria-labelledby="vw-h">
        <div class="wrap vtop"><h2 id="vw-h" class="wide rvh">${t('explore')}</h2><p>${t('exploreP')}</p></div>
        <div class="vbox">${m3d(p, 'm3v')}
-       <div class="vtools">
+       <div class="vtools${p.model.modes && p.model.modes.length > 3 ? ' many' : ''}">
        ${anim && p.model.modes ? `<div class="vcomp vanim">${p.model.modes.map(x => `<button type="button" data-mode="${x.k}" aria-pressed="false">${t(x.k + 'Open')}</button>`).join('')}</div>` : anim ? `<div class="vcomp vanim"><button type="button" data-anim="1" aria-pressed="false">${t(p.model.open ? 'exOpen' : 'anim')}</button></div>` : ''}
        ${p.model.comps ? `<div class="vcomp" role="group" aria-label="${t('comps')}">${p.model.comps.map(([t, f, r], k) => `<button type="button" data-src="${esc(f)}" data-r="${r}" aria-pressed="${k ? 'false' : 'true'}">${esc(t)}</button>`).join('')}</div>` : ''}
        ${p.model.ctl ? `<div class="vcomp vctl" role="group" aria-label="${t('ctl')}">${p.model.ctl.map(([k, l]) => `<button type="button" data-act="${esc(k)}" aria-pressed="false">${esc(l)}</button>`).join('')}</div>` : ''}
@@ -723,6 +739,35 @@ function autoMount() {
   if (box) (self.requestIdleCallback || (f => setTimeout(f, 200)))(() => mountModel(box), { timeout: 1200 });
   if (band) near.observe(band);
 }
+/* Recorrido por el interior (ORIGON): three.js y sus modelos se cargan al acercarse; en táctil, al pulsar */
+let tourSeen = null;
+function tour() {
+  if (tourSeen) tourSeen.disconnect(); tourSeen = null;
+  const sec = document.querySelector('[data-tour]'); if (!sec || typeof sec.dataset.tour !== 'string') return;
+  const box = sec.querySelector('.tbox'), st = sec.querySelector('.tst'), bs = [...sec.querySelectorAll('.tcfg button')], o = JSON.parse(sec.dataset.tour);
+  let api = null, busy = false, want = o.k, tm = 0;
+  const mark = k => bs.forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+  const start = async focus => {
+    if (busy || api) return; busy = true; box.classList.add('busy'); st.textContent = t('ldM') + '…';
+    try {
+      const mod = await import(new URL(o.js, document.baseURI).href);
+      const x = await mod.mount(box, { ...o, k: want, label: sec.querySelector('h2').textContent, onProgress: p => { st.textContent = `${t('ldM')} ${Math.round(p * 100)} %`; } });
+      if (!sec.isConnected) return x.dispose();
+      api = x; box.classList.add('on'); st.textContent = ''; if (want !== api.state.cur) pick(want); if (focus) box.querySelector('canvas').focus({ preventScroll: true });
+    } catch (e) { console.warn(e); st.textContent = t('no3d'); }
+    busy = false;
+  };
+  const pick = k => { want = k; mark(k); if (!api) return start(); api.go(k); clearInterval(tm); if (api.state.busy) { st.textContent = t('mov'); tm = setInterval(() => { if (!api.state.busy) { clearInterval(tm); st.textContent = ''; } }, 200); } else st.textContent = ''; };
+  bs.forEach(b => b.addEventListener('click', () => pick(b.dataset.k)));
+  sec.querySelector('.ld').addEventListener('click', () => start(true));
+  sec.querySelectorAll('[data-w]').forEach(b => { const d = +b.dataset.w, stop = () => api && api.walk(0);
+    if (!d) return b.addEventListener('click', () => api && api.reset());
+    b.addEventListener('pointerdown', e => { b.setPointerCapture(e.pointerId); api && api.walk(d); }); ['pointerup', 'pointercancel', 'blur', 'keyup'].forEach(n => b.addEventListener(n, stop));
+    b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); api && api.walk(d); } }); b.addEventListener('contextmenu', e => e.preventDefault()); });
+  if ('IntersectionObserver' in window && matchMedia('(hover:hover) and (min-width:900px)').matches && !(navigator.connection && navigator.connection.saveData)) {
+    tourSeen = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { tourSeen.disconnect(); start(); } }, { rootMargin: '200px 0px' }); tourSeen.observe(box);
+  }
+}
 /* Franja de BeluG: vídeo en bucle, cargado al acercarse y en pausa fuera de pantalla */
 function mountBand(band) {
   const v = band.querySelector('video'); if (!v) return;
@@ -733,7 +778,7 @@ function mountBand(band) {
 function viewer(m) {
   const v = document.getElementById('mvV'); if (!v) return;
   v.addEventListener('load', () => {
-    if (m.cycle && m.cycle === m.src && !(m.ctl) && (v.availableAnimations || []).includes(m.anim)) { v.animationName = m.anim; v.pause(); v.currentTime = m.end - .05; }
+    if (m.end && m.cycle && m.cycle === m.src && !(m.ctl) && (v.availableAnimations || []).includes(m.anim)) { v.animationName = m.anim; v.pause(); v.currentTime = m.end - .05; }
   }, { once: true });
   v.addEventListener('wheel', e => {
     if (e.ctrlKey) return;                       // pellizco en trackpad: zoom
@@ -800,7 +845,8 @@ function viewer(m) {
     const nombres = on => { v.classList.toggle('el', on); leg.forEach(x => x.hidden = !on); };
     document.querySelectorAll('.vside li').forEach((li, i) => ['mouseenter', 'mouseleave'].forEach(e => li.addEventListener(e, () => v.querySelectorAll('.hs')[i].classList.toggle('act', e === 'mouseenter'))));
     const paso = (q, last) => {
-      const [a, b] = cur.t; now = quieto ? (dir > 0 ? b : a) : Math.min(b, Math.max(a, now + dir * (sig ? 2.5 : 1) * Math.min(.05, (q - last) / 1000))); v.currentTime = now;
+      const [a, b] = cur.t; if (dir < 0 && (cur.snap || now <= cur.hold)) now = a;   // vistas sin recorrido de vuelta
+      now = quieto ? (dir > 0 ? b : a) : Math.min(b, Math.max(a, now + dir * (sig ? 2.5 : 1) * Math.min(.05, (q - last) / 1000))); v.currentTime = now;
       if (dir > 0 && now >= b) { if (cur.names) nombres(true); return; }
       if (dir < 0 && now <= a) { cur = sig; sig = null; if (!cur) return; dir = 1; now = v.currentTime = cur.t[0]; }
       raf = requestAnimationFrame(w => paso(w, q));
@@ -921,6 +967,7 @@ function draw(key, proj, anchor) {
   flHide();
   if (proj) projectAnim(proj); else homeAnim();
   autoMount();
+  tour();
   common();
   if (hasG) ScrollTrigger.refresh();
   pendingAnchor = null;
