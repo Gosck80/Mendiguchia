@@ -225,7 +225,7 @@ p,h1,h2,h3,figure{margin:0}
 @media(max-width:899px){.tbox{height:66svh}.tcfg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.tcfg::-webkit-scrollbar{display:none}}
 @media(max-width:899px){.vbox:has(.many){display:flex;flex-direction:column}.many .vcomp{width:100%;display:none;grid-template-columns:1fr 1fr}.viewer.on .many .vcomp{display:grid}.vtools.many{position:static;order:-1;padding:16px 20px 0}}
 .vbox .vbtn{display:none}.vbox.on .vbtn{display:flex}
-.vcomp,.vctl,.vanim{display:none}.viewer.on .vcomp,.viewer.on .vanim{display:flex}
+.vcomp,.vctl,.vanim{display:none}.hcomp{display:flex;margin-top:12px}.viewer.on .vcomp,.viewer.on .vanim{display:flex}
 .vbox model-viewer:active{cursor:grabbing}
 .hs{pointer-events:none;display:none;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--signal);color:var(--ink);font:600 11px/1 var(--f)}
 .el .hs{display:grid}.hs.act{background:var(--ink);color:var(--paper);transform:scale(1.5)}
@@ -565,6 +565,17 @@ function m3d(p, id) {
 // casos principales de la portada, elegidos por Óscar; el resto va en «Más proyectos» y conserva su caso en la página
 const MAIN = ['belug-04', 'origon', 'dron-generativo', 'zaiclop'];
 const FLAG = () => P.filter(p => MAIN.includes(p.slug)), REST = () => P.filter(p => !MAIN.includes(p.slug));
+// botones de cada caso en la portada: los del visor de su página, reducidos; sin nombres de componentes
+const HOME3D = { 'belug-04': ['lid', 'ex'], origon: ['anc', 'sit'], 'dron-generativo': ['ex'], zaiclop: ['marcha', 'baile'] };
+// encuadres algo más abiertos que en la página: el lienzo es más pequeño
+const HOMECAM = { 'belug-04': { lid: '35deg 62deg .94m' }, 'dron-generativo': { ex: '30deg 65deg 122%' } };
+const homeModes = p => { const ks = HOME3D[p.slug] || [], m = p.model; return ks.map(k => (m.modes || (m.open ? [{ k: 'ex', t: m.open }] : [])).find(x => x.k === k)).filter(Boolean).map(x => { const o = (HOMECAM[p.slug] || {})[x.k]; return o ? { ...x, orbit: [o] } : x; }); };
+function homeBtns(p) {
+  if (!p.model || !HOME3D[p.slug]) return '';
+  const ctl = (p.model.ctl || []).filter(x => HOME3D[p.slug].includes(x[0]));
+  const bs = ctl.length ? ctl.map(([k, l]) => `<button type="button" data-act="${esc(k)}" aria-pressed="false">${esc(l)}</button>`) : homeModes(p).map(x => `<button type="button" data-mode="${x.k}" aria-pressed="false">${t(x.k + 'Open')}</button>`);
+  return `<div class="vcomp hcomp" role="group" aria-label="${esc(t('modelOf'))} ${esc(short(p.name))}" data-slug="${esc(p.slug)}">${bs.join('')}</div>`;
+}
 function home() {
   const ord = [...FLAG(), ...REST()];
   const ix = ord.map((p, i) => `
@@ -578,7 +589,7 @@ function home() {
         ${caseDl(p, ['problema', 'restriccion', 'decision', 'descartado'])}
         <p class="go"><a class="btn" href="${PH(p.slug)}">${t('readCase')} <span class="ar" aria-hidden="true">→</span></a></p>
       </div>
-      <div>${m3d(p, 'm3-' + p.slug)}<p class="mdesc" id="m3-${esc(p.slug)}-d">${esc(t('modelOf'))} ${esc(short(p.name))}: ${esc(modelDesc(p))}</p></div>
+      <div>${m3d(p, 'm3-' + p.slug)}${homeBtns(p)}<p class="mdesc" id="m3-${esc(p.slug)}-d">${esc(t('modelOf'))} ${esc(short(p.name))}: ${esc(modelDesc(p))}</p></div>
     </article>`).join('');
   const cards = REST().map(p => `
     <a class="card" href="${PH(p.slug)}"><span class="im ${p.coverKind !== 'photo' ? 'wh' : ''}"><img src="${esc(p.cover.src)}" alt="" loading="lazy" decoding="async"></span><span class="n">${esc(short(p.name))}</span><span class="r">${esc(p.reto || '')}</span><span class="d">${esc(p.tagline)}</span></a>`).join('');
@@ -796,17 +807,37 @@ function mountModel(box, focus) {
   if (inPage && m.labels) v.innerHTML = m.labels.map((l, i) => `<div class="hs" slot="hotspot-${i}" data-position="${l[1]}m ${l[2]}m ${l[3]}m">${i + 1}</div>`).join('');
   box.appendChild(v); box.classList.add('on');
   if (inPage) { box.parentElement.classList.add('on'); box.closest('.viewer').classList.add('on'); viewer(m); }
+  else homeViewer(v, p, box);
   if (focus) setTimeout(() => v.focus(), 50);
+}
+function homeViewer(v, p, box) {
+  const row = box.parentElement.querySelector('.hcomp'); if (!row) return;
+  // botones nuevos en cada carga: así no quedan órdenes del visor anterior
+  const nw = row.cloneNode(true); row.replaceWith(nw);
+  const bs = [...nw.querySelectorAll('button')];
+  bs.forEach(b => b.addEventListener('click', () => v.setAttribute('interaction-prompt', 'none')));   // el aviso de arrastrar balancea la cámara
+  if (p.model.ctl) robot(v, bs); else modos(v, { ...p.model, modes: homeModes(p) }, bs, [], () => 0);
 }
 function unmountModel(box) {
   const v = box.querySelector('model-viewer'); if (v) v.remove();
+  const row = box.parentElement.querySelector('.hcomp'); if (row) row.outerHTML = homeBtns(P.find(q => q.slug === box.dataset.slug));
   box.classList.remove('on');
   if (box.id === 'm3v') { box.parentElement.classList.remove('on'); box.closest('.viewer').classList.remove('on'); }
 }
 app.addEventListener('click', e => { const b = e.target.closest('.m3d .ld'); if (b) mountModel(b.closest('.m3d'), true); });
+/* En la portada, el primer toque a un botón carga el modelo y arranca esa vista */
+app.addEventListener('click', e => {
+  const b = e.target.closest('.hcomp button'); if (!b) return;
+  const cs = b.closest('.case'), box = cs.querySelector('.m3d'); if (box.classList.contains('on')) return;
+  const i = [...b.parentElement.children].indexOf(b);
+  mountModel(box);
+  const nb = cs.querySelectorAll('.hcomp button')[i], v = box.querySelector('model-viewer'); nb.focus({ preventScroll: true });
+  nb.setAttribute('aria-busy', 'true');
+  v.addEventListener('load', () => { nb.removeAttribute('aria-busy'); nb.click(); }, { once: true });
+});
 /* precarga del modelo al acercar el ratón o el dedo: al pulsar ya está en caché */
 const warm = new Set();
-const warmUp = e => { const box = e.target.closest && e.target.closest('.m3d[data-slug]'); if (!box) return;
+const warmUp = e => { const box = e.target.closest && e.target.closest('.m3d[data-slug],.hcomp'); if (!box) return;
   const p = P.find(q => q.slug === box.dataset.slug); if (!p || !p.model || warm.has(p.model.src)) return;
   warm.add(p.model.src); fetch(p.model.src, { credentials: 'same-origin' }).catch(() => warm.delete(p.model.src)); };
 ['pointerover', 'touchstart', 'focusin'].forEach(ev => app.addEventListener(ev, warmUp, { passive: true }));
@@ -858,21 +889,8 @@ function mountBand(band) {
   if (!v.src) { v.src = v.dataset.src; }
   if (!reduce) v.play().catch(() => {});
 }
-/* Visor libre: la rueda sigue bajando la página; zoom con pellizco o con los botones */
-function viewer(m) {
-  const v = document.getElementById('mvV'); if (!v) return;
-  v.addEventListener('load', () => {
-    if (m.end && m.cycle && m.cycle === m.src && !(m.ctl) && (v.availableAnimations || []).includes(m.anim)) { v.animationName = m.anim; v.pause(); v.currentTime = m.end - .05; }
-  }, { once: true });
-  v.addEventListener('wheel', e => {
-    if (e.ctrlKey) return;                       // pellizco en trackpad: zoom
-    e.stopPropagation(); e.preventDefault();
-    // el giro de rueda se reenvía a la página, que baja igual que fuera del visor
-    if (lenis) window.dispatchEvent(new WheelEvent('wheel', { deltaX: e.deltaX, deltaY: e.deltaY, deltaMode: e.deltaMode, clientX: e.clientX, clientY: e.clientY }));
-    else scrollBy(0, e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1));
-  }, { capture: true, passive: false });
+function robot(v, ab) {
   // robot en funcionamiento: reposo por defecto; marcha y baile en bucle; tapa oculta para ver el interior
-  const ab = [...document.querySelectorAll('.vctl button')];
   if (ab.length) {
     const lid = { on: false, mats: [] };
     const setLid = hide => lid.mats.forEach(([mt, c]) => { mt.setAlphaMode(hide ? 'BLEND' : 'OPAQUE'); mt.pbrMetallicRoughness.setBaseColorFactor([c[0], c[1], c[2], hide ? 0 : 1]); });
@@ -898,6 +916,47 @@ function viewer(m) {
       act(k, on);                                   // segundo toque: se congela en la postura actual y se puede girar
     }));
   }
+}
+/* Varias vistas en una sola animación (despiece, carcasa, electrónica): cada tramo empieza montado, así que al cambiar de vista se cierra una y se abre otra */
+function modos(v, m, bs, leg, lejos) {
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = null, sig = null, now = 0, dir = 1, raf = 0;
+  v.minCameraOrbit = 'auto 8deg .2m';
+  const pinta = () => { bs.forEach(b => { const on = !!(sig || (dir > 0 && cur)) && (sig || cur).k === b.dataset.mode; b.setAttribute('aria-pressed', on); b.textContent = t(b.dataset.mode + (on ? 'Close' : 'Open')); }); };
+  const camara = () => { const x = sig || (dir > 0 ? cur : null), far = lejos(); v.maxCameraOrbit = 'auto 172deg 14m';
+    v.dataset.or = x && x.orbit ? x.orbit[far] : x && far ? m.orbit.replace(/[\d.]+%$/, q => parseFloat(q) * m.pull + '%') : ''; v.dataset.tg = x && x.target || '';
+    v.cameraOrbit = v.dataset.or || m.orbit; v.cameraTarget = v.dataset.tg || 'auto auto auto'; v.fieldOfView = 'auto'; };
+  const nombres = on => { v.classList.toggle('el', on); leg.forEach(x => x.hidden = !on); };
+  document.querySelectorAll('.vside li').forEach((li, i) => ['mouseenter', 'mouseleave'].forEach(e => li.addEventListener(e, () => v.querySelectorAll('.hs')[i].classList.toggle('act', e === 'mouseenter'))));
+  const paso = (q, last) => {
+    const [a, b] = cur.t; if (dir < 0 && (cur.snap || now <= cur.hold)) now = a;   // vistas sin recorrido de vuelta
+    now = quieto ? (dir > 0 ? b : a) : Math.min(b, Math.max(a, now + dir * (sig ? 2.5 : 1) * Math.min(.05, (q - last) / 1000))); v.currentTime = now;
+    if (dir > 0 && now >= b) { if (cur.names) nombres(true); return; }
+    if (dir < 0 && now <= a) { cur = sig; sig = null; if (!cur) return; dir = 1; now = v.currentTime = cur.t[0]; }
+    raf = requestAnimationFrame(w => paso(w, q));
+  };
+  bs.forEach(b => b.addEventListener('click', () => {
+    if (!(v.availableAnimations || []).includes(m.anim)) return;
+    const x = m.modes.find(y => y.k === b.dataset.mode), activo = sig || (dir > 0 ? cur : null);
+    v.animationName = m.anim; v.pause(); nombres(false);
+    if (m.snap && activo !== x) { cur = x; sig = null; dir = 1; now = x.t[0] + .05; } else if (activo === x) { sig = null; dir = -1; } else if (!cur) { cur = x; dir = 1; now = x.t[0]; } else if (cur === x) { sig = null; dir = 1; } else { sig = x; dir = -1; }
+    pinta(); camara(); if (m.snap) { v.currentTime = now; v.jumpCameraToGoal(); } cancelAnimationFrame(raf); raf = requestAnimationFrame(q => paso(q, q - 16));
+  }));
+}
+/* Visor libre: la rueda sigue bajando la página; zoom con pellizco o con los botones */
+function viewer(m) {
+  const v = document.getElementById('mvV'); if (!v) return;
+  v.addEventListener('load', () => {
+    if (m.end && m.cycle && m.cycle === m.src && !(m.ctl) && (v.availableAnimations || []).includes(m.anim)) { v.animationName = m.anim; v.pause(); v.currentTime = m.end - .05; }
+  }, { once: true });
+  v.addEventListener('wheel', e => {
+    if (e.ctrlKey) return;                       // pellizco en trackpad: zoom
+    e.stopPropagation(); e.preventDefault();
+    // el giro de rueda se reenvía a la página, que baja igual que fuera del visor
+    if (lenis) window.dispatchEvent(new WheelEvent('wheel', { deltaX: e.deltaX, deltaY: e.deltaY, deltaMode: e.deltaMode, clientX: e.clientX, clientY: e.clientY }));
+    else scrollBy(0, e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1));
+  }, { capture: true, passive: false });
+  robot(v, [...document.querySelectorAll('.vctl button')]);
   // animación del modelo (montaje, ciclo de dosificación, plegado...): se reproduce una vez
   const an = document.querySelector('.vanim button');
   // encuadre propio de la animación: m.cam = [[segundo, órbita, centro], ...]; null = vista general.
@@ -917,32 +976,8 @@ function viewer(m) {
     set(m.cam[k++]); v.updateComplete.then(() => { if (id === camRun) v.jumpCameraToGoal(); }); requestAnimationFrame(tick);
   };
   v.addEventListener('camera-change', e => { if (e.detail.source === 'user-interaction') camStop(); });
-  /* Varias vistas en una sola animación (despiece, carcasa, electrónica): cada tramo empieza montado, así que al cambiar de vista se cierra una y se abre otra */
-  if (an && m.modes) {
-    const bs = [...document.querySelectorAll('.vanim button')], leg = document.querySelectorAll('.vleg,.vside'), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let cur = null, sig = null, now = 0, dir = 1, raf = 0;
-    v.minCameraOrbit = 'auto 8deg .2m';
-    const pinta = () => { bs.forEach(b => { const on = !!(sig || (dir > 0 && cur)) && (sig || cur).k === b.dataset.mode; b.setAttribute('aria-pressed', on); b.textContent = t(b.dataset.mode + (on ? 'Close' : 'Open')); }); };
-    const camara = () => { const x = sig || (dir > 0 ? cur : null), far = innerWidth < 900 ? 1 : 0; v.maxCameraOrbit = 'auto 172deg 14m';
-      v.dataset.or = x && x.orbit ? x.orbit[far] : x && far ? m.orbit.replace(/[\d.]+%$/, q => parseFloat(q) * m.pull + '%') : ''; v.dataset.tg = x && x.target || '';
-      v.cameraOrbit = v.dataset.or || m.orbit; v.cameraTarget = v.dataset.tg || 'auto auto auto'; v.fieldOfView = 'auto'; };
-    const nombres = on => { v.classList.toggle('el', on); leg.forEach(x => x.hidden = !on); };
-    document.querySelectorAll('.vside li').forEach((li, i) => ['mouseenter', 'mouseleave'].forEach(e => li.addEventListener(e, () => v.querySelectorAll('.hs')[i].classList.toggle('act', e === 'mouseenter'))));
-    const paso = (q, last) => {
-      const [a, b] = cur.t; if (dir < 0 && (cur.snap || now <= cur.hold)) now = a;   // vistas sin recorrido de vuelta
-      now = quieto ? (dir > 0 ? b : a) : Math.min(b, Math.max(a, now + dir * (sig ? 2.5 : 1) * Math.min(.05, (q - last) / 1000))); v.currentTime = now;
-      if (dir > 0 && now >= b) { if (cur.names) nombres(true); return; }
-      if (dir < 0 && now <= a) { cur = sig; sig = null; if (!cur) return; dir = 1; now = v.currentTime = cur.t[0]; }
-      raf = requestAnimationFrame(w => paso(w, q));
-    };
-    bs.forEach(b => b.addEventListener('click', () => {
-      if (!(v.availableAnimations || []).includes(m.anim)) return;
-      const x = m.modes.find(y => y.k === b.dataset.mode), activo = sig || (dir > 0 ? cur : null);
-      v.animationName = m.anim; v.pause(); nombres(false);
-      if (m.snap && activo !== x) { cur = x; sig = null; dir = 1; now = x.t[0] + .05; } else if (activo === x) { sig = null; dir = -1; } else if (!cur) { cur = x; dir = 1; now = x.t[0]; } else if (cur === x) { sig = null; dir = 1; } else { sig = x; dir = -1; }
-      pinta(); camara(); if (m.snap) { v.currentTime = now; v.jumpCameraToGoal(); } cancelAnimationFrame(raf); raf = requestAnimationFrame(q => paso(q, q - 16));
-    }));
-  } else
+  if (an && m.modes) modos(v, m, [...document.querySelectorAll('.vanim button')], document.querySelectorAll('.vleg,.vside'), () => innerWidth < 900 ? 1 : 0);
+  else
   // despiece con dos estados: el botón lo abre y lo deja abierto; al volver a pulsar se ensambla, también a medio camino
   if (an && m.open) {
     const [t0, t1] = m.open; let now = t0, dir = -1, raf = 0;
