@@ -172,6 +172,7 @@ p,h1,h2,h3,figure{margin:0}
 .viewer .vtop{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap;margin-bottom:32px}
 .viewer h2{font-size:clamp(40px,4.6vw,84px)}
 .viewer .vtop p{font-size:16px;color:var(--ink-2)}
+.tblw.izq th,.tblw.izq td{text-align:left!important;vertical-align:top}
 .vbox{position:relative;background:var(--paper-2)}
 .vtools{position:absolute;left:max(20px,env(safe-area-inset-left,0px));top:20px;right:20px;z-index:4;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
 .vcomp{display:flex;flex-wrap:wrap;gap:8px;pointer-events:auto}
@@ -580,7 +581,7 @@ function block(b) {
     const inner = b.layout === 'full' ? fig(b.items[0], 'full') : `<div class="grid ${cols}">${b.items.map(it => fig(it)).join('')}</div>`;
     return draw ? `<section class="drawband"><div class="wrap">${inner}</div></section>` : `<section class="wrap blk">${inner}</section>`;
   }
-  if (b.type === 'table') return `<section class="wrap blk"><div class="tx2"><h2 class="wide rvh">${esc(b.title)}</h2><div class="body rv"><div class="tblw"><table><thead><tr>${b.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${b.note ? `<p style="font-size:15px;color:var(--ink-2)">${esc(b.note)}</p>` : ''}</div></div></section>`;
+  if (b.type === 'table') return `<section class="wrap blk"><div class="tx2"><h2 class="wide rvh">${esc(b.title)}</h2><div class="body rv">${b.lead ? `<p>${esc(b.lead)}</p>` : ''}<div class="tblw${b.lead ? ' izq' : ''}"><table><thead><tr>${b.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${b.note ? `<p style="font-size:15px;color:var(--ink-2)">${esc(b.note)}</p>` : ''}</div></div></section>`;
   if (b.type === 'video') return `<section class="wrap blk"><figure class="fig full"><video class="vid" controls playsinline preload="none" width="${b.w}" height="${b.h}" poster="${esc(b.poster)}" src="${esc(b.src)}" aria-label="${esc(b.cap)}"></video><figcaption>${esc(b.cap)}</figcaption></figure></section>`;
   if (b.type === 'tour') return `<section class="viewer tour" id="${b.id}" aria-labelledby="${b.id}-h" data-tour="${esc(JSON.stringify({ js: b.js, glb: b.glb, tex: b.tex, k: b.modes[0][0] }))}">
        <div class="wrap vtop"><h2 id="${b.id}-h" class="wide rvh">${esc(b.title)}</h2><p>${esc(b.lead)}</p></div>
