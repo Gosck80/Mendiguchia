@@ -141,3 +141,11 @@ today = datetime.date.today().isoformat()
 (OUT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'<url><loc>{BASE}{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 print('ok', len(urls), 'páginas')
+# lo que ninguna página usa (JPG con su WebP, modelos sueltos) sigue en el repo pero no se despliega:
+# Vercel guarda una copia entera de la web por cada push
+used = '\n'.join(f.read_text(errors='ignore') for f in OUT.rglob('*') if f.suffix in ('.html', '.js', '.css', '.xml', '.json')
+                 and f.relative_to(OUT).parts[0] not in ('_src', '.git', '.vercel', 'node_modules'))
+skip = sorted(str(f.relative_to(OUT)) for d in ('img', 'models') for f in (OUT / d).rglob('*')
+              if f.is_file() and f.name not in used)
+(OUT / '.vercelignore').write_text('_src\nREADME.md\n# generado por _src/build.py: archivos que ninguna página usa\n' + ''.join(f'/{s}\n' for s in skip))
+print(len(skip), 'archivos sin uso fuera del despliegue')
