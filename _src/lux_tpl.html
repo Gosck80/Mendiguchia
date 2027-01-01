@@ -287,9 +287,12 @@ td:not(:first-child),th:not(:first-child){text-align:right}
 .co .cin{position:relative}
 .co svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .co svg line{stroke:var(--on-night);stroke-width:.12;vector-effect:non-scaling-stroke;stroke-width:1px}
+.cbx{position:relative}
+.cz{position:absolute;inset:0;z-index:2;padding:0;border:0;background:none;cursor:zoom-in}
+.cz:focus-visible{outline-offset:-3px}
 .co svg circle{fill:var(--signal)}
 .co .cl{position:absolute;transform:translateY(-50%);font-size:clamp(11px,1vw,15px);font-weight:600;color:var(--on-night);white-space:nowrap;display:flex;gap:8px;align-items:center}
-.co .cl b{color:var(--signal-s);font-variant-numeric:tabular-nums}
+.co .cl b{color:var(--signal);font-variant-numeric:tabular-nums}
 .co .cl.l{right:85.5%}.co .cl.r{left:80.5%}
 .co .cd{display:none}
 .co .clist{display:none}
@@ -585,7 +588,7 @@ function endBlock() {
   <div class="wrap">
     <div class="acts rv"><a class="btn" href="${LINKEDIN}">${t('li')} <span class="ar" aria-hidden="true">↗</span></a><a class="btn inv" href="${YT}">YouTube · MendiMekanik <span class="ar" aria-hidden="true">↗</span></a></div>
     <p class="big wide mask fill" aria-hidden="true" id="bigname"><span>Óscar Ramón Mendiguchía</span></p>
-    <div class="legal"><span>© 2026 Óscar Ramón Mendiguchía</span><span>${t('made')}</span></div>
+    <div class="legal"><span>© 2027 Óscar Ramón Mendiguchía</span><span>${t('made')}</span></div>
   </div>
 </footer>`;
 }
@@ -602,8 +605,8 @@ function callouts(b) {
   const lx = { l: b.l || 15, r: 80 };
   const lines = b.points.map(([x, y, , sd, ly], k) => `<line x1="${x}" y1="${y * ar / 100}" x2="${lx[sd]}" y2="${ly * ar / 100}"/><circle cx="${x}" cy="${y * ar / 100}" r=".45"/>`).join('');
   const labs = b.points.map(([x, y, l, sd, ly], k) => `<span class="cl ${sd}" style="top:${ly}%${b.l && sd === 'l' ? `;right:${100.5 - b.l}%` : ''}"><b>${k + 1}</b>${esc(l)}</span>`).join('');
-  const dots = b.points.map(([x, y], k) => `<span class="cd" style="left:${x}%;top:${y}%">${k + 1}</span>`).join('');
-  return `<section class="wrap blk"><figure class="fig co"><div class="cbx${b.zoomMobile ? ' zm' : ''}" data-zoom="${esc(it.src)}" data-cap="${esc(it.cap || '')}" role="button" tabindex="0" aria-label="${esc(b.points.map(([, , l], k) => `${k + 1}${l}`).join(' '))}. ${t('enlarge')}: ${esc(it.cap || t('image'))}"><div class="cin">
+  const dots = b.points.map(([x, y], k) => `<span class="cd" aria-hidden="true" style="left:${x}%;top:${y}%">${k + 1}</span>`).join('');
+  return `<section class="wrap blk"><figure class="fig co"><div class="cbx${b.zoomMobile ? ' zm' : ''}"><button type="button" class="cz" data-zoom="${esc(it.src)}" data-cap="${esc(it.cap || '')}" aria-label="${t('enlarge')}: ${esc(it.cap || t('image'))}"></button><div class="cin">
     <img src="${esc(it.src)}" alt="${esc(it.cap || '')}" width="${it.w}" height="${it.h}" loading="lazy" decoding="async">
     <svg viewBox="0 0 100 ${ar}" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>${labs}${dots}</div></div>
     <ol class="clist">${b.points.map(p => `<li>${esc(p[2])}</li>`).join('')}</ol>${it.cap ? `<figcaption>${esc(it.cap)}</figcaption>` : ''}</figure></section>`;
@@ -620,7 +623,7 @@ function block(b) {
     const inner = b.layout === 'full' ? fig(b.items[0], 'full') : `<div class="grid ${cols}">${b.items.map(it => fig(it)).join('')}</div>`;
     return draw ? `<section class="drawband"><div class="wrap">${inner}</div></section>` : `<section class="wrap blk">${inner}</section>`;
   }
-  if (b.type === 'table') return `<section class="wrap blk"><div class="tx2"><h2 class="wide rvh">${esc(b.title)}</h2><div class="body rv">${b.lead ? `<p>${esc(b.lead)}</p>` : ''}<div class="tblw${b.lead ? ' izq' : ''}"><table><thead><tr>${b.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>${b.note ? `<p style="font-size:15px;color:var(--ink-2)">${esc(b.note)}</p>` : ''}</div></div></section>`;
+  if (b.type === 'table') return `<section class="wrap blk"><div class="tx2"><h2 class="wide rvh">${esc(b.title)}</h2><div class="body rv">${b.lead ? `<p>${esc(b.lead)}</p>` : ''}<div class="tblw${b.lead ? ' izq' : ''}"><table><thead><tr>${b.head.map(h => h ? `<th scope="col">${esc(h)}</th>` : '<td></td>').join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>${b.note ? `<p style="font-size:15px;color:var(--ink-2)">${esc(b.note)}</p>` : ''}</div></div></section>`;
   if (b.type === 'video') return `<section class="wrap blk"><figure class="fig full"><video class="vid" controls playsinline preload="none" width="${b.w}" height="${b.h}" data-poster="${esc(b.poster)}" src="${esc(b.src)}" aria-label="${esc(b.cap)}"></video><figcaption>${esc(b.cap)}</figcaption></figure></section>`;
   if (b.type === 'tour') return `<section class="viewer tour" id="${b.id}" aria-labelledby="${b.id}-h" data-tour="${esc(JSON.stringify({ js: b.js, glb: b.glb, tex: b.tex, k: b.modes[0][0] }))}">
        <div class="wrap vtop"><h2 id="${b.id}-h" class="wide rvh">${esc(b.title)}</h2><p>${esc(b.lead)}</p></div>

@@ -144,6 +144,15 @@ for lang in ('en', 'es'):
         f = OUT / ('proyectos' if lang == 'es' else 'projects') / f"{p['slug']}.html"
         f.write_text(page(lang, path, alt, f'{short} · {NAME}', p['tagline'], img, ld, p))
         urls.append(path)
+(OUT / '404.html').write_text(f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Page not found · {NAME}</title><link rel="icon" href="/assets/favicon.svg">
+<style>@font-face{{font-family:Archivo;font-weight:400 800;font-stretch:100% 125%;src:url('{asset_url('/assets/vendor/archivo.woff2')}') format('woff2')}}
+body{{margin:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:32px;padding:24px;box-sizing:border-box;background:#ECEDEE;color:#0B0C0D;font:18px/1.5 Archivo,system-ui,sans-serif}}
+main{{width:min(100%,1180px);margin:0 auto}}h1{{font-size:min(14vw,150px);font-stretch:125%;font-weight:800;letter-spacing:-.045em;line-height:.9;margin:0 0 24px}}
+a{{display:inline-block;margin:16px 12px 0 0;padding:13px 24px;border-radius:999px;background:#0B0C0D;color:#ECEDEE;text-decoration:none;font-weight:600}}a:focus-visible{{outline:3px solid #FF4D1A;outline-offset:4px}}</style></head>
+<body><main><h1>404</h1><p>This page does not exist. <span lang="es">Esta página no existe.</span></p><a href="/#proyectos">See projects</a><a href="/es#proyectos" lang="es">Ver proyectos</a></main></body></html>
+""", encoding='utf-8')
 today = datetime.date.today().isoformat()
 (OUT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'<url><loc>{BASE}{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n')
