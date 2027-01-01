@@ -24,7 +24,7 @@ def asset_url(path):
     return '%s?v=%s' % (path, ver(path))
 def assets(s):
     # rutas absolutas y versión en cada archivo, porque /img y /models se cachean un año
-    s = re.sub(r"/assets/vendor/([\w.]+\.js)(?!\?)", lambda m: asset_url('/assets/vendor/' + m.group(1)), s)
+    s = re.sub(r"/assets/vendor/([\w.-]+\.js)(?!\?)", lambda m: asset_url('/assets/vendor/' + m.group(1)), s)
     s = s.replace("const PATHS = false;", "const PATHS = true;").replace("const IMG = s => 'img/' + s;", "const IMG = s => '/img/' + s;")
     s = re.sub(r"IMG\('([^']+)'\)", lambda m: "'%s'" % asset_url('/img/' + web(m.group(1))), s)
     s = re.sub(r"(['\"])(?:/)?models/([\w-]+)\.glb(?:\.wasm)?\1", lambda m: "%s/models/%s.glb?v=%s%s" % (m.group(1), m.group(2), ver('/models/%s.glb' % m.group(2)), m.group(1)), s)
@@ -83,7 +83,6 @@ def head(lang, title, desc, path, alt, image, ld, pre=''):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="google-site-verification" content="4uTWSXBqHokK83WS0hxgulw6_TuUM_2P6R0Kl9rAQEQ">
 <link rel="icon" href="/assets/favicon.svg">
-<link rel="modulepreload" href="{asset_url('/assets/vendor/model-viewer.min.js')}">
 {pre}
 <style>.seo{{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}}</style>
 {''.join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False) for x in ld)}
@@ -114,7 +113,8 @@ def page(lang, path, alt, title, desc, image, ld, p=None):
         h = p.get('hero') or p['cover']
         pre += f'<link rel="preload" as="image" href="{asset_url("/" + web_path(h["src"]))}" fetchpriority="high">\n'
         if p.get('model'):
-            pre += f'<link rel="preload" as="fetch" type="model/gltf-binary" crossorigin="anonymous" href="{asset_url("/" + p["model"]["src"].lstrip("/"))}">\n'
+            # el modelo no se precarga: competía con la imagen principal; autoMount lo pide en cuanto la página está lista
+            pre += f'<link rel="modulepreload" href="{asset_url("/assets/vendor/model-viewer.min.js")}">\n'
             pre += f'<link rel="preload" as="script" href="{asset_url("/assets/vendor/meshopt_decoder.js")}">\n'
     return head(lang, title, desc, path, alt, image, ld, pre) + b + '\n</body>\n</html>\n'
 DESC = {'es': 'Diez proyectos de producto: bocetos, planos acotados, modelos 3D, prototipos y lo que hubo que cambiar por el camino.',
