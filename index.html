@@ -144,7 +144,8 @@ p,h1,h2,h3,figure{margin:0}
 .m3d model-viewer{position:absolute;inset:0;width:100%;height:100%;background:var(--paper-2);--poster-color:transparent}
 .m3d .ld{position:absolute;left:16px;bottom:16px;z-index:3;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);font:600 15px var(--f);cursor:pointer;transition:background-color .3s ease,color .3s ease}
 .m3d .ld:hover{background:var(--signal);color:var(--ink)}
-.m3d.on .ld,.m3d.on>img{display:none}
+.m3d.on .ld,.m3d.on>img,.m3d.in .ld{display:none}
+.m3d .mi,.m3d .mi>div:first-child{position:absolute;inset:0}.m3d .mi{background:var(--paper-2) center/cover}.m3d .mi .vbtn{display:none;right:16px;bottom:16px}.m3d .mi.rdy .vbtn{display:flex}.m3d .mi .vbtn button{touch-action:none;user-select:none;-webkit-user-select:none}.m3d .mi .tst{left:16px;top:16px}
 .mdesc{font-size:15px;color:var(--ink-2);margin-top:12px}
 
 /* Fichas breves */
@@ -235,7 +236,7 @@ p,h1,h2,h3,figure{margin:0}
 .tbox canvas:focus-visible{outline:3px solid var(--signal);outline-offset:-3px}
 .tbox .ld{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-height:52px;padding:0 28px;border:0;border-radius:999px;background:var(--ink);color:var(--paper);font:600 16px var(--f);cursor:pointer}.tbox .ld:hover{background:var(--signal);color:var(--ink)}.tbox.busy .ld,.tbox.on .ld{display:none}
 .tst{position:absolute;left:max(20px,env(safe-area-inset-left,0px));top:20px;margin:0;padding:8px 16px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:15px}.tst:empty{display:none}
-.tbox .vbtn{display:none}.tbox.on .vbtn{display:flex}.tbox .vbtn button{touch-action:none;user-select:none;-webkit-user-select:none}
+.tbox .vbtn{display:none;z-index:2}.tbox.on .vbtn{display:flex}.tbox .vbtn button{touch-action:none;user-select:none;-webkit-user-select:none}
 .tcfg{display:flex;gap:8px;flex-wrap:wrap;padding:20px max(20px,env(safe-area-inset-left,0px)) 0}
 .tcfg button{flex:none;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(11,12,13,.25);background:transparent;color:var(--ink);font:600 15px var(--f);cursor:pointer}.tcfg button:hover{border-color:var(--ink)}.tcfg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 @media(max-width:899px){.tbox{height:66svh}.tcfg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.tcfg::-webkit-scrollbar{display:none}}
@@ -453,7 +454,7 @@ td:not(:first-child),th:not(:first-child){text-align:right}
         <dl class="cf"><dt>Problem</dt><dd>On a train, a group cannot sit together or talk without disturbing others, and the interior never changes in service.</dd><dt>Constraints</dt><dd>A Velaro body, furniture hidden in the floor or in an onboard store, and a chair base only 125 mm high.</dd><dt>Key decision</dt><dd>Split the two movements: tables that rise from the floor and autonomous chairs that anchor to hidden rails.</dd></dl>
         <p class="go"><a class="btn" href="/projects/origon">Read the full case <span class="ar" aria-hidden="true">→</span></a></p>
       </div>
-      <div><div class="m3d " id="m3-origon" data-slug="origon"><img src="/img/origon-01.webp?v=6c88f3bc" alt="ORIGON" srcset="/img/origon-01-800.webp?v=8a5a148b 800w, /img/origon-01.webp?v=6c88f3bc 1920w" sizes="(min-width:900px) 50vw, 100vw" loading="lazy" decoding="async"><button type="button" class="ld" aria-describedby="m3-origon-d">View in 3D</button></div><div class="vcomp hcomp" role="group" aria-label="3D model of ORIGON" data-slug="origon"><button type="button" data-mode="anc" aria-pressed="false">Anchor only</button><button type="button" data-mode="sit" aria-pressed="false">Full chair</button></div><p class="mdesc" id="m3-origon-d">3D model of ORIGON: Robotic base with its anchor and column. “Anchor only” shows the heads turning under the rail lips; “Full chair” shows the chair, translucent, and how it folds. The seat is the team’s work.</p></div>
+      <div><div class="m3d " id="m3-origon" data-slug="origon"><img src="/img/origon-01.webp?v=6c88f3bc" alt="ORIGON" srcset="/img/origon-01-800.webp?v=8a5a148b 800w, /img/origon-01.webp?v=6c88f3bc 1920w" sizes="(min-width:900px) 50vw, 100vw" loading="lazy" decoding="async"><button type="button" class="ld" aria-describedby="m3-origon-d">View in 3D</button></div><div class="vcomp hcomp" role="group" aria-label="3D model of ORIGON" data-slug="origon"><button type="button" data-mode="anc" aria-pressed="false">Anchor only</button><button type="button" data-mode="sit" aria-pressed="false">Full chair</button><button type="button" data-inside aria-pressed="false">Inside the car</button></div><p class="mdesc" id="m3-origon-d">3D model of ORIGON: Robotic base with its anchor and column. “Anchor only” shows the heads turning under the rail lips; “Full chair” shows the chair, translucent, and how it folds. The seat is the team’s work.</p></div>
     </article>
     <article class="case" id="caso-dron-generativo" aria-labelledby="ch-dron-generativo">
       <div>
@@ -520,7 +521,7 @@ td:not(:first-child),th:not(:first-child){text-align:right}
 <script>self.ModelViewerElement = { meshoptDecoderLocation: '/assets/vendor/meshopt_decoder.js?v=4e9d0f0e' };</script>
 <script defer src="/assets/vendor/gsap.min.js?v=47da594c"></script>
 <script defer src="/assets/vendor/ScrollTrigger.min.js?v=ba1fa78e"></script>
-<script defer src="/assets/app.js?v=5640de3c"></script>
+<script defer src="/assets/app.js?v=5b0df91e"></script>
 
 </body>
 </html>
