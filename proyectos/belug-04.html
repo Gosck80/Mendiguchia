@@ -81,7 +81,8 @@ p,h1,h2,h3,figure{margin:0}
 .hd nav a:hover::after{transform:scaleX(1);transform-origin:left}
 .hd nav a.lang{border:1px solid currentColor;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:650;letter-spacing:.04em;min-width:44px;text-align:center}
 .hd nav a.lang::after{display:none}
-@media(max-width:700px){.hd nav .opt{display:none}.hd nav{gap:14px}.hd .wm{font-size:15px;white-space:nowrap}}
+/* en móvil, dos filas: nombre e idioma arriba, las tres secciones debajo */
+@media(max-width:700px){.hd .in{display:grid;grid-template-columns:auto auto 1fr auto;grid-template-rows:46px 38px;column-gap:24px;height:auto;align-items:center}.hd nav{display:contents}.hd nav a:not(.lang){grid-row:2;white-space:nowrap;font-size:15px;padding:9px 0;justify-self:start}.hd .wm{grid-column:1/4;grid-row:1;font-size:15px;white-space:nowrap;padding:10px 0}.hd nav a.lang{grid-column:4;grid-row:1}.hd nav a::after{left:0;right:0}}
 
 /* Botón */
 .btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;font-size:16px;position:relative;overflow:hidden;isolation:isolate;transition:color .45s var(--e-out)}
@@ -131,6 +132,9 @@ p,h1,h2,h3,figure{margin:0}
 .cf dt{color:var(--ink-2);font-weight:600;white-space:nowrap}
 .cf dd{margin:0}
 .case .aval{margin:16px 0 0;font-size:17px;font-weight:650;max-width:30em}
+.est{margin:16px 0 0;font-size:16px;max-width:32em;text-wrap:balance}.est b{font-weight:700}
+.case .aval + .est{margin-top:8px}
+.card .c{font-size:14px;color:var(--ink-2)}
 .case .hf{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;margin:28px 0 0;padding:0}
 .case .hf b{display:block;font-stretch:115%;font-weight:800;letter-spacing:-.04em;line-height:1;font-size:clamp(32px,3vw,52px)}
 .case .hf span{display:block;margin-top:8px;font-size:15px;line-height:1.35;color:var(--ink-2)}
@@ -389,10 +393,12 @@ td:not(:first-child),th:not(:first-child){text-align:right}
   .ix .im.wh{background:#fff}.ix .im.wh img{object-fit:contain;padding:6%}
 }
 @media(max-width:520px){
-  .ix a{grid-template-columns:36px minmax(0,1fr);grid-template-rows:none;padding:20px 0 28px}
-  .ix .im{grid-column:1/-1;grid-row:auto;aspect-ratio:3/2;margin-bottom:10px}
+  /* índice compacto: la imagen grande y el resumen ya salen en el caso o en su tarjeta */
+  .ix a{grid-template-columns:28px minmax(0,1fr) 88px;grid-template-rows:auto 1fr;gap:6px 12px;padding:14px 0}
+  .ix .n{font-size:20px}.ix .d{display:none}.ix .im{grid-row:1/span 2}
+  .ix .no,.ix .r{font-size:14px}
 }
-@media(max-width:520px){th,td{padding:12px 7px;font-size:15px}.tblw{padding:6px}.g2,.g3,.cards{grid-template-columns:minmax(0,1fr)}.cf{grid-template-columns:minmax(0,1fr);gap:4px}.cf dd{margin-bottom:12px}}
+@media(max-width:520px){th,td{padding:12px 7px;font-size:15px}.tblw{padding:6px}.g2,.g3{grid-template-columns:minmax(0,1fr)}.cards{gap:32px 16px}.card .n{font-size:17px;overflow-wrap:anywhere}.card .d{font-size:15px}.cf{grid-template-columns:minmax(0,1fr);gap:4px}.cf dd{margin-bottom:12px}}
 [tabindex="-1"]:focus{outline:none}
 @media(prefers-reduced-motion:reduce){
   .about .say .w{opacity:1}
@@ -411,11 +417,11 @@ td:not(:first-child),th:not(:first-child){text-align:right}
 <section class="wrap ph-hero">
   <a class="back" href="/es#proyectos"><span aria-hidden="true">←</span> Todos los proyectos</a>
   <h1 class="wide" aria-label="BeluG-04"><span class="mask fit" style="--k:0.1614"><span>BeluG-04</span></span></h1>
-  <div class="sub"><p class="lead rv">Dron de mapeo vertical diseñado en CATIA V5: superficies, Part Design y un conjunto paramétrico con piezas pensadas para inyección.</p><dl class="ficha rv"><dt>Responsable</dt><dd>Proyecto personal</dd><dt>Fecha</dt><dd>2026 Q4</dd><dt>Herramientas</dt><dd>CATIA V5 · Blender · 3ds Max</dd></dl></div>
+  <div class="sub"><p class="lead rv">Dron de mapeo vertical diseñado en CATIA V5: superficies, Part Design y un conjunto paramétrico con piezas pensadas para inyección.</p><dl class="ficha rv"><dt>Responsable</dt><dd>Proyecto personal</dd><dt>Estado</dt><dd>Diseño y cálculo, sin prototipo</dd><dt>Fecha</dt><dd>2026 Q4</dd><dt>Herramientas</dt><dd>CATIA V5 · Blender · 3ds Max</dd></dl></div>
 </section>
 <div class="pvis"><img class="pimg" src="/img/belug-vuelo.webp?v=cc6a9d7f" alt="BeluG-04" width="2000" height="1125" srcset="/img/belug-vuelo-800.webp?v=1900370b 800w, /img/belug-vuelo.webp?v=cc6a9d7f 2000w" sizes="100vw" fetchpriority="high" decoding="async" data-zoom="/img/belug-vuelo.webp?v=cc6a9d7f"></div>
 <section class="wrap figs"><div class="rv"><span class="n" data-count="2">2</span><span class="l">piezas distintas para los cuatro brazos: mitad izquierda y mitad derecha</span></div><div class="rv"><span class="n" data-count="1">1</span><span class="l">parámetro en CATIA cambia la envergadura y actualiza todo el conjunto</span></div><div class="rv"><span class="n" data-count="PA6">PA6</span><span class="l">con 30 % de fibra de vidrio, material previsto para inyección</span></div><div class="rv"><span class="n" data-count="12">12</span><span class="l">secciones dan forma al cabezal, de 140 × 93 × 50 mm</span></div></section>
-<section class="wrap pcase" aria-labelledby="cs-h"><div class="tx2"><h2 id="cs-h" class="wide rvh">El caso</h2><div class="body"><dl class="cf"><dt>Problema</dt><dd>Llevar un concepto de dron aerodinámico a un producto de mapeo con piezas que se puedan fabricar en serie.</dd><dt>Restricciones</dt><dd>Chasis para inyección en PA6 con 30 % de fibra de vidrio, cámara de mapeo en la parte inferior y brazos que se cambian en tierra.</dd><dt>Decisión clave</dt><dd>Un mismo cabezal para distintas envergaduras. Cada brazo se parte a lo largo en dos mitades, dos piezas distintas que se repiten en los cuatro.</dd><dt>Alternativa descartada</dt><dd>Otras tres formas de acoplar los brazos. Se eligió la base ventral por estabilidad y porque simplifica las piezas sin comprometer, por diseño, las tensiones del conjunto en vuelo.</dd><dt>Iteración</dt><dd>De una primera versión centrada en la forma, con hélices toroidales, a un chasis en CATIA V5 pensado para inyección y hélices propias de dos palas.</dd><dt>Validación</dt><dd>Es un diseño: sin prototipo, molde ni ensayo en vuelo. Las cifras son cálculos.</dd></dl></div></div></section>
+<section class="wrap pcase" aria-labelledby="cs-h"><div class="tx2"><h2 id="cs-h" class="wide rvh">El caso</h2><div class="body"><dl class="cf"><dt>Problema</dt><dd>Llevar un concepto de dron aerodinámico a un producto de mapeo con piezas que se puedan fabricar en serie.</dd><dt>Restricciones</dt><dd>Chasis para inyección en PA6 con 30 % de fibra de vidrio, cámara de mapeo en la parte inferior y brazos que se cambian en tierra.</dd><dt>Decisión clave</dt><dd>Un mismo cabezal para distintas envergaduras. Cada brazo se parte a lo largo en dos mitades, dos piezas distintas que se repiten en los cuatro.</dd><dt>Alternativa descartada</dt><dd>Otras tres formas de acoplar los brazos. Se eligió la base ventral por estabilidad y porque simplifica las piezas, con la condición de no comprometer las tensiones del conjunto en vuelo.</dd><dt>Iteración</dt><dd>De una primera versión centrada en la forma, con hélices toroidales, a un chasis en CATIA V5 pensado para inyección y hélices propias de dos palas.</dd><dt>Validación</dt><dd>Es un diseño: sin prototipo, molde ni ensayo en vuelo. Las cifras son cálculos.</dd></dl></div></div></section>
 <section class="band sk" id="band" aria-label="Flujo alrededor del cabezal de BeluG-04, en planta"><div class="bimg"><img src="/img/belug-flujo.svg?v=030a0d4b" alt="" loading="lazy"></div><ol class="bn"><li class="l" style="left:18.8%;top:90.9%"><b>1</b><span>Punto de remanso: la velocidad cae a cero y la presión es máxima (Cp = 1).</span></li><li class="l" style="left:19.7%;top:9.4%"><b>2</b><span>Esquina del morro: el aire gira de golpe y aquí la presión es mínima. Redondearla suaviza el pico.</span></li><li class="r" style="left:54.9%;top:91.4%"><b>3</b><span>Los brazos cruzan la corriente: añaden arrastre e interferencia con el cabezal.</span></li><li class="r" style="left:56.2%;top:9.4%"><b>4</b><span>La planta se estrecha poco a poco: la presión se recupera y el flujo tarda más en separarse.</span></li><li class="r" style="left:77.2%;top:88.3%"><b>5</b><span>Estela de baja presión: cuanto más fina es la cola, más estrecha queda.</span></li></ol><p>Flujo alrededor del cabezal, en planta. Líneas calculadas con flujo potencial 2D, sin viscosidad ni hélices. La estela es ilustrativa.</p></section>
 
      <section class="viewer" id="visor" aria-labelledby="vw-h">
@@ -461,7 +467,7 @@ td:not(:first-child),th:not(:first-child){text-align:right}
 <script>self.ModelViewerElement = { meshoptDecoderLocation: '/assets/vendor/meshopt_decoder.js?v=4e9d0f0e' };</script>
 <script defer src="/assets/vendor/gsap.min.js?v=47da594c"></script>
 <script defer src="/assets/vendor/ScrollTrigger.min.js?v=ba1fa78e"></script>
-<script defer src="/assets/app.js?v=13243191"></script>
+<script defer src="/assets/app.js?v=64f55548"></script>
 
 </body>
 </html>

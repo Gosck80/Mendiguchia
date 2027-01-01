@@ -81,7 +81,8 @@ p,h1,h2,h3,figure{margin:0}
 .hd nav a:hover::after{transform:scaleX(1);transform-origin:left}
 .hd nav a.lang{border:1px solid currentColor;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:650;letter-spacing:.04em;min-width:44px;text-align:center}
 .hd nav a.lang::after{display:none}
-@media(max-width:700px){.hd nav .opt{display:none}.hd nav{gap:14px}.hd .wm{font-size:15px;white-space:nowrap}}
+/* en móvil, dos filas: nombre e idioma arriba, las tres secciones debajo */
+@media(max-width:700px){.hd .in{display:grid;grid-template-columns:auto auto 1fr auto;grid-template-rows:46px 38px;column-gap:24px;height:auto;align-items:center}.hd nav{display:contents}.hd nav a:not(.lang){grid-row:2;white-space:nowrap;font-size:15px;padding:9px 0;justify-self:start}.hd .wm{grid-column:1/4;grid-row:1;font-size:15px;white-space:nowrap;padding:10px 0}.hd nav a.lang{grid-column:4;grid-row:1}.hd nav a::after{left:0;right:0}}
 
 /* Botón */
 .btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;font-size:16px;position:relative;overflow:hidden;isolation:isolate;transition:color .45s var(--e-out)}
@@ -131,6 +132,9 @@ p,h1,h2,h3,figure{margin:0}
 .cf dt{color:var(--ink-2);font-weight:600;white-space:nowrap}
 .cf dd{margin:0}
 .case .aval{margin:16px 0 0;font-size:17px;font-weight:650;max-width:30em}
+.est{margin:16px 0 0;font-size:16px;max-width:32em;text-wrap:balance}.est b{font-weight:700}
+.case .aval + .est{margin-top:8px}
+.card .c{font-size:14px;color:var(--ink-2)}
 .case .hf{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;margin:28px 0 0;padding:0}
 .case .hf b{display:block;font-stretch:115%;font-weight:800;letter-spacing:-.04em;line-height:1;font-size:clamp(32px,3vw,52px)}
 .case .hf span{display:block;margin-top:8px;font-size:15px;line-height:1.35;color:var(--ink-2)}
@@ -389,10 +393,12 @@ td:not(:first-child),th:not(:first-child){text-align:right}
   .ix .im.wh{background:#fff}.ix .im.wh img{object-fit:contain;padding:6%}
 }
 @media(max-width:520px){
-  .ix a{grid-template-columns:36px minmax(0,1fr);grid-template-rows:none;padding:20px 0 28px}
-  .ix .im{grid-column:1/-1;grid-row:auto;aspect-ratio:3/2;margin-bottom:10px}
+  /* índice compacto: la imagen grande y el resumen ya salen en el caso o en su tarjeta */
+  .ix a{grid-template-columns:28px minmax(0,1fr) 88px;grid-template-rows:auto 1fr;gap:6px 12px;padding:14px 0}
+  .ix .n{font-size:20px}.ix .d{display:none}.ix .im{grid-row:1/span 2}
+  .ix .no,.ix .r{font-size:14px}
 }
-@media(max-width:520px){th,td{padding:12px 7px;font-size:15px}.tblw{padding:6px}.g2,.g3,.cards{grid-template-columns:minmax(0,1fr)}.cf{grid-template-columns:minmax(0,1fr);gap:4px}.cf dd{margin-bottom:12px}}
+@media(max-width:520px){th,td{padding:12px 7px;font-size:15px}.tblw{padding:6px}.g2,.g3{grid-template-columns:minmax(0,1fr)}.cards{gap:32px 16px}.card .n{font-size:17px;overflow-wrap:anywhere}.card .d{font-size:15px}.cf{grid-template-columns:minmax(0,1fr);gap:4px}.cf dd{margin-bottom:12px}}
 [tabindex="-1"]:focus{outline:none}
 @media(prefers-reduced-motion:reduce){
   .about .say .w{opacity:1}
@@ -411,11 +417,11 @@ td:not(:first-child),th:not(:first-child){text-align:right}
 <section class="wrap ph-hero">
   <a class="back" href="/#proyectos"><span aria-hidden="true">←</span> All projects</a>
   <h1 class="wide" aria-label="BeluG-04"><span class="mask fit" style="--k:0.1614"><span>BeluG-04</span></span></h1>
-  <div class="sub"><p class="lead rv">Vertical mapping drone designed in CATIA V5: surfaces, Part Design and a parametric assembly with parts intended for injection moulding.</p><dl class="ficha rv"><dt>Responsible for</dt><dd>Personal project</dd><dt>Date</dt><dd>2026 Q4</dd><dt>Tools</dt><dd>CATIA V5 · Blender · 3ds Max</dd></dl></div>
+  <div class="sub"><p class="lead rv">Vertical mapping drone designed in CATIA V5: surfaces, Part Design and a parametric assembly with parts intended for injection moulding.</p><dl class="ficha rv"><dt>Responsible for</dt><dd>Personal project</dd><dt>Status</dt><dd>Design and calculation, no prototype</dd><dt>Date</dt><dd>2026 Q4</dd><dt>Tools</dt><dd>CATIA V5 · Blender · 3ds Max</dd></dl></div>
 </section>
 <div class="pvis"><img class="pimg" src="/img/belug-vuelo.webp?v=cc6a9d7f" alt="BeluG-04" width="2000" height="1125" srcset="/img/belug-vuelo-800.webp?v=1900370b 800w, /img/belug-vuelo.webp?v=cc6a9d7f 2000w" sizes="100vw" fetchpriority="high" decoding="async" data-zoom="/img/belug-vuelo.webp?v=cc6a9d7f"></div>
 <section class="wrap figs"><div class="rv"><span class="n" data-count="2">2</span><span class="l">different parts for all four arms: left half and right half</span></div><div class="rv"><span class="n" data-count="1">1</span><span class="l">CATIA parameter changes the span and updates the whole assembly</span></div><div class="rv"><span class="n" data-count="PA6">PA6</span><span class="l">with 30% glass fibre, planned for injection moulding</span></div><div class="rv"><span class="n" data-count="12">12</span><span class="l">sections shape the head, 140 × 93 × 50 mm</span></div></section>
-<section class="wrap pcase" aria-labelledby="cs-h"><div class="tx2"><h2 id="cs-h" class="wide rvh">The case</h2><div class="body"><dl class="cf"><dt>Problem</dt><dd>Take an aerodynamic drone concept to a mapping product whose parts can be made in series.</dd><dt>Constraints</dt><dd>Chassis for injection moulding in PA6 with 30% glass fibre, mapping camera on the underside and arms that swap on the ground.</dd><dt>Key decision</dt><dd>One head for different spans. Each arm is split lengthwise into two halves, two different parts repeated across all four.</dd><dt>Rejected alternative</dt><dd>Three other ways of attaching the arms. The ventral base was chosen for stability and because it simplifies the parts without compromising, by design, the stresses on the assembly in flight.</dd><dt>Iteration</dt><dd>From a first version focused on form, with toroidal propellers, to a CATIA V5 chassis designed for injection moulding and custom two-blade propellers.</dd><dt>Validation</dt><dd>It is a design: no prototype, mould or flight test yet. Figures are calculations.</dd></dl></div></div></section>
+<section class="wrap pcase" aria-labelledby="cs-h"><div class="tx2"><h2 id="cs-h" class="wide rvh">The case</h2><div class="body"><dl class="cf"><dt>Problem</dt><dd>Take an aerodynamic drone concept to a mapping product whose parts can be made in series.</dd><dt>Constraints</dt><dd>Chassis for injection moulding in PA6 with 30% glass fibre, mapping camera on the underside and arms that swap on the ground.</dd><dt>Key decision</dt><dd>One head for different spans. Each arm is split lengthwise into two halves, two different parts repeated across all four.</dd><dt>Rejected alternative</dt><dd>Three other ways of attaching the arms. The ventral base was chosen for stability and because it simplifies the parts, on the condition that it did not compromise the stresses on the assembly in flight.</dd><dt>Iteration</dt><dd>From a first version focused on form, with toroidal propellers, to a CATIA V5 chassis designed for injection moulding and custom two-blade propellers.</dd><dt>Validation</dt><dd>It is a design: no prototype, mould or flight test yet. Figures are calculations.</dd></dl></div></div></section>
 <section class="band sk" id="band" aria-label="Flow around the BeluG-04 head, top view"><div class="bimg"><img src="/img/belug-flujo.svg?v=030a0d4b" alt="" loading="lazy"></div><ol class="bn"><li class="l" style="left:18.8%;top:90.9%"><b>1</b><span>Stagnation point: velocity drops to zero and pressure peaks (Cp = 1).</span></li><li class="l" style="left:19.7%;top:9.4%"><b>2</b><span>Nose corner: the air turns sharply and pressure is lowest here. A larger radius softens the peak.</span></li><li class="r" style="left:54.9%;top:91.4%"><b>3</b><span>The arms cross the flow: they add drag and interfere with the head.</span></li><li class="r" style="left:56.2%;top:9.4%"><b>4</b><span>The plan narrows gradually: pressure recovers and separation is delayed.</span></li><li class="r" style="left:77.2%;top:88.3%"><b>5</b><span>Low-pressure wake: the finer the tail, the narrower it gets.</span></li></ol><p>Flow around the head, top view. Streamlines computed with 2D potential flow, without viscosity or propellers. The wake is illustrative.</p></section>
 
      <section class="viewer" id="visor" aria-labelledby="vw-h">
@@ -461,7 +467,7 @@ td:not(:first-child),th:not(:first-child){text-align:right}
 <script>self.ModelViewerElement = { meshoptDecoderLocation: '/assets/vendor/meshopt_decoder.js?v=4e9d0f0e' };</script>
 <script defer src="/assets/vendor/gsap.min.js?v=47da594c"></script>
 <script defer src="/assets/vendor/ScrollTrigger.min.js?v=ba1fa78e"></script>
-<script defer src="/assets/app.js?v=13243191"></script>
+<script defer src="/assets/app.js?v=64f55548"></script>
 
 </body>
 </html>

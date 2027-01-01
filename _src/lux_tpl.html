@@ -50,7 +50,8 @@ p,h1,h2,h3,figure{margin:0}
 .hd nav a:hover::after{transform:scaleX(1);transform-origin:left}
 .hd nav a.lang{border:1px solid currentColor;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:650;letter-spacing:.04em;min-width:44px;text-align:center}
 .hd nav a.lang::after{display:none}
-@media(max-width:700px){.hd nav .opt{display:none}.hd nav{gap:14px}.hd .wm{font-size:15px;white-space:nowrap}}
+/* en móvil, dos filas: nombre e idioma arriba, las tres secciones debajo */
+@media(max-width:700px){.hd .in{display:grid;grid-template-columns:auto auto 1fr auto;grid-template-rows:46px 38px;column-gap:24px;height:auto;align-items:center}.hd nav{display:contents}.hd nav a:not(.lang){grid-row:2;white-space:nowrap;font-size:15px;padding:9px 0;justify-self:start}.hd .wm{grid-column:1/4;grid-row:1;font-size:15px;white-space:nowrap;padding:10px 0}.hd nav a.lang{grid-column:4;grid-row:1}.hd nav a::after{left:0;right:0}}
 
 /* Botón */
 .btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:600;font-size:16px;position:relative;overflow:hidden;isolation:isolate;transition:color .45s var(--e-out)}
@@ -100,6 +101,9 @@ p,h1,h2,h3,figure{margin:0}
 .cf dt{color:var(--ink-2);font-weight:600;white-space:nowrap}
 .cf dd{margin:0}
 .case .aval{margin:16px 0 0;font-size:17px;font-weight:650;max-width:30em}
+.est{margin:16px 0 0;font-size:16px;max-width:32em;text-wrap:balance}.est b{font-weight:700}
+.case .aval + .est{margin-top:8px}
+.card .c{font-size:14px;color:var(--ink-2)}
 .case .hf{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;margin:28px 0 0;padding:0}
 .case .hf b{display:block;font-stretch:115%;font-weight:800;letter-spacing:-.04em;line-height:1;font-size:clamp(32px,3vw,52px)}
 .case .hf span{display:block;margin-top:8px;font-size:15px;line-height:1.35;color:var(--ink-2)}
@@ -358,10 +362,12 @@ td:not(:first-child),th:not(:first-child){text-align:right}
   .ix .im.wh{background:#fff}.ix .im.wh img{object-fit:contain;padding:6%}
 }
 @media(max-width:520px){
-  .ix a{grid-template-columns:36px minmax(0,1fr);grid-template-rows:none;padding:20px 0 28px}
-  .ix .im{grid-column:1/-1;grid-row:auto;aspect-ratio:3/2;margin-bottom:10px}
+  /* índice compacto: la imagen grande y el resumen ya salen en el caso o en su tarjeta */
+  .ix a{grid-template-columns:28px minmax(0,1fr) 88px;grid-template-rows:auto 1fr;gap:6px 12px;padding:14px 0}
+  .ix .n{font-size:20px}.ix .d{display:none}.ix .im{grid-row:1/span 2}
+  .ix .no,.ix .r{font-size:14px}
 }
-@media(max-width:520px){th,td{padding:12px 7px;font-size:15px}.tblw{padding:6px}.g2,.g3,.cards{grid-template-columns:minmax(0,1fr)}.cf{grid-template-columns:minmax(0,1fr);gap:4px}.cf dd{margin-bottom:12px}}
+@media(max-width:520px){th,td{padding:12px 7px;font-size:15px}.tblw{padding:6px}.g2,.g3{grid-template-columns:minmax(0,1fr)}.cards{gap:32px 16px}.card .n{font-size:17px;overflow-wrap:anywhere}.card .d{font-size:15px}.cf{grid-template-columns:minmax(0,1fr);gap:4px}.cf dd{margin-bottom:12px}}
 [tabindex="-1"]:focus{outline:none}
 @media(prefers-reduced-motion:reduce){
   .about .say .w{opacity:1}
@@ -406,7 +412,7 @@ const UI = {
     fdm: 'FDM y SLA', silicone: 'Moldeo en silicona', yt: 'Fuera del estudio, diagnostico y reparo coches en mi canal', li: 'Escribir por LinkedIn', made: 'Valladolid · Diseñado y construido por Mendi',
     enlarge: 'Ampliar', image: 'imagen', explore: 'Explóralo', exploreP: 'Arrastra para girar · pellizca o usa + y − para acercar',
     comps: 'Composiciones', zin: 'Acercar', zout: 'Alejar', center: 'Centrar', ctl: 'Controles del robot', modelOf: 'Modelo 3D de', interactive: 'interactivo', back: 'Todos los proyectos',
-    resp: 'Responsable', group: n => `Grupo de ${n} personas`, date: 'Fecha', tools: 'Herramientas', next: 'Siguiente proyecto', close: 'Cerrar', real: 'Tamaño real', fit: 'Ajustar', home: 'Inicio', header: 'Cabecera', main: 'Principal' },
+    state: 'Estado', ctx: 'Contexto', resp: 'Responsable', group: n => `Grupo de ${n} personas`, date: 'Fecha', tools: 'Herramientas', next: 'Siguiente proyecto', close: 'Cerrar', real: 'Tamaño real', fit: 'Ajustar', home: 'Inicio', header: 'Cabecera', main: 'Principal' },
   en: { projects: 'Projects', about: 'About', contact: 'Contact', other: 'ES', otherLabel: 'ES · Versión en español', hero1: 'Product', hero2: 'engineer', role: 'Product engineer',
     see: 'View project', workP: 'Seven projects. The first three are told as case studies: problem, constraints, decisions and what was validated.',
     lede: 'Fourth-year student of Industrial Design and Product Development Engineering (University of Valladolid). Parametric design, GD&T, DFM/DFA and in-house prototyping in FDM and SLA.',
@@ -420,7 +426,7 @@ const UI = {
     fdm: 'FDM & SLA', silicone: 'Silicone moulding', yt: 'Outside the studio, I diagnose and repair cars on my channel', li: 'Message me on LinkedIn', made: 'Valladolid · Designed and built by Mendi',
     enlarge: 'Enlarge', image: 'image', explore: 'Explore it', exploreP: 'Drag to rotate · pinch or use + and − to zoom',
     comps: 'Compositions', zin: 'Zoom in', zout: 'Zoom out', center: 'Reset', ctl: 'Robot controls', modelOf: '3D model of', interactive: 'interactive', back: 'All projects',
-    resp: 'Responsible for', group: n => `Team of ${n} people`, date: 'Date', tools: 'Tools', next: 'Next project', close: 'Close', real: 'Full size', fit: 'Fit', home: 'Home', header: 'Header', main: 'Main' },
+    state: 'Status', ctx: 'Context', resp: 'Responsible for', group: n => `Team of ${n} people`, date: 'Date', tools: 'Tools', next: 'Next project', close: 'Close', real: 'Full size', fit: 'Fit', home: 'Home', header: 'Header', main: 'Main' },
 };
 const t = k => UI[LANG][k];
 const pname = slug => P.find(p => p.slug === slug).name.split(' · ')[0];
@@ -531,16 +537,16 @@ function home() {
   const cases = FLAG().map((p, i) => `
     <article class="case" id="caso-${esc(p.slug)}" aria-labelledby="ch-${esc(p.slug)}">
       <div>
-        <p class="k"><b>${t('caseTag')} ${String(i + 1).padStart(2, '0')}</b><span class="r">${esc(p.reto || '')}</span><span>${esc((p.ficha || [])[1] || '')}</span></p>
+        <p class="k"><b>${t('caseTag')} ${String(i + 1).padStart(2, '0')}</b><span class="r">${esc(p.reto || '')}</span><span>${esc((p.ficha || [])[1] || '')}</span>${p.ctx && !p.aval ? `<span>${esc(p.ctx)}</span>` : ''}</p>
         <h3 class="wide" id="ch-${esc(p.slug)}">${esc(short(p.name))}</h3>
-        <p class="tag">${esc(p.tagline)}</p>${p.aval ? `<p class="aval">${esc(p.aval)}</p>` : ''}${homeFigs(p)}
+        <p class="tag">${esc(p.tagline)}</p>${p.aval ? `<p class="aval">${esc(p.aval)}</p>` : ''}${p.estado ? `<p class="est"><b>${t('state')}:</b> ${esc(p.estado)}</p>` : ''}${homeFigs(p)}
         ${caseDl(p, ['problema', 'restriccion', 'decision', 'descartado'])}
         <p class="go"><a class="btn" href="${PH(p.slug)}">${t('readCase')} <span class="ar" aria-hidden="true">→</span></a></p>
       </div>
-      <div>${m3d(p, 'm3-' + p.slug)}${homeBtns(p)}<p class="mdesc" id="m3-${esc(p.slug)}-d">${esc(t('modelOf'))} ${esc(short(p.name))}: ${esc(modelDesc(p))}</p></div>
+      <div>${m3d(p, 'm3-' + p.slug)}${homeBtns(p)}<p class="${p.model && p.model.desc ? 'mdesc' : 'seo'}" id="m3-${esc(p.slug)}-d">${esc(t('modelOf'))} ${esc(short(p.name))}${p.model && p.model.desc ? ': ' + esc(p.model.desc) : ''}</p></div>
     </article>`).join('');
   const cards = REST().map(p => `
-    <a class="card" href="${PH(p.slug)}"><span class="im ${p.coverKind !== 'photo' ? 'wh' : ''}"><img src="${esc(p.cover.src)}" alt=""${rs(p.cover.src, '(max-width:520px) 100vw, 33vw')} loading="lazy" decoding="async"></span><span class="n">${esc(short(p.name))}</span><span class="r">${esc(p.reto || '')}</span><span class="d">${esc(p.tagline)}</span></a>`).join('');
+    <a class="card" href="${PH(p.slug)}"><span class="im ${p.coverKind !== 'photo' ? 'wh' : ''}"><img src="${esc(p.cover.src)}" alt=""${rs(p.cover.src, '(max-width:520px) 100vw, 33vw')} loading="lazy" decoding="async"></span><span class="n">${esc(short(p.name))}</span><span class="r">${esc(p.reto || '')}</span><span class="d">${esc(p.tagline)}</span><span class="c">${esc([p.ctx, p.estado].filter(Boolean).join(' · '))}</span></a>`).join('');
   return `
 <section class="hero" id="inicio">
   <div class="wrap in"><h1 class="wide" id="hh" aria-label="${esc(t('role'))}"><span class="mask fill"${kw(t('hero1'))}><span>${chars(t('hero1'))}</span></span><span class="mask fill l2"${kw(t('hero2'))}><span>${chars(t('hero2'), t('hero1').length)}</span></span></h1>
@@ -661,7 +667,7 @@ function project(p) {
 <section class="wrap ph-hero">
   <a class="back" href="${AH('proyectos')}"><span aria-hidden="true">←</span> ${t('back')}</a>
   <h1 class="wide" aria-label="${esc(nm)}">${masked(lines(nm, nm.split(' ').length > 1 ? 2 : 1), 'fit')}</h1>
-  <div class="sub"><p class="lead rv">${esc(p.tagline)}</p>${p.ficha ? `<dl class="ficha rv"><dt>${t('resp')}</dt><dd>${esc(p.ficha[0])}${p.grupo ? `<span class="grp">&nbsp;·</span> <span class="grp">${esc(t('group')(p.grupo))}</span>` : ''}</dd><dt>${t('date')}</dt><dd>${esc(p.ficha[1])}</dd><dt>${t('tools')}</dt><dd>${esc(p.ficha[2])}</dd></dl>` : ''}</div>
+  <div class="sub"><p class="lead rv">${esc(p.tagline)}</p>${p.ficha ? `<dl class="ficha rv"><dt>${t('resp')}</dt><dd>${esc(p.ficha[0])}${p.grupo ? `<span class="grp">&nbsp;·</span> <span class="grp">${esc(t('group')(p.grupo))}</span>` : ''}</dd>${p.ctx ? `<dt>${t('ctx')}</dt><dd>${esc(p.ctx)}</dd>` : ''}${p.estado ? `<dt>${t('state')}</dt><dd>${esc(p.estado)}</dd>` : ''}<dt>${t('date')}</dt><dd>${esc(p.ficha[1])}</dd><dt>${t('tools')}</dt><dd>${esc(p.ficha[2])}</dd></dl>` : ''}</div>
 </section>
 ${hero}
 ${figs}
