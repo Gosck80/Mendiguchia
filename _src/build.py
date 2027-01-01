@@ -24,12 +24,15 @@ def asset_url(path):
     return '%s?v=%s' % (path, ver(path))
 def assets(s):
     # rutas absolutas y versión en cada archivo, porque /img y /models se cachean un año
-    s = re.sub(r"/assets/vendor/([\w.-]+\.js)(?!\?)", lambda m: asset_url('/assets/vendor/' + m.group(1)), s)
+    s = re.sub(r"/assets/vendor/([\w.-]+\.(?:js|woff2))(?!\?)", lambda m: asset_url('/assets/vendor/' + m.group(1)), s)
     s = s.replace("const PATHS = false;", "const PATHS = true;").replace("const IMG = s => 'img/' + s;", "const IMG = s => '/img/' + s;")
     s = re.sub(r"IMG\('([^']+)'\)", lambda m: "'%s'" % asset_url('/img/' + web(m.group(1))), s)
     s = re.sub(r"(['\"])(?:/)?models/([\w-]+)\.glb(?:\.wasm)?\1", lambda m: "%s/models/%s.glb?v=%s%s" % (m.group(1), m.group(2), ver('/models/%s.glb' % m.group(2)), m.group(1)), s)
     s = re.sub(r"(['\"])(?:/)?img/([\w.-]+)\1", lambda m: "%s%s%s" % (m.group(1), asset_url('/img/' + web(m.group(2))), m.group(1)), s)
     return s
+tpl = tpl.replace('/*__ANCHOS__*/{}', json.dumps(json.load(open(HERE / 'anchos.json')), ensure_ascii=False) if (HERE / 'anchos.json').exists() else '{}')
+tpl = tpl.replace('/*__SM__*/{}', json.dumps(json.load(open(HERE / 'imagenes-moviles.json'))))
+SM = json.load(open(HERE / 'imagenes-moviles.json'))
 data_js = assets(json.dumps(DATAS, ensure_ascii=False))
 body = assets(tpl.replace('/*__DATA__*/', data_js))
 # HTML de cada página renderizado con Node, con las mismas funciones que el navegador: el contenido existe sin JavaScript
@@ -39,6 +42,10 @@ _r = subprocess.run(['node', str(HERE / 'ssr.js'), _t.name], capture_output=True
 if _r.returncode: sys.exit(_r.stderr)
 SSR = json.loads(_r.stdout)
 pathlib.Path(_t.name).unlink()
+# datos y código van en un archivo aparte, común a todas las páginas y en caché; el HTML ya trae el contenido
+_i = body.index('<script>\nconst DATAS ='); _j = body.index('</script>', _i)
+(OUT / 'assets' / 'app.js').write_text(body[_i + len('<script>\n'):_j], encoding='utf-8')
+body = body[:_i] + '<script defer src="%s"></script>' % asset_url('/assets/app.js') + body[_j + len('</script>'):]
 # la plantilla trae su propia cabecera mínima: se separa del cuerpo
 body = re.sub(r'^\s*<meta charset="utf-8">\s*<title>.*?</title>\s*<meta name="claude:viewport-fit-sides"[^>]*>\s*', '', body, flags=re.S)
 person = {"@context": "https://schema.org", "@type": "Person", "@id": BASE + "/#persona", "name": NAME, "givenName": "Óscar", "familyName": "Ramón Mendiguchía",
@@ -83,6 +90,7 @@ def head(lang, title, desc, path, alt, image, ld, pre=''):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="google-site-verification" content="4uTWSXBqHokK83WS0hxgulw6_TuUM_2P6R0Kl9rAQEQ">
 <link rel="icon" href="/assets/favicon.svg">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="{asset_url('/assets/vendor/archivo.woff2')}">
 {pre}
 <style>.seo{{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}}</style>
 {''.join('<script type="application/ld+json">%s</script>' % json.dumps(x, ensure_ascii=False) for x in ld)}
@@ -102,20 +110,19 @@ def seo_text(lang, p=None):
     return f'<div class="seo">{inner}</div>'
 def page(lang, path, alt, title, desc, image, ld, p=None):
     key = p['slug'] if p else 'home'
-    b = body.replace('<main id="app"></main>', f'<main id="app" data-ssr="{key}:{lang}">{SSR[lang][key]}</main>')
+    b = body.replace('<main id="app" data-first></main>', f'<main id="app" data-first data-ssr="{key}:{lang}">{SSR[lang][key]}</main>')
     if lang == 'es':   # cabecera ya en español antes de que arranque la aplicación
         for x, y in (('>Projects</a>', '>Proyectos</a>'), ('>About</a>', '>Sobre mí</a>'), ('>Contact</a>', '>Contacto</a>'),
-                     ('hreflang="es" lang="es" aria-label="Versión en español">ES</a>', 'hreflang="en" lang="en" aria-label="English version">EN</a>'),
+                     ('hreflang="es" lang="es" aria-label="ES · Versión en español">ES</a>', 'hreflang="en" lang="en" aria-label="EN · English version">EN</a>'),
                      ('aria-label="Header"', 'aria-label="Cabecera"'), ('<nav aria-label="Main">', '<nav aria-label="Principal">')):
             b = b.replace(x, y, 1)
     pre = ''
     if p:
         h = p.get('hero') or p['cover']
-        pre += f'<link rel="preload" as="image" href="{asset_url("/" + web_path(h["src"]))}" fetchpriority="high">\n'
-        if p.get('model'):
-            # el modelo no se precarga: competía con la imagen principal; autoMount lo pide en cuanto la página está lista
-            pre += f'<link rel="modulepreload" href="{asset_url("/assets/vendor/model-viewer.min.js")}">\n'
-            pre += f'<link rel="preload" as="script" href="{asset_url("/assets/vendor/meshopt_decoder.js")}">\n'
+        src = asset_url("/" + web_path(h["src"])); v = SM.get(web_path(h["src"]))
+        ss = f' imagesrcset="{asset_url("/" + v[1])} 800w, {src} {v[0]}w" imagesizes="100vw"' if v else ''
+        pre += f'<link rel="preload" as="image" href="{src}"{ss} fetchpriority="high">\n'
+        # el visor y su modelo se piden con el primer gesto o al acercarse (autoMount)
     return head(lang, title, desc, path, alt, image, ld, pre) + b + '\n</body>\n</html>\n'
 DESC = {'es': 'Diez proyectos de producto: bocetos, planos acotados, modelos 3D, prototipos y lo que hubo que cambiar por el camino.',
         'en': 'Ten product projects: sketches, dimensioned drawings, 3D models, prototypes and what had to change along the way.'}

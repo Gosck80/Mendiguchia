@@ -9,6 +9,7 @@ index.html, proyectos/*.html   páginas publicadas (generadas)
 models/                        modelos 3D (.glb)
 img/                           imágenes
 assets/favicon.svg             icono
+assets/app.js                  datos y código, comunes a todas las páginas (generado)
 _src/                          plantilla, datos y generador (no se publica)
 ```
 
@@ -33,6 +34,13 @@ Necesita Node.js instalado: `_src/ssr.js` renderiza el HTML de cada página con 
 Los proyectos con campo `caso` en `_src/data.json` salen como casos completos en la portada (problema, restricciones, decisión clave, alternativa descartada, iteración, validación, aprendizaje); los demás, como fichas breves. Los campos vacíos no se muestran.
 
 El generador añade `?v=<hash>` a cada imagen y modelo, porque `/img` y `/models` se cachean un año.
+
+## Rendimiento
+
+- El HTML sale con el contenido y los scripts van diferidos. La animación de entrada de la primera carga es CSS (`data-first`).
+- El visor 3D y su modelo se piden con el primer gesto o al verse en pantalla.
+- `_src/imagenes-moviles.json` lista las portadas con versión de 800 px (`img/*-800.webp`): al cambiar una portada, rehacer su versión pequeña.
+- `_src/anchos.json` guarda el ancho de los títulos; se regenera con `_src/anchos.js` al añadir un proyecto.
 
 ## Redirecciones
 

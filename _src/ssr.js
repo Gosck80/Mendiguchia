@@ -7,7 +7,7 @@ const dummy = new Proxy(function () {}, { get: (t, k) => k === Symbol.toPrimitiv
 const ctx = { document: dummy, localStorage: dummy, history: dummy, getComputedStyle: dummy, matchMedia: () => ({ matches: false }), location: { pathname: '/', hash: '' },
   addEventListener() {}, removeEventListener() {}, ResizeObserver: class { observe() {} }, requestAnimationFrame() {}, performance: { now: () => 0 },
   innerWidth: 1440, innerHeight: 900, scrollY: 0, scrollTo() {}, scrollBy() {}, setTimeout() {}, clearTimeout() {}, console };
-ctx.window = ctx;
+ctx.window = ctx; ctx.customElements = { get: () => true };
 vm.createContext(ctx);
 vm.runInContext(js + `
 ;globalThis.__R = { lang: l => { LANG = l; P = DATAS[l].projects; }, home: () => home(), project: s => project(P.find(p => p.slug === s)), slugs: () => P.map(p => p.slug) };`, ctx);

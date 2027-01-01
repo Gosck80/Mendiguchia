@@ -1,15 +1,14 @@
 <meta charset="utf-8">
 <title>Óscar Ramón Mendiguchía · Product engineer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,100,400&display=swap">
 <style>
+/* Archivo (licencia OFL), en la propia web: ejes wght 400–800 y wdth 100–125, los que se usan */
+@font-face{font-family:'Archivo';font-weight:400 800;font-stretch:100% 125%;font-display:swap;src:url('/assets/vendor/archivo.woff2') format('woff2')}
 /* Lámina de taller: papel de plano frío, tinta casi negra y un naranja de señal.
    Una sola familia (Archivo) que va de texto normal a ancho extendido para los titulares. */
 :root{
   --paper:#ECEDEE; --paper-2:#E1E3E5; --ink:#0B0C0D; --ink-2:#4E545B; --night:#0B0C0D; --night-2:#16181B; --on-night:#EEEFF0; --on-night-2:#9EA5AD;
-  --signal:#FF4D1A; --white:#FFFFFF;
+  --signal:#FF4D1A; --signal-s:#BA2F00; --signal-l:#EB3F0C; --white:#FFFFFF;
   --f:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
   --gut:max(20px,env(safe-area-inset-left,0px));
   --e-out:cubic-bezier(.16,1,.3,1);
@@ -28,6 +27,17 @@ p,h1,h2,h3,figure{margin:0}
 .mask{display:block;overflow:hidden;padding-top:.16em;margin-top:-.16em;padding-bottom:.06em;margin-bottom:-.06em}
 .mask>span{display:block;will-change:transform}
 .fit,.fill{white-space:nowrap}
+/* --k: tamaño de letra por ancho disponible, medido una vez (_src/anchos.json); evita el salto al cargar la fuente */
+.hero h1,.ph-hero h1{container-type:inline-size}
+.fill[style*="--k"]{font-size:min(calc(var(--k)*100cqi),30svh)}
+.ph-hero .fit[style*="--k"]{font-size:min(11vw,200px,calc(var(--k)*100cqi))}
+@keyframes sube{from{transform:translateY(115%) rotate(var(--g,0deg))}}
+@keyframes entra{from{transform:translateY(24px)}}
+@media(prefers-reduced-motion:no-preference){
+  [data-first] .hero .ch{--g:6deg;animation:sube 1.3s var(--e-out) calc(.1s + var(--i)*.035s) backwards}
+  [data-first] .ph-hero h1 .mask>span{animation:sube 1.3s var(--e-out) .1s backwards}
+  [data-first] .ph-hero .back,[data-first] .ph-hero .sub>*{animation:entra 1.1s var(--e-out) .15s backwards}
+}
 
 /* Cabecera */
 .hd{position:fixed;left:0;right:0;top:0;z-index:30;background:var(--paper);color:var(--ink);pointer-events:none}
@@ -72,10 +82,10 @@ p,h1,h2,h3,figure{margin:0}
 .ix{list-style:none;margin:0;padding:0;border-top:1px solid rgba(11,12,13,.18)}
 .ix li{border-bottom:1px solid rgba(11,12,13,.14)}
 .ix a{display:grid;grid-template-columns:56px minmax(0,4fr) minmax(0,3fr) minmax(0,5fr);gap:8px 24px;align-items:baseline;padding:20px 0;text-decoration:none;transition:color .3s ease}
-.ix a:hover .n{color:var(--signal)}
+.ix a:hover .n{color:var(--signal-l)}
 .ix .no{font-variant-numeric:tabular-nums;color:var(--ink-2);font-size:15px}
 .ix .n{font-stretch:118%;font-weight:750;letter-spacing:-.03em;text-transform:uppercase;font-size:clamp(24px,2.4vw,40px);line-height:1;transition:color .3s ease}
-.ix .r{font-size:15px;font-weight:650;color:var(--signal)}
+.ix .r{font-size:15px;font-weight:650;color:var(--signal-s)}
 .ix .d{font-size:16px;color:var(--ink-2)}
 .ix .im{display:none}   /* con ratón, la imagen es la que sigue al cursor (.float) */
 
@@ -83,7 +93,7 @@ p,h1,h2,h3,figure{margin:0}
 .cases{padding-block:40px 0}
 .case{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:40px 56px;align-items:start;padding-block:96px;border-top:1px solid rgba(11,12,13,.18)}
 .case .k{font-size:15px;color:var(--ink-2);display:flex;gap:16px;flex-wrap:wrap}
-.case .k b{font-weight:700}.case .k .r{color:var(--signal);font-weight:650}
+.case .k b{font-weight:700}.case .k .r{color:var(--signal-s);font-weight:650}
 .case h3{font-size:clamp(44px,5.6vw,100px);margin:18px 0 20px}
 .case .tag{font-size:clamp(18px,1.5vw,22px);line-height:1.4;max-width:30em}
 .cf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 24px;margin:32px 0 0;font-size:16px}
@@ -112,8 +122,8 @@ p,h1,h2,h3,figure{margin:0}
 .card .im.wh{background:#fff}.card .im.wh img{object-fit:contain;padding:6%}
 .card:hover .im img{transform:scale(1.05)}
 .card .n{font-stretch:118%;font-weight:750;letter-spacing:-.03em;text-transform:uppercase;font-size:clamp(24px,2vw,34px);line-height:1}
-.card:hover .n{color:var(--signal)}
-.card .r{font-size:14px;font-weight:650;color:var(--signal)}
+.card:hover .n{color:var(--signal-l)}
+.card .r{font-size:14px;font-weight:650;color:var(--signal-s)}
 .card .d{font-size:16px;color:var(--ink-2)}
 
 /* Proyectos */
@@ -135,7 +145,7 @@ p,h1,h2,h3,figure{margin:0}
 .about{background:var(--paper-2);padding-block:200px}
 .about .in{display:flex;flex-direction:column;gap:72px}
 .about .abc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px;border-top:1px solid rgba(11,12,13,.18);padding-top:32px}
-.about h3{font-size:15px;font-weight:700;color:var(--signal);margin:0 0 12px;letter-spacing:.01em}
+.about h3{font-size:15px;font-weight:700;color:var(--signal-s);margin:0 0 12px;letter-spacing:.01em}
 .about .abc p,.about .abc li{font-size:17px}
 .about .abc ul{margin:10px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
 .about .abc a{font-weight:650}
@@ -218,7 +228,7 @@ p,h1,h2,h3,figure{margin:0}
 .pvis .hint button:disabled{opacity:.45;cursor:default}
 .figs{padding-block:120px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}
 .figs .n{font-stretch:125%;font-weight:800;letter-spacing:-.05em;font-size:clamp(46px,5.2vw,96px);line-height:.88;display:block}
-.figs div:first-child .n{color:var(--signal)}
+.figs div:first-child .n{color:var(--signal-l)}
 .figs .l{display:block;margin-top:14px;font-size:17px}
 .blk{padding-block:120px 0}
 .tx2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 64px;align-items:start}
@@ -252,6 +262,7 @@ p,h1,h2,h3,figure{margin:0}
 .drawband + .blk{padding-top:120px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:16px 18px;text-align:left;font-size:17px}
+tbody th{font-weight:400}
 thead th{font-weight:600;color:var(--ink-2);border-bottom:1px solid rgba(11,12,13,.2)}
 tbody tr+tr td{border-top:1px solid rgba(11,12,13,.12)}
 td:not(:first-child),th:not(:first-child){text-align:right}
@@ -259,11 +270,11 @@ td:not(:first-child),th:not(:first-child){text-align:right}
 .steps{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 64px;align-items:center}
 .steps ol{list-style:none;margin:0;padding:0;counter-reset:s;display:flex;flex-direction:column;gap:24px}
 .steps li{counter-increment:s;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:baseline}
-.steps li::before{content:counter(s);font-stretch:125%;font-weight:800;font-size:48px;line-height:1;color:var(--signal)}
+.steps li::before{content:counter(s);font-stretch:125%;font-weight:800;font-size:48px;line-height:1;color:var(--signal-l)}
 .nextp{display:block;text-decoration:none;background:var(--night);color:var(--on-night);margin-top:200px;padding-block:120px;overflow:hidden}
 .nextp .k{font-size:17px;color:var(--on-night-2)}
 .nextp .t{font-size:min(11vw,200px);margin-top:20px;transition:color .4s ease}
-.nextp:hover .t{color:var(--signal)}
+.nextp:hover .t{color:var(--signal-l)}
 .nextp .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:40px;align-items:end}
 .nextp .im{overflow:hidden;aspect-ratio:4/3}
 .nextp .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--e-out)}
@@ -278,7 +289,7 @@ td:not(:first-child),th:not(:first-child){text-align:right}
 .co svg line{stroke:var(--on-night);stroke-width:.12;vector-effect:non-scaling-stroke;stroke-width:1px}
 .co svg circle{fill:var(--signal)}
 .co .cl{position:absolute;transform:translateY(-50%);font-size:clamp(11px,1vw,15px);font-weight:600;color:var(--on-night);white-space:nowrap;display:flex;gap:8px;align-items:center}
-.co .cl b{color:var(--signal);font-variant-numeric:tabular-nums}
+.co .cl b{color:var(--signal-s);font-variant-numeric:tabular-nums}
 .co .cl.l{right:85.5%}.co .cl.r{left:80.5%}
 .co .cd{display:none}
 .co .clist{display:none}
@@ -358,17 +369,16 @@ td:not(:first-child),th:not(:first-child){text-align:right}
 <header class="hd" aria-label="Header">
   <div class="wrap in">
     <a class="wm" href="#">Óscar Ramón Mendiguchía</a>
-    <nav aria-label="Main"><a class="opt" data-a="proyectos" href="#proyectos">Projects</a><a class="opt" data-a="sobre-mi" href="#sobre-mi">About</a><a data-a="contacto" href="#contacto">Contact</a><a class="lang" id="lang" href="#" hreflang="es" lang="es" aria-label="Versión en español">ES</a></nav>
+    <nav aria-label="Main"><a class="opt" data-a="proyectos" href="#proyectos">Projects</a><a class="opt" data-a="sobre-mi" href="#sobre-mi">About</a><a data-a="contacto" href="#contacto">Contact</a><a class="lang" id="lang" href="#" hreflang="es" lang="es" aria-label="ES · Versión en español">ES</a></nav>
   </div>
 </header>
 <div class="veil" aria-hidden="true"><span id="veilT"></span></div>
-<main id="app"></main>
+<main id="app" data-first></main>
 <div class="float" id="float" aria-hidden="true"></div>
 
 <script>self.ModelViewerElement = { meshoptDecoderLocation: '/assets/vendor/meshopt_decoder.js' };</script>
-<script src="/assets/vendor/gsap.min.js"></script>
-<script src="/assets/vendor/ScrollTrigger.min.js"></script>
-<script type="module" src="/assets/vendor/model-viewer.min.js"></script>
+<script defer src="/assets/vendor/gsap.min.js"></script>
+<script defer src="/assets/vendor/ScrollTrigger.min.js"></script>
 <script>
 const DATAS = /*__DATA__*/;
 const PATHS = false;
@@ -380,7 +390,7 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 let LANG = PATHS ? langOf(location.pathname) : (lsGet('lang') === 'es' ? 'es' : 'en');
 let P = DATAS[LANG].projects;
 const UI = {
-  es: { projects: 'Proyectos', about: 'Sobre mí', contact: 'Contacto', other: 'EN', otherLabel: 'English version', hero1: 'Ingeniero', hero2: 'de producto', role: 'Ingeniero de producto',
+  es: { projects: 'Proyectos', about: 'Sobre mí', contact: 'Contacto', other: 'EN', otherLabel: 'EN · English version', hero1: 'Ingeniero', hero2: 'de producto', role: 'Ingeniero de producto',
     see: 'Ver proyecto', workP: 'Siete proyectos. Los tres primeros, contados como casos: problema, restricciones, decisiones y lo que se validó.',
     lede: 'Estudiante de 4.º de Ingeniería en Diseño Industrial y Desarrollo de Producto (UVa). Diseño paramétrico, GD&T, DFM/DFA y prototipado propio en FDM y SLA.',
     seeWork: 'Ver proyectos', colP: 'Proyecto', colR: 'Reto', colD: 'Resultado', caseTag: 'Caso', cases: 'Casos', more: 'Más proyectos', readCase: 'Leer el caso completo',
@@ -394,7 +404,7 @@ const UI = {
     enlarge: 'Ampliar', image: 'imagen', explore: 'Explóralo', exploreP: 'Arrastra para girar · pellizca o usa + y − para acercar',
     comps: 'Composiciones', zin: 'Acercar', zout: 'Alejar', center: 'Centrar', ctl: 'Controles del robot', modelOf: 'Modelo 3D de', interactive: 'interactivo', back: 'Todos los proyectos',
     resp: 'Responsable', group: n => `Grupo de ${n} personas`, date: 'Fecha', tools: 'Herramientas', next: 'Siguiente proyecto', close: 'Cerrar', real: 'Tamaño real', fit: 'Ajustar', home: 'Inicio', header: 'Cabecera', main: 'Principal' },
-  en: { projects: 'Projects', about: 'About', contact: 'Contact', other: 'ES', otherLabel: 'Versión en español', hero1: 'Product', hero2: 'engineer', role: 'Product engineer',
+  en: { projects: 'Projects', about: 'About', contact: 'Contact', other: 'ES', otherLabel: 'ES · Versión en español', hero1: 'Product', hero2: 'engineer', role: 'Product engineer',
     see: 'View project', workP: 'Seven projects. The first three are told as case studies: problem, constraints, decisions and what was validated.',
     lede: 'Fourth-year student of Industrial Design and Product Development Engineering (University of Valladolid). Parametric design, GD&T, DFM/DFA and in-house prototyping in FDM and SLA.',
     seeWork: 'See projects', colP: 'Project', colR: 'Challenge', colD: 'Outcome', caseTag: 'Case', cases: 'Case studies', more: 'More projects', readCase: 'Read the full case',
@@ -421,13 +431,17 @@ const hasG = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined'
 if (hasG) gsap.registerPlugin(ScrollTrigger);
 const short = n => n.split(' · ')[0];
 const lines = (txt, n) => { const w = txt.split(' '); if (w.length === 1) return [txt]; const k = Math.ceil(w.length / n); const out = []; for (let i = 0; i < w.length; i += k) out.push(w.slice(i, i + k).join(' ')); return out; };
-const masked = (ls, cls = '') => ls.map((l, i) => `<span class="mask ${cls}${i ? ' l2' : ''}"><span>${esc(l)}</span></span>`).join('');
-const chars = t => [...t].map(c => c === ' ' ? ' ' : `<span class="ch">${esc(c)}</span>`).join('');
+const ANCHOS = /*__ANCHOS__*/{};
+const HEROK = { Ingeniero: .138, 'de producto': .1024, Product: .1557, engineer: .14 };   // cuerpo de la portada por ancho de titular
+const kw = l => HEROK[l] || ANCHOS[l] ? ` style="--k:${HEROK[l] || (.99 / ANCHOS[l]).toFixed(4)}"` : '';   // ANCHOS: ancho del texto en em
+const masked = (ls, cls = '') => ls.map((l, i) => `<span class="mask ${cls}${i ? ' l2' : ''}"${kw(l)}><span>${esc(l)}</span></span>`).join('');
+const chars = (t, n = 0) => [...t].map((c, j) => [c, j + n]).map(([c, i]) => c === ' ' ? ' ' : `<span class="ch" style="--i:${i}">${esc(c)}</span>`).join('');
 
 /* Titulares: cada línea cabe siempre en su ancho con la fuente real.
    .fill ocupa el ancho exacto; .fit solo se reduce si no cabe; el resto de titulares se reduce si una palabra desborda. */
 function fitText() {
   document.querySelectorAll('.fit,.fill').forEach(el => {
+    if (el.style.getPropertyValue('--k')) return;   // ya lo resuelve el CSS
     el.style.fontSize = '';
     const cs = getComputedStyle(el), avail = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     if (!avail) return;
@@ -474,6 +488,9 @@ const goTo = el => {
 
 /* ---------- Portada ---------- */
 const IMG = s => 'img/' + s;
+const SM = /*__SM__*/{};
+/* srcset con la versión de 800 px cuando existe */
+const rs = (src, sizes) => SM[src] ? ` srcset="${esc(SM[src][1])} 800w, ${esc(src)} ${SM[src][0]}w" sizes="${sizes}"` : '';
 /* Enlaces: en la web publicada cada proyecto tiene su URL; en la vista previa se usan anclas */
 const HOME = () => LANG === 'en' ? '/' : '/es';
 const PH = s => PATHS ? (LANG === 'en' ? '/projects/' : '/proyectos/') + s : '#p-' + s;
@@ -485,7 +502,7 @@ const caseDl = (p, keys = CASE_KEYS) => p.caso ? `<dl class="cf">${keys.filter(k
 const modelDesc = p => (p.model && p.model.desc) || [p.tagline, p.caso && p.caso.decision].filter(Boolean).join(' ');
 /* Póster estático; el modelo solo se descarga al pulsar */
 function m3d(p, id) {
-  return `<div class="m3d ${p.coverKind !== 'photo' ? 'wh' : ''}" id="${id}" data-slug="${esc(p.slug)}"><img src="${esc(p.cover.src)}" alt="${esc(short(p.name))}" loading="lazy" decoding="async">${prov(p.prov)}${p.model && id !== 'm3v' ? `<button type="button" class="ld" aria-describedby="${id}-d">${t('load3d')}</button>` : ''}</div>`;
+  return `<div class="m3d ${p.coverKind !== 'photo' ? 'wh' : ''}" id="${id}" data-slug="${esc(p.slug)}"><img src="${esc(p.cover.src)}" alt="${esc(short(p.name))}"${rs(p.cover.src, '(min-width:900px) 50vw, 100vw')} loading="lazy" decoding="async">${prov(p.prov)}${p.model && id !== 'm3v' ? `<button type="button" class="ld" aria-describedby="${id}-d">${t('load3d')}</button>` : ''}</div>`;
 }
 // casos principales de la portada, elegidos por Óscar; el resto va en «Más proyectos» y conserva su caso en la página
 const MAIN = ['belug-04', 'origon', 'dron-generativo', 'zaiclop'];
@@ -507,7 +524,7 @@ const homeFigs = p => { const fs = (HOMEFIG[p.slug] || []).map(i => (p.figures |
 function home() {
   const ord = [...FLAG(), ...REST()];
   const ix = ord.map((p, i) => `
-    <li><a href="${PH(p.slug)}" data-i="${P.indexOf(p)}"><span class="im${p.coverKind !== 'photo' ? ' wh' : ''}"><img src="${esc(p.cover.src)}" alt="" loading="lazy" decoding="async"></span><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="n">${esc(short(p.name))}</span><span class="r">${esc(p.reto || '')}</span><span class="d">${esc(p.tagline)}</span></a></li>`).join('');
+    <li><a href="${PH(p.slug)}" data-i="${P.indexOf(p)}"><span class="im${p.coverKind !== 'photo' ? ' wh' : ''}"><img src="${esc(p.cover.src)}" alt=""${rs(p.cover.src, '(max-width:520px) 100vw, 40vw')} loading="lazy" decoding="async"></span><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="n">${esc(short(p.name))}</span><span class="r">${esc(p.reto || '')}</span><span class="d">${esc(p.tagline)}</span></a></li>`).join('');
   const cases = FLAG().map((p, i) => `
     <article class="case" id="caso-${esc(p.slug)}" aria-labelledby="ch-${esc(p.slug)}">
       <div>
@@ -520,10 +537,10 @@ function home() {
       <div>${m3d(p, 'm3-' + p.slug)}${homeBtns(p)}<p class="mdesc" id="m3-${esc(p.slug)}-d">${esc(t('modelOf'))} ${esc(short(p.name))}: ${esc(modelDesc(p))}</p></div>
     </article>`).join('');
   const cards = REST().map(p => `
-    <a class="card" href="${PH(p.slug)}"><span class="im ${p.coverKind !== 'photo' ? 'wh' : ''}"><img src="${esc(p.cover.src)}" alt="" loading="lazy" decoding="async"></span><span class="n">${esc(short(p.name))}</span><span class="r">${esc(p.reto || '')}</span><span class="d">${esc(p.tagline)}</span></a>`).join('');
+    <a class="card" href="${PH(p.slug)}"><span class="im ${p.coverKind !== 'photo' ? 'wh' : ''}"><img src="${esc(p.cover.src)}" alt=""${rs(p.cover.src, '(max-width:520px) 100vw, 33vw')} loading="lazy" decoding="async"></span><span class="n">${esc(short(p.name))}</span><span class="r">${esc(p.reto || '')}</span><span class="d">${esc(p.tagline)}</span></a>`).join('');
   return `
 <section class="hero" id="inicio">
-  <div class="wrap in"><h1 class="wide" id="hh" aria-label="${esc(t('role'))}"><span class="mask fill"><span>${chars(t('hero1'))}</span></span><span class="mask fill l2"><span>${chars(t('hero2'))}</span></span></h1>
+  <div class="wrap in"><h1 class="wide" id="hh" aria-label="${esc(t('role'))}"><span class="mask fill"${kw(t('hero1'))}><span>${chars(t('hero1'))}</span></span><span class="mask fill l2"${kw(t('hero2'))}><span>${chars(t('hero2'), t('hero1').length)}</span></span></h1>
     <div class="lede"><p>${esc(t('lede'))}</p><a class="btn" href="${AH('proyectos')}">${t('seeWork')} <span class="ar" aria-hidden="true">↓</span></a></div></div>
 </section>
 
@@ -586,7 +603,7 @@ function callouts(b) {
   const lines = b.points.map(([x, y, , sd, ly], k) => `<line x1="${x}" y1="${y * ar / 100}" x2="${lx[sd]}" y2="${ly * ar / 100}"/><circle cx="${x}" cy="${y * ar / 100}" r=".45"/>`).join('');
   const labs = b.points.map(([x, y, l, sd, ly], k) => `<span class="cl ${sd}" style="top:${ly}%${b.l && sd === 'l' ? `;right:${100.5 - b.l}%` : ''}"><b>${k + 1}</b>${esc(l)}</span>`).join('');
   const dots = b.points.map(([x, y], k) => `<span class="cd" style="left:${x}%;top:${y}%">${k + 1}</span>`).join('');
-  return `<section class="wrap blk"><figure class="fig co"><div class="cbx${b.zoomMobile ? ' zm' : ''}" data-zoom="${esc(it.src)}" data-cap="${esc(it.cap || '')}" role="button" tabindex="0" aria-label="${t('enlarge')}: ${esc(it.cap || t('image'))}"><div class="cin">
+  return `<section class="wrap blk"><figure class="fig co"><div class="cbx${b.zoomMobile ? ' zm' : ''}" data-zoom="${esc(it.src)}" data-cap="${esc(it.cap || '')}" role="button" tabindex="0" aria-label="${esc(b.points.map(([, , l], k) => `${k + 1}${l}`).join(' '))}. ${t('enlarge')}: ${esc(it.cap || t('image'))}"><div class="cin">
     <img src="${esc(it.src)}" alt="${esc(it.cap || '')}" width="${it.w}" height="${it.h}" loading="lazy" decoding="async">
     <svg viewBox="0 0 100 ${ar}" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>${labs}${dots}</div></div>
     <ol class="clist">${b.points.map(p => `<li>${esc(p[2])}</li>`).join('')}</ol>${it.cap ? `<figcaption>${esc(it.cap)}</figcaption>` : ''}</figure></section>`;
@@ -603,7 +620,7 @@ function block(b) {
     const inner = b.layout === 'full' ? fig(b.items[0], 'full') : `<div class="grid ${cols}">${b.items.map(it => fig(it)).join('')}</div>`;
     return draw ? `<section class="drawband"><div class="wrap">${inner}</div></section>` : `<section class="wrap blk">${inner}</section>`;
   }
-  if (b.type === 'table') return `<section class="wrap blk"><div class="tx2"><h2 class="wide rvh">${esc(b.title)}</h2><div class="body rv">${b.lead ? `<p>${esc(b.lead)}</p>` : ''}<div class="tblw${b.lead ? ' izq' : ''}"><table><thead><tr>${b.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${b.note ? `<p style="font-size:15px;color:var(--ink-2)">${esc(b.note)}</p>` : ''}</div></div></section>`;
+  if (b.type === 'table') return `<section class="wrap blk"><div class="tx2"><h2 class="wide rvh">${esc(b.title)}</h2><div class="body rv">${b.lead ? `<p>${esc(b.lead)}</p>` : ''}<div class="tblw${b.lead ? ' izq' : ''}"><table><thead><tr>${b.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>${b.note ? `<p style="font-size:15px;color:var(--ink-2)">${esc(b.note)}</p>` : ''}</div></div></section>`;
   if (b.type === 'video') return `<section class="wrap blk"><figure class="fig full"><video class="vid" controls playsinline preload="none" width="${b.w}" height="${b.h}" poster="${esc(b.poster)}" src="${esc(b.src)}" aria-label="${esc(b.cap)}"></video><figcaption>${esc(b.cap)}</figcaption></figure></section>`;
   if (b.type === 'tour') return `<section class="viewer tour" id="${b.id}" aria-labelledby="${b.id}-h" data-tour="${esc(JSON.stringify({ js: b.js, glb: b.glb, tex: b.tex, k: b.modes[0][0] }))}">
        <div class="wrap vtop"><h2 id="${b.id}-h" class="wide rvh">${esc(b.title)}</h2><p>${esc(b.lead)}</p></div>
@@ -618,7 +635,7 @@ function block(b) {
 function project(p) {
   const i = P.indexOf(p), nx = P[(i + 1) % P.length];
   const nm = short(p.name), sub = p.name.split(' · ')[1];
-  const hero = `<div class="pvis"><img class="pimg" src="${esc(p.hero.src)}" alt="${esc(nm)}" width="${p.hero.w}" height="${p.hero.h}" fetchpriority="high" decoding="async" data-zoom="${esc(p.hero.src)}">${prov(p.prov)}</div>`;
+  const hero = `<div class="pvis"><img class="pimg" src="${esc(p.hero.src)}" alt="${esc(nm)}" width="${p.hero.w}" height="${p.hero.h}"${rs(p.hero.src, '100vw')} fetchpriority="high" decoding="async" data-zoom="${esc(p.hero.src)}">${prov(p.prov)}</div>`;
   const cs = p.caso ? `<section class="wrap pcase" aria-labelledby="cs-h"><div class="tx2"><h2 id="cs-h" class="wide rvh">${t('caseH')}</h2><div class="body">${caseDl(p)}</div></div></section>` : '';
   const anim = p.model && p.model.cycle && p.model.anim;
   const notes = p.band && p.band.notes ? `<ol class="bn">${p.band.notes.map((n, i) => `<li class="${n[2]}" style="left:${n[0]}%;top:${n[1]}%"><b>${i + 1}</b><span>${esc(n[3])}</span></li>`).join('')}</ol>` : '';
@@ -650,7 +667,7 @@ ${band}
 ${vis}
 ${p.blocks.map(block).join('')}
 ${p.credits ? `<p class="wrap creds">${esc(p.credits)}</p>` : ''}<a class="nextp" href="${PH(nx.slug)}">
-  <div class="wrap row"><div><span class="k">${t('next')}</span><p class="t wide fit">${esc(short(nx.name))}</p></div><span class="im ${nx.coverKind !== 'photo' ? 'wh' : ''}"><img src="${esc(nx.cover.src)}" alt="" loading="lazy"></span></div>
+  <div class="wrap row"><div><span class="k">${t('next')}</span><p class="t wide fit">${esc(short(nx.name))}</p></div><span class="im ${nx.coverKind !== 'photo' ? 'wh' : ''}"><img src="${esc(nx.cover.src)}" alt=""${rs(nx.cover.src, '(min-width:900px) 40vw, 100vw')} loading="lazy"></span></div>
 </a>` + endBlock();
 }
 
@@ -658,18 +675,21 @@ ${p.credits ? `<p class="wrap creds">${esc(p.credits)}</p>` : ''}<a class="nextp
 function splitWords(el) { el.innerHTML = el.textContent.split(/\s+/).map(w => `<span class="w">${esc(w)}</span>`).join(' '); return [...el.querySelectorAll('.w')]; }
 function common() {
   if (!hasG || reduce) return;
+  // en la primera carga, lo que ya está a la vista no se vuelve a animar
+  const seen = app.hasAttribute('data-first') ? el => el.getBoundingClientRect().top < innerHeight : () => false;
   gsap.utils.toArray('.rvh').forEach(h => {
+    if (seen(h)) return;
     if (!h.querySelector('.mask')) { const t = h.textContent; h.innerHTML = `<span class="mask"><span>${esc(t)}</span></span>`; }
     gsap.from(h.querySelectorAll('.mask>span'), { yPercent: 115, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 88%' } });
   });
-  gsap.utils.toArray('.rv').forEach(el => gsap.from(el, { y: 36, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
+  gsap.utils.toArray('.rv').forEach(el => seen(el) || gsap.from(el, { y: 36, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
   const big = document.getElementById('bigname');
   if (big) gsap.fromTo(big.firstElementChild, { yPercent: 100 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: big, start: 'top bottom', end: 'bottom bottom', scrub: true } });
 }
 function homeAnim() {
   if (!hasG || reduce) return;
-  const hh = document.getElementById('hh'), chs = hh.querySelectorAll('.ch');
-  gsap.from(chs, { yPercent: 115, rotate: 6, duration: 1.3, ease: 'expo.out', stagger: .035, delay: .15 });
+  const first = app.hasAttribute('data-first'), hh = document.getElementById('hh'), chs = hh.querySelectorAll('.ch');
+  if (!first) gsap.from(chs, { yPercent: 115, rotate: 6, duration: 1.3, ease: 'expo.out', stagger: .035, delay: .15 });
   // al bajar, las dos líneas se deslizan en sentidos contrarios
   const hs = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .7 };
   gsap.to('.hero .cue', { autoAlpha: 0, ease: 'none', scrollTrigger: { ...hs, end: '15% top' } });
@@ -680,16 +700,16 @@ function homeAnim() {
    Solo se ve mientras el cursor está encima de una fila; se comprueba en cada movimiento,
    en cada scroll (la fila puede salir de debajo del cursor) y se oculta al cambiar de página. */
 const fl = document.getElementById('float');
-fl.innerHTML = P.map((p, i) => `<img src="${esc(p.cover.src)}" alt="" data-i="${i}" class="${p.coverKind !== 'photo' ? 'wh' : ''}">`).join('');
+// las diez portadas solo se piden cuando el ratón entra en la lista; en táctil no se usan
+const flFill = () => { if (!fl.firstChild) fl.innerHTML = P.map((p, i) => `<img src="${esc(p.cover.src)}" alt="" data-i="${i}" class="${p.coverKind !== 'photo' ? 'wh' : ''}">`).join(''); };
 let flOn = null, mx = -1, my = -1;
-const flImgs = [...fl.children];
 const qx = hasG ? gsap.quickTo(fl, 'x', { duration: .6, ease: 'expo.out' }) : null, qy = hasG ? gsap.quickTo(fl, 'y', { duration: .6, ease: 'expo.out' }) : null;
 function flShow(row) {
   const k = row ? row.dataset.i : null;
   if (k === flOn) return;
   flOn = k;
   if (k !== null) {
-    flImgs.forEach(im => im.classList.toggle('on', im.dataset.i === k));
+    flFill(); [...fl.children].forEach(im => im.classList.toggle('on', im.dataset.i === k));
     gsap.to(fl, { opacity: 1, scale: 1, duration: .5, ease: 'expo.out', overwrite: 'auto' });
   } else gsap.to(fl, { opacity: 0, scale: .6, duration: .3, ease: 'power2.out', overwrite: 'auto' });
 }
@@ -707,8 +727,9 @@ if (fine && hasG) {
 }
 function projectAnim(p) {
   if (hasG && !reduce) {
-    gsap.from('.ph-hero h1 .mask>span', { yPercent: 110, duration: 1.3, ease: 'expo.out', stagger: .1, delay: .1 });
-    gsap.from('.ph-hero .back, .ph-hero .sub > *', { y: 24, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .07, delay: .4 });
+    const first = app.hasAttribute('data-first');   // la primera entrada es CSS
+    if (!first) gsap.from('.ph-hero h1 .mask>span', { yPercent: 110, duration: 1.3, ease: 'expo.out', stagger: .1, delay: .1 });
+    if (!first) gsap.from('.ph-hero .back, .ph-hero .sub > *', { y: 24, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .07, delay: .4 });
     gsap.utils.toArray('[data-count]').forEach(el => {
       const raw = el.dataset.count, m = raw.match(/[\d.,]+/);
       if (!m || /[A-Za-z]/.test(raw)) return;   // «Crazyflie 2.1» no es una cifra que contar
@@ -718,7 +739,13 @@ function projectAnim(p) {
   }
 }
 /* Modelo 3D bajo demanda: el póster se sustituye por el visor al pulsar; nunca hay más de uno cargado a la vez */
+let mvP = null;
+const loadMV = () => mvP || (mvP = import('/assets/vendor/model-viewer.min.js').catch(e => { mvP = null; throw e; }));
 function mountModel(box, focus) {
+  if (!customElements.get('model-viewer')) {
+    box.setAttribute('aria-busy', 'true');
+    return loadMV().then(() => { box.removeAttribute('aria-busy'); if (box.isConnected) return mountModel(box, focus); }, e => { box.removeAttribute('aria-busy'); console.warn(e); });
+  }
   const p = P.find(q => q.slug === box.dataset.slug); if (!p || !p.model || box.classList.contains('on')) return;
   document.querySelectorAll('.m3d.on').forEach(o => { if (o !== box) unmountModel(o); });
   const m = p.model, inPage = box.id === 'm3v';
@@ -761,29 +788,43 @@ app.addEventListener('click', e => {
   const b = e.target.closest('.hcomp button'); if (!b) return;
   const cs = b.closest('.case'), box = cs.querySelector('.m3d'); if (box.classList.contains('on')) return;
   const i = [...b.parentElement.children].indexOf(b);
-  mountModel(box);
-  const nb = cs.querySelectorAll('.hcomp button')[i], v = box.querySelector('model-viewer'); nb.focus({ preventScroll: true });
+  b.setAttribute('aria-busy', 'true');
+  Promise.resolve(mountModel(box)).then(() => {
+  const nb = cs.querySelectorAll('.hcomp button')[i], v = box.querySelector('model-viewer'); if (!v) { b.removeAttribute('aria-busy'); return; }
+  nb.focus({ preventScroll: true });
   nb.setAttribute('aria-busy', 'true');
   v.addEventListener('load', () => { nb.removeAttribute('aria-busy'); nb.click(); }, { once: true });
+  });
 });
 /* precarga del modelo al acercar el ratón o el dedo: al pulsar ya está en caché */
 const warm = new Set();
-const warmUp = e => { const box = e.target.closest && e.target.closest('.m3d[data-slug],.hcomp'); if (!box) return;
+const warmUp = e => { const box = e.target.closest && e.target.closest('.m3d[data-slug],.hcomp'); if (!box) return; loadMV().catch(() => {});
   const p = P.find(q => q.slug === box.dataset.slug); if (!p || !p.model || warm.has(p.model.src)) return;
   warm.add(p.model.src); fetch(p.model.src, { credentials: 'same-origin' }).catch(() => warm.delete(p.model.src)); };
 ['pointerover', 'touchstart', 'focusin'].forEach(ev => app.addEventListener(ev, warmUp, { passive: true }));
-let near = null;
+let near = null, seenBox = null, touched = false, onTouch = null;
+const idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 1200 }) : f => setTimeout(f, 200);
+const TCH = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'scroll', 'keydown'];
+const tch = () => { touched = true; TCH.forEach(e => removeEventListener(e, tch)); if (onTouch) { const f = onTouch; onTouch = null; idle(f); } };
+TCH.forEach(e => addEventListener(e, tch, { passive: true }));
 function autoMount() {
   if (near) near.disconnect();
   const box = document.getElementById('m3v'), band = document.getElementById('band');
-  if (!box && !band) return;
+  onTouch = null; if (seenBox) seenBox.disconnect();
+  const hm = document.querySelectorAll('.case .m3d');
+  if (!box && !band && !hm.length) return;
   if (!('IntersectionObserver' in window)) { if (box) mountModel(box); return; }
   near = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) { if (e.target === band) { const v = band.querySelector('video'); if (v) v.pause(); } return; }
     if (e.target === band) mountBand(band);
+    else { near.unobserve(e.target); loadMV().catch(() => {}); }   // portada: la librería, al acercarse a un caso
   }), { rootMargin: '400px 0px' });
-  if (box) (self.requestIdleCallback || (f => setTimeout(f, 200)))(() => mountModel(box), { timeout: 1200 });
+  /* El visor de la página se monta con el primer gesto (mover el ratón, tocar, bajar, teclear) o al verse:
+     cuando se llega a él ya está cargando, y la primera pantalla no compite con el modelo */
+  seenBox = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { seenBox.disconnect(); onTouch = null; idle(() => box.isConnected && mountModel(box)); } });
+  if (box) { const go = () => { box.isConnected && mountModel(box); }; if (touched) idle(go); else { onTouch = go; seenBox.observe(box); } }
   if (band) near.observe(band);
+  hm.forEach(m => near.observe(m));
 }
 /* Recorrido por el interior (ORIGON): three.js y sus modelos se cargan al acercarse; en táctil, al pulsar */
 let tourSeen = null;
@@ -1010,7 +1051,7 @@ function draw(key, proj, anchor) {
   document.querySelectorAll('.m3d.on').forEach(unmountModel);
   cur = key;
   if (app.dataset.ssr === key + ':' + LANG) app.removeAttribute('data-ssr');
-  else app.innerHTML = proj ? project(proj) : home();
+  else { app.removeAttribute('data-first'); app.innerHTML = proj ? project(proj) : home(); }
   document.title = proj ? short(proj.name) + ' · Óscar Ramón Mendiguchía' : 'Óscar Ramón Mendiguchía · ' + t('role');
   chrome();
   goTop();
