@@ -621,7 +621,7 @@ function block(b) {
     return draw ? `<section class="drawband"><div class="wrap">${inner}</div></section>` : `<section class="wrap blk">${inner}</section>`;
   }
   if (b.type === 'table') return `<section class="wrap blk"><div class="tx2"><h2 class="wide rvh">${esc(b.title)}</h2><div class="body rv">${b.lead ? `<p>${esc(b.lead)}</p>` : ''}<div class="tblw${b.lead ? ' izq' : ''}"><table><thead><tr>${b.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>${b.note ? `<p style="font-size:15px;color:var(--ink-2)">${esc(b.note)}</p>` : ''}</div></div></section>`;
-  if (b.type === 'video') return `<section class="wrap blk"><figure class="fig full"><video class="vid" controls playsinline preload="none" width="${b.w}" height="${b.h}" poster="${esc(b.poster)}" src="${esc(b.src)}" aria-label="${esc(b.cap)}"></video><figcaption>${esc(b.cap)}</figcaption></figure></section>`;
+  if (b.type === 'video') return `<section class="wrap blk"><figure class="fig full"><video class="vid" controls playsinline preload="none" width="${b.w}" height="${b.h}" data-poster="${esc(b.poster)}" src="${esc(b.src)}" aria-label="${esc(b.cap)}"></video><figcaption>${esc(b.cap)}</figcaption></figure></section>`;
   if (b.type === 'tour') return `<section class="viewer tour" id="${b.id}" aria-labelledby="${b.id}-h" data-tour="${esc(JSON.stringify({ js: b.js, glb: b.glb, tex: b.tex, k: b.modes[0][0] }))}">
        <div class="wrap vtop"><h2 id="${b.id}-h" class="wide rvh">${esc(b.title)}</h2><p>${esc(b.lead)}</p></div>
        <div class="tbox"><img src="${esc(b.poster)}" alt="" loading="lazy" decoding="async"><button type="button" class="ld">${esc(b.enter)}</button><p class="tst" role="status"></p>
@@ -802,6 +802,16 @@ const warmUp = e => { const box = e.target.closest && e.target.closest('.m3d[dat
   const p = P.find(q => q.slug === box.dataset.slug); if (!p || !p.model || warm.has(p.model.src)) return;
   warm.add(p.model.src); fetch(p.model.src, { credentials: 'same-origin' }).catch(() => warm.delete(p.model.src)); };
 ['pointerover', 'touchstart', 'focusin'].forEach(ev => app.addEventListener(ev, warmUp, { passive: true }));
+/* La imagen previa de los vídeos no admite loading="lazy": se pone al acercarse */
+let pst = null;
+function posters() {
+  if (pst) pst.disconnect();
+  const vs = document.querySelectorAll('video[data-poster]'), put = v => { v.poster = v.dataset.poster; v.removeAttribute('data-poster'); };
+  if (!vs.length) return;
+  if (!('IntersectionObserver' in window)) { vs.forEach(put); return; }
+  pst = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { pst.unobserve(e.target); put(e.target); } }), { rootMargin: '800px 0px' });
+  vs.forEach(v => pst.observe(v));
+}
 let near = null, seenBox = null, touched = false, onTouch = null;
 const idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 1200 }) : f => setTimeout(f, 200);
 const TCH = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'scroll', 'keydown'];
@@ -1059,6 +1069,7 @@ function draw(key, proj, anchor) {
   flHide();
   if (proj) projectAnim(proj); else homeAnim();
   autoMount();
+  posters();
   tour();
   common();
   if (hasG) ScrollTrigger.refresh();
