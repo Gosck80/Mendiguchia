@@ -429,11 +429,10 @@ async function openInside(box) {
   const p = P.find(q => q.slug === box.dataset.slug), o = tourOf(p), d = document.getElementById(box.id + '-d');
   document.querySelectorAll('.m3d.on').forEach(unmountModel); closeInside();
   const el = document.createElement('div'); el.className = 'mi'; el.style.backgroundImage = `url("${new URL(o.poster, document.baseURI).href}")`;
-  el.innerHTML = `<div></div><p class="tst" role="status">${t('ldM')}…</p><div class="vbtn"><button type="button" class="txt" data-w="1">${t('fwd')}</button><button type="button" class="txt" data-w="-1">${t('bwd')}</button></div>`;
+  el.innerHTML = `<div></div><p class="tst" role="status">${t('ldM')}…</p>`;
   const me = inside = { box, el, api: null, txt: d.textContent }, st = el.querySelector('.tst');
   box.appendChild(el); box.classList.add('in'); d.textContent = o.desc;
   const b = box.parentElement.querySelector('[data-inside]'); b.setAttribute('aria-pressed', 'true'); b.textContent = t('inClose'); b.focus({ preventScroll: true });
-  walkBtns(el, () => me.api);
   try {
     const mod = await import(new URL(o.js, document.baseURI).href); if (inside !== me) return;
     const api = await mod.mount(el.firstChild, { glb: o.glb, tex: o.tex, k: o.modes[0][0], label: o.title, onProgress: x => { st.textContent = `${t('ldM')} ${Math.round(x * 100)} %`; } });
