@@ -1070,11 +1070,27 @@ function viewer(m) {
 }
 
 /* ---------- Visor ---------- */
+/* La imagen ampliada ocupa una entrada del historial: el botón «atrás» del móvil la cierra sin salir de la página,
+   y cerrarla de otra forma retira esa entrada. */
+let lbClose = null, lbSkip = false, lbWas = !!(history.state && history.state.lb);
+addEventListener('popstate', e => {
+  const is = !!(e.state && e.state.lb), ours = lbClose || lbSkip || is || lbWas;
+  if (lbClose) lbClose(true);
+  lbSkip = false; lbWas = is;
+  const { proj } = where();
+  if (ours && (proj ? proj.slug : 'home') === cur && (!PATHS || langOf(location.pathname) === LANG)) e.stopImmediatePropagation();
+}, true);
 function lb(src, cap) {
+  const from = document.activeElement;
   const d = document.createElement('div'); d.className = 'lb'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', cap || t('image'));
   d.innerHTML = `<div class="lbt"><button class="btn inv" type="button" data-real aria-pressed="false" hidden>${t('real')}</button><button class="btn inv" type="button" data-close>${t('close')}</button></div><div class="lbv" data-lenis-prevent tabindex="-1"><img src="${esc(src)}" alt="${esc(cap)}"></div>${cap ? `<p>${esc(cap)}</p>` : ''}`;
   const im = d.querySelector('img'), vw = d.querySelector('.lbv'), rb = d.querySelector('[data-real]');
-  const close = () => { d.remove(); removeEventListener('keydown', key); removeEventListener('resize', chk); if (lenis) lenis.start(); };
+  const close = back => {
+    if (lbClose !== close) return;
+    lbClose = null; d.remove(); removeEventListener('keydown', key); removeEventListener('resize', chk); if (lenis) lenis.start();
+    if (from && from.isConnected) from.focus({ preventScroll: true });
+    if (back !== true) { lbSkip = true; history.back(); }
+  };
   const key = e => {
     if (e.key === 'Escape') close();
     if (e.key === 'Tab') { const f = [...d.querySelectorAll('button:not([hidden])')], i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus(); }
@@ -1092,6 +1108,7 @@ function lb(src, cap) {
     close();
   });
   addEventListener('keydown', key); document.body.appendChild(d); if (im.complete && im.naturalWidth) chk(); d.querySelector('[data-close]').focus(); if (lenis) lenis.stop();
+  lbClose = close; lbWas = true; history.pushState({ lb: 1 }, '');
 }
 app.addEventListener('click', e => { const z = e.target.closest('[data-zoom]'); if (z) lb(z.dataset.zoom, z.dataset.cap || z.getAttribute('alt') || ''); });
 app.addEventListener('keydown', e => { const z = e.target.closest('[data-zoom]'); if (z && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); lb(z.dataset.zoom, z.dataset.cap || ''); } });
