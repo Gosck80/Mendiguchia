@@ -553,7 +553,7 @@ function home() {
     <a class="card" href="${PH(p.slug)}"><span class="im ${p.coverKind !== 'photo' ? 'wh' : ''}"><img src="${esc(p.cover.src)}" alt=""${rs(p.cover.src, '(max-width:520px) 100vw, 33vw')} loading="lazy" decoding="async"></span><span class="n">${esc(short(p.name))}</span><span class="r">${esc(p.reto || '')}</span><span class="d">${esc(p.tagline)}</span><span class="c">${esc([p.ctx, p.estado].filter(Boolean).join(' · '))}</span></a>`).join('');
   return `
 <section class="hero" id="inicio">
-  <div class="wrap in"><h1 class="wide" id="hh" aria-label="${esc(t('role'))}"><span class="mask fill"${kw(t('hero1'))}><span>${chars(t('hero1'))}</span></span><span class="mask fill l2"${kw(t('hero2'))}><span>${chars(t('hero2'), t('hero1').length)}</span></span></h1>
+  <div class="wrap in"><h1 class="wide" id="hh" aria-label="${esc(t('role'))}"><span class="mask fill"${kw(t('hero1'))}><span>${chars(t('hero1'))}</span></span> <span class="mask fill l2"${kw(t('hero2'))}><span>${chars(t('hero2'), t('hero1').length)}</span></span></h1>
     <div class="lede"><p>${esc(t('lede'))}</p><a class="btn" href="${AH('proyectos')}">${t('seeWork')} <span class="ar" aria-hidden="true">↓</span></a></div></div>
 </section>
 
@@ -1122,7 +1122,7 @@ function draw(key, proj, anchor) {
   cur = key;
   if (app.dataset.ssr === key + ':' + LANG) app.removeAttribute('data-ssr');
   else { app.removeAttribute('data-first'); app.innerHTML = proj ? project(proj) : home(); }
-  document.title = proj ? short(proj.name) + ' · Óscar Ramón Mendiguchía' : 'Óscar Ramón Mendiguchía · ' + t('role');
+  document.title = proj ? [short(proj.name), proj.seoT, 'Óscar Ramón Mendiguchía'].filter(Boolean).join(' · ') : 'Óscar Ramón Mendiguchía · ' + t('role');
   chrome();
   goTop();
   fitText();

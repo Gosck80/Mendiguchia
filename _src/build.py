@@ -142,7 +142,7 @@ for lang in ('en', 'es'):
         ld = [{"@context": "https://schema.org", "@type": "CreativeWork", "name": p['name'], "description": p['tagline'], "image": img, "inLanguage": lang,
                "url": BASE + path, "creator": {"@id": BASE + "/#persona"}}]
         f = OUT / ('proyectos' if lang == 'es' else 'projects') / f"{p['slug']}.html"
-        f.write_text(page(lang, path, alt, f'{short} · {NAME}', p['tagline'], img, ld, p))
+        f.write_text(page(lang, path, alt, ' · '.join(x for x in (short, p.get('seoT'), NAME) if x), p.get('seoD') or p['tagline'], img, ld, p))
         urls.append(path)
 (OUT / '404.html').write_text(f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
