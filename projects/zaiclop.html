@@ -282,6 +282,7 @@ p,h1,h2,h3,figure{margin:0}
 .fig .bx{position:relative}
 .creds{color:var(--ink-2);font-size:13px;line-height:1.5;margin-top:64px}
 .vid{display:block;width:100%;height:auto;background:var(--night)}
+.vid.dos{aspect-ratio:16/9}@media(max-width:700px){.vid.dos{aspect-ratio:4/5}}   /* vídeo con versión vertical para el móvil */
 .pend{aspect-ratio:16/9;border:2px dashed rgba(11,12,13,.35);display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:24px;font-size:17px;line-height:1.4}
 .full .pend{aspect-ratio:21/9}
 .pend b{color:var(--ink);font-weight:700}
@@ -456,7 +457,7 @@ td:not(:first-child),th:not(:first-child){text-align:right}
 <script>self.ModelViewerElement = { meshoptDecoderLocation: '/assets/vendor/meshopt_decoder.js?v=4e9d0f0e' };</script>
 <script defer src="/assets/vendor/gsap.min.js?v=47da594c"></script>
 <script defer src="/assets/vendor/ScrollTrigger.min.js?v=ba1fa78e"></script>
-<script defer src="/assets/app.js?v=865628b1"></script>
+<script defer src="/assets/app.js?v=5c4009c8"></script>
 
 </body>
 </html>
