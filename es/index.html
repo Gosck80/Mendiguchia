@@ -167,7 +167,7 @@ p,h1,h2,h3,figure{margin:0}
 .more h2{font-size:clamp(40px,4.6vw,84px);margin-bottom:48px}
 .work .top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
 .work h2{font-size:clamp(56px,8.6vw,150px)}
-.work .top p{max-width:380px;font-size:17px}
+.work .top p{flex-basis:100%;margin:0;font-size:clamp(17px,1.5vw,21px)}
 .float{position:fixed;left:0;top:0;width:min(21vw,308px);aspect-ratio:4/3;pointer-events:none;z-index:20;overflow:hidden;opacity:0;transform:translate(-50%,-50%) scale(.6);will-change:transform,opacity}
 .float img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}
 .float img.on{opacity:1}
@@ -420,7 +420,7 @@ td:not(:first-child),th:not(:first-child){text-align:right}
 </section>
 
 <section class="wrap work" id="proyectos" aria-labelledby="work-h">
-  <div class="top"><h2 id="work-h" class="wide rvh">Proyectos</h2></div>
+  <div class="top"><h2 id="work-h" class="wide rvh">Proyectos</h2><p>Pulsa en un proyecto para entrar en él</p></div>
   <ol class="ix" id="plist">
     <li><a href="/proyectos/belug-04" data-i="0"><span class="im"><img src="/img/belug-principal.webp?v=9556f719" alt="" srcset="/img/belug-principal-800.webp?v=e9ef4fa1 800w, /img/belug-principal.webp?v=9556f719 2000w" sizes="(max-width:520px) 100vw, 40vw" loading="lazy" decoding="async"></span><span class="no">01</span><span class="n">BeluG-04</span><span class="r">Dron de mapeo · diseño en CATIA V5</span><span class="d">Dron de mapeo vertical diseñado en CATIA V5: superficies, Part Design y un conjunto paramétrico con piezas pensadas para inyección.</span></a></li>
     <li><a href="/proyectos/origon" data-i="1"><span class="im"><img src="/img/origon-01.webp?v=6c88f3bc" alt="" srcset="/img/origon-01-800.webp?v=8a5a148b 800w, /img/origon-01.webp?v=6c88f3bc 1920w" sizes="(max-width:520px) 100vw, 40vw" loading="lazy" decoding="async"></span><span class="no">02</span><span class="n">ORIGON</span><span class="r">Interior ferroviario · mobiliario que se transforma</span><span class="d">Coche de tren reconfigurable para grupos de hasta 20 personas: las mesas salen del suelo y las sillas se colocan solas.</span></a></li>
@@ -521,7 +521,7 @@ td:not(:first-child),th:not(:first-child){text-align:right}
 <script>self.ModelViewerElement = { meshoptDecoderLocation: '/assets/vendor/meshopt_decoder.js?v=4e9d0f0e' };</script>
 <script defer src="/assets/vendor/gsap.min.js?v=47da594c"></script>
 <script defer src="/assets/vendor/ScrollTrigger.min.js?v=ba1fa78e"></script>
-<script defer src="/assets/app.js?v=7cb03138"></script>
+<script defer src="/assets/app.js?v=865628b1"></script>
 
 </body>
 </html>
